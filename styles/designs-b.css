@@ -1,0 +1,226 @@
+/* 06 / MALAM — espresso and copper, with a quiet Art Deco frame. */
+.design-malam{background:#292720;color:#f3e4cd}
+.design-malam::before,.design-malam::after{content:"";position:absolute;pointer-events:none;border:.25mm solid #aa8561;inset:5mm}
+.design-malam::after{inset:7mm;border-color:#806747}
+.night-content{padding:13mm 16mm 11mm;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:6mm}
+.night-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:5mm;border-bottom:.25mm solid #997854}
+.night-header .brand-logo{width:45mm}
+.night-title{text-align:right}
+.night-title .eyebrow{font-size:7.5pt;color:#d4b394;letter-spacing:.22em}
+.night-title h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:64pt;line-height:.92;font-weight:400;margin-top:3mm;color:#f8e6cb}
+.night-menu .menu-list{height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.night-menu .menu-item{padding:2.7mm 0;border-bottom:.2mm solid #5b5142;align-items:center}
+.night-menu .menu-item:first-child{padding-top:0}
+.night-menu .menu-item:last-child{padding-bottom:0;border-bottom:0}
+.night-menu h3{font-size:15pt;font-weight:450;letter-spacing:.008em}
+.night-menu p{font-size:9pt;color:#d4c6b2}
+.night-menu .price{font-size:25pt;font-weight:400;color:#e8bd88}
+.night-section-heading{display:flex;gap:4mm;align-items:center;justify-content:center;margin-bottom:5mm}
+.night-section-heading span{height:.2mm;background:#94744e;flex:1;position:relative}
+.night-section-heading span::after{content:"";width:1.8mm;height:1.8mm;background:#c99a66;position:absolute;top:-.8mm;right:0;transform:rotate(45deg)}
+.night-section-heading span:last-child::after{left:0;right:auto}
+.night-section-heading h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:23pt;font-weight:500;color:#e9c39a}
+.night-bundles{border-top:.2mm solid #94744e;padding-top:5mm}
+.night-bundles .bundle-grid{column-gap:7mm;row-gap:5mm}
+.night-bundles .bundle-number{color:#c9a679;font-size:7pt}
+.night-bundles .bundle-item h3{font-size:11.2pt;line-height:1.4;font-weight:400}
+.night-bundles .bundle-item p{font-size:8.5pt;color:#cdbfaa}
+.night-bundles .bundle-item .price{color:#e8bd88;font-size:21pt;font-weight:400}
+.night-footer{border-top:.2mm solid #94744e;padding-top:4mm;text-align:center}
+.night-footer .slogan{font-size:10pt;font-weight:350;color:#f0d6b6;margin-bottom:2.5mm}
+.night-footer .contacts{font-size:8pt;color:#e5d7c4}
+.night-footer .price-note{color:#b7a68e;font-size:6.5pt;margin-top:2mm}
+.night-ornament{position:absolute;width:38mm;height:38mm;border:1px solid #ab885d;border-radius:50%;opacity:.4;pointer-events:none}
+.night-ornament::before,.night-ornament::after{content:"";position:absolute;border:1px solid #ab885d;inset:3mm;border-radius:50%}
+.night-ornament::after{inset:6mm}
+.night-ornament-top{left:-19mm;top:-19mm}
+.night-ornament-bottom{right:-19mm;bottom:-19mm}
+.sheet[data-margin="print"] .night-content{padding:12mm 13mm 10mm;gap:5mm}
+.sheet[data-margin="print"] .night-header{padding-bottom:4mm}
+.sheet[data-margin="print"] .night-title h1{font-size:59pt}
+.sheet[data-margin="print"] .night-bundles{padding-top:4mm}
+.sheet[data-margin="print"] .night-section-heading{margin-bottom:4mm}
+
+/* 07 / KERTAS — offset stationery, two independent columns, restrained collage. */
+.design-kertas{background:#e7d7c0;color:#4e3327}
+.design-kertas::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0,transparent 5.9mm,rgba(108,76,45,.055) 6mm,transparent 6.15mm);pointer-events:none}
+.paper-edge{position:absolute;top:0;left:0;bottom:0;width:8mm;background:#a95032}
+.paper-edge::after{content:"";position:absolute;top:0;bottom:0;right:-1.5mm;width:3mm;background:radial-gradient(circle at 0 2mm,#a95032 1.5mm,transparent 1.6mm) 0 0/3mm 4mm}
+.paper-content{padding:12mm 12mm 10mm 18mm;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8mm}
+.paper-header{display:flex;align-items:flex-start;justify-content:space-between;gap:6mm}
+.paper-header h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:54pt;line-height:.84;letter-spacing:-.055em;margin-top:4mm}
+.paper-header h1 em{font-style:normal;color:#a44b2e}
+.paper-header .eyebrow{font-size:8pt;letter-spacing:.16em}
+.paper-brand{display:flex;align-items:center;flex-direction:column;gap:4mm;padding-top:1mm}
+.paper-brand .brand-logo{width:46mm}
+.paper-stamp{display:block;color:#964d35;text-align:center;border:.35mm solid #a6563d;padding:2mm 4mm;font-size:6.5pt;letter-spacing:.17em;line-height:1.6;transform:rotate(4deg);outline:.15mm solid #a6563d;outline-offset:1mm}
+.paper-stamp strong{font-size:8.3pt;font-weight:550;letter-spacing:.15em}
+.paper-columns{display:grid;grid-template-columns:1.28fr .82fr;gap:7mm;min-height:0;align-items:stretch}
+.paper-menu-sheet{background:#fff9e9;position:relative;padding:8mm 5mm 7mm;box-shadow:1.6mm 1.8mm 0 #c9b99f;min-width:0}
+.paper-menu-sheet::after{content:"";position:absolute;left:0;right:0;bottom:-1.4mm;height:2mm;background:linear-gradient(135deg,#fff9e9 25%,transparent 25%) 0 0/4mm 4mm,linear-gradient(225deg,#fff9e9 25%,transparent 25%) 0 0/4mm 4mm}
+.paper-tape{position:absolute;width:24mm;height:8mm;top:-3mm;left:33%;background:#c89e6a;border-left:1mm dotted #dec3a2;border-right:1mm dotted #dec3a2;opacity:.8;transform:rotate(-5deg)}
+.paper-menu-sheet .menu-list{height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.paper-menu-sheet .menu-item{padding:3mm 0;border-bottom:.25mm dotted #c8b79b;gap:2mm}
+.paper-menu-sheet .menu-item:first-child{padding-top:0}
+.paper-menu-sheet .menu-item:last-child{border-bottom:0;padding-bottom:0}
+.paper-menu-sheet h3{font-size:15pt;font-weight:550;line-height:1.25}
+.paper-menu-sheet p{font-size:9pt;line-height:1.35;margin-top:2mm;color:#7c604c}
+.paper-menu-sheet .price{font-size:22pt;color:#aa5237;font-weight:500}
+.paper-bundles{display:flex;flex-direction:column;padding:4mm 0 2mm;min-width:0}
+.paper-section-label{font-size:8pt;letter-spacing:.24em;color:#9a543b}
+.paper-bundles h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:34pt;font-weight:500;letter-spacing:-.045em;margin-top:1mm;margin-bottom:6mm}
+.paper-bundles .bundle-grid{display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:5mm}
+.paper-bundles .bundle-item{display:grid;grid-template-columns:1fr auto;gap:2mm;padding-bottom:5mm;border-bottom:.2mm solid #b69a7e;align-items:start}
+.paper-bundles .bundle-item:last-child{padding-bottom:0;border:0}
+.paper-bundles .bundle-number{display:none}
+.paper-bundles .bundle-item h3{font-size:12pt;font-weight:500;line-height:1.35}
+.paper-bundles .bundle-item p{font-size:8.5pt;line-height:1.35;color:#795d45}
+.paper-bundles .price{font-size:20pt;color:#aa5237}
+.paper-footer{padding-top:4mm;border-top:.3mm solid #8b654d}
+.paper-footer .slogan{font-size:10pt;font-weight:400}
+.paper-footer .contacts{font-size:8.5pt}
+.paper-footer .price-note{margin-top:1.5mm;font-size:6.5pt}
+.sheet[data-margin="print"] .paper-content{padding:11mm 10mm 9mm 16mm;gap:7mm}
+.sheet[data-margin="print"] .paper-header h1{font-size:49pt}
+.sheet[data-margin="print"] .paper-brand .brand-logo{width:42mm}
+.sheet[data-margin="print"] .paper-columns{gap:6mm;grid-template-columns:1.3fr .8fr}
+.sheet[data-margin="print"] .paper-menu-sheet{padding:8mm 4mm 6mm}
+.sheet[data-margin="print"] .paper-menu-sheet h3{font-size:14.5pt}
+.sheet[data-margin="print"] .paper-bundles h2{font-size:30pt}
+.sheet[data-margin="print"] .paper-bundles .bundle-item h3{font-size:11.5pt}
+.sheet[data-margin="print"] .paper-bundles .price{font-size:19pt}
+
+/* 08 / MASKOT — a playful masthead and generous menu cards. */
+.design-maskot{background:#f9cbb4;color:#653622}
+.design-maskot::before{content:"";position:absolute;inset:0 0 auto;height:73mm;background:#ffd894;border-bottom:1mm solid #783d25;border-radius:0 0 45% 0}
+.play-sun{width:32mm;height:32mm;position:absolute;right:-10mm;top:73mm;border:2.7mm solid #e9a066;border-radius:50%;opacity:.45}
+.play-content{padding:10mm 12mm 10mm;display:grid;grid-template-rows:61mm minmax(0,1fr) auto auto;gap:5mm}
+.play-header{display:flex;align-items:center;justify-content:space-between;gap:4mm}
+.play-title{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.play-title .brand-logo{width:39mm;margin-left:-1mm}
+.play-title h1{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:67pt;line-height:.8;letter-spacing:-.03em;color:#6c351f;margin-top:4mm}
+.play-title .eyebrow{font-size:8pt;letter-spacing:.19em;font-weight:550;margin-top:4mm}
+.play-mascot{width:65mm;height:65mm;flex:none;transform:rotate(3deg)}
+.play-menu .menu-list{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:4mm}
+.play-menu .menu-item{padding:4.5mm 4mm;background:#fff6e4;border:.45mm solid #7a432b;border-radius:4mm;gap:2mm;box-shadow:1mm 1mm 0 #d6926f;min-height:0}
+.play-menu .menu-item:nth-child(3),.play-menu .menu-item:nth-child(6){background:#ffe4a8}
+.play-menu .menu-item h3{font-size:14.5pt;font-weight:650;line-height:1.2}
+.play-menu .menu-item p{font-size:9pt;line-height:1.35;margin-top:2mm;color:#815743}
+.play-menu .price{font-family:'Barlow Condensed',Impact,sans-serif;font-size:25pt;letter-spacing:-.03em;color:#9a4d2c}
+.play-menu .price small{font-size:.43em}
+.play-bundles{background:#70402b;color:#fff1d6;padding:5mm 6mm;border-radius:4mm;border:.45mm solid #70402b}
+.play-bundles h2{font-family:Fraunces,Georgia,serif;font-size:21pt;line-height:1.05;font-weight:550;margin-bottom:4mm;color:#ffd78f}
+.play-bundles .bundle-grid{column-gap:7mm;row-gap:3.5mm}
+.play-bundles .bundle-number{display:none}
+.play-bundles .bundle-item h3{font-size:11pt;line-height:1.3;font-weight:450}
+.play-bundles .bundle-item p{font-size:8.5pt;color:#efd3b6}
+.play-bundles .price{font-family:'Barlow Condensed',Impact,sans-serif;font-size:22pt;color:#ffd78f}
+.play-footer{text-align:center}
+.play-footer .slogan{font-size:10pt;margin-bottom:2mm}
+.play-footer .contacts{font-size:8pt;font-weight:450}
+.play-footer .price-note{font-size:6.5pt;margin-top:1.5mm}
+.sheet[data-margin="print"] .play-content{padding:9mm 10mm 9mm;grid-template-rows:56mm minmax(0,1fr) auto auto;gap:4.5mm}
+.sheet[data-margin="print"] .design-maskot::before{height:67mm}
+.sheet[data-margin="print"] .play-mascot{width:60mm;height:60mm}
+.sheet[data-margin="print"] .play-title .brand-logo{width:36mm}
+.sheet[data-margin="print"] .play-title h1{font-size:62pt}
+.sheet[data-margin="print"] .play-menu .menu-item{padding:4mm 3.5mm;gap:2mm}
+.sheet[data-margin="print"] .play-menu .menu-item h3{font-size:14pt}
+.sheet[data-margin="print"] .play-menu .price{font-size:24pt}
+.sheet[data-margin="print"] .play-bundles{padding:4.5mm 5mm}
+
+/* 09 / ETALASE — a real product photograph beside a calm vertical menu. */
+.design-etalase{background:#f1f1e6;color:#344438}
+.design-etalase::before{content:"";position:absolute;inset:0 auto 0 0;width:49%;background:#dfe4d6}
+.display-content{padding:11mm 13mm 10mm;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8mm}
+.display-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:6mm;border-bottom:.35mm solid #66765b;gap:8mm}
+.display-header .brand-logo{width:44mm}
+.display-header>div{text-align:right}
+.display-header .eyebrow{font-size:7.7pt;letter-spacing:.19em}
+.display-header h1{font-family:Fraunces,Georgia,serif;font-size:55pt;font-weight:400;letter-spacing:-.06em;line-height:.9;margin-top:3mm}
+.display-columns{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1fr);gap:9mm;min-height:0}
+.display-left{display:flex;flex-direction:column;min-height:0;gap:7mm}
+.display-photo{margin:0;width:100%;max-width:84mm}
+.display-photo img{display:block;width:100%;height:auto;border:1.5mm solid #fffaf0;box-shadow:1mm 1mm 0 #b9c3ac}
+.display-photo figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1mm;padding-top:2.5mm;font-size:8pt;font-weight:500;letter-spacing:.01em}
+.display-photo figcaption span{font-size:7pt;font-weight:350}
+.display-bundles{flex:1;display:flex;flex-direction:column;min-height:0}
+.display-bundles h2{font-family:Fraunces,Georgia,serif;font-size:26pt;letter-spacing:-.035em;line-height:1.0;font-weight:400;margin-bottom:6mm}
+.display-bundles .bundle-grid{display:flex;flex-direction:column;justify-content:space-between;gap:4mm;flex:1}
+.display-bundles .bundle-item{gap:2.5mm;padding-bottom:3.5mm;border-bottom:.2mm solid #b0bba6}
+.display-bundles .bundle-item:last-child{border:0;padding-bottom:0}
+.display-bundles .bundle-number{display:none}
+.display-bundles .bundle-item h3{font-size:12pt;line-height:1.3;font-weight:450}
+.display-bundles .bundle-item p{font-size:8.5pt;color:#62715e}
+.display-bundles .price{font-size:22pt;font-weight:450}
+.display-menu{display:flex;flex-direction:column;border-left:.25mm solid #abb59e;padding-left:8mm;min-width:0}
+.display-section-label{font-size:8pt;letter-spacing:.22em;font-weight:550;margin-bottom:6mm!important;color:#68795c}
+.display-menu .menu-list{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.display-menu .menu-item{display:grid;grid-template-columns:1fr auto;gap:3mm;padding-bottom:4mm;border-bottom:.2mm solid #b8c1ab}
+.display-menu .menu-item:last-child{border:0;padding-bottom:0}
+.display-menu .menu-item h3{font-size:15pt;font-weight:500;line-height:1.2}
+.display-menu .menu-item p{font-size:9pt;line-height:1.4;color:#61705a;margin-top:2mm}
+.display-menu .price{font-size:23pt;font-weight:400}
+.display-footer{border-top:.35mm solid #66765b;padding-top:5mm;text-align:center}
+.display-footer .slogan{font-size:10pt;margin-bottom:2.5mm}
+.display-footer .contacts{font-size:8pt}
+.display-footer .price-note{font-size:6.5pt;margin-top:2mm}
+.sheet[data-margin="print"] .display-content{padding:10mm 11mm 9mm;gap:7mm}
+.sheet[data-margin="print"] .display-header{padding-bottom:5mm}
+.sheet[data-margin="print"] .display-header h1{font-size:50pt}
+.sheet[data-margin="print"] .display-columns{gap:7mm}
+.sheet[data-margin="print"] .display-menu{padding-left:6mm}
+.sheet[data-margin="print"] .display-left{gap:6mm}
+.sheet[data-margin="print"] .display-menu .menu-item h3{font-size:14.5pt}
+.sheet[data-margin="print"] .display-menu .price{font-size:22pt}
+.sheet[data-margin="print"] .display-bundles h2{font-size:25pt;margin-bottom:5mm}
+.sheet[data-margin="print"] .display-bundles .bundle-item h3{font-size:11.5pt}
+.sheet[data-margin="print"] .display-bundles .price{font-size:21pt}
+
+/* 10 / ALBUM — a numbered editorial catalog, photograph and vermilion rules. */
+.design-album{background:#fcf7ec;color:#34322b}
+.design-album::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#b8a389 .3px,transparent .4px);background-size:2.6mm 2.6mm;opacity:.28;pointer-events:none}
+.album-content{padding:10mm 13mm 10mm;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:6mm}
+.album-header{border-bottom:.65mm solid #983c2e;padding-bottom:6mm}
+.album-topline{display:flex;align-items:center;justify-content:space-between;gap:7mm;margin-bottom:7mm}
+.album-topline .brand-logo{width:36mm}
+.album-issue{display:flex;flex-direction:column;align-items:flex-end;gap:1.3mm;color:#a04634;line-height:1.1}
+.album-issue span{font-size:8pt;letter-spacing:.21em;font-weight:500}
+.album-issue strong{font-family:'Barlow Condensed',Impact,sans-serif;font-size:19pt;letter-spacing:.035em}
+.album-feature{display:grid;grid-template-columns:.84fr 1fr;align-items:center;gap:8mm}
+.album-title{padding-bottom:4mm}
+.album-kicker{font-size:7pt;letter-spacing:.24em;color:#9f4635;font-weight:500}
+.album-title h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:61pt;line-height:.76;letter-spacing:-.05em;font-weight:500;margin-top:4mm;color:#5a3e31}
+.album-photo{width:100%;max-width:94mm;margin:0;background:#fffdfa;padding:2.5mm 2.5mm 3mm;border:.15mm solid #c5b7a2;box-shadow:1.1mm 1.4mm 0 #d8cebb;transform:rotate(1.2deg)}
+.album-photo img{display:block;width:100%;height:auto}
+.album-photo figcaption{font-size:7pt;letter-spacing:.035em;margin-top:2mm;color:#80664e;text-align:left}
+.album-menu .menu-list{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));column-gap:8mm;row-gap:3mm;counter-reset:album-menu}
+.album-menu .menu-item{counter-increment:album-menu;position:relative;padding:2mm 0 3mm 5.5mm;border-bottom:.2mm solid #b6a78f;gap:3mm}
+.album-menu .menu-item::before{content:"0" counter(album-menu);position:absolute;left:0;top:2.5mm;font-family:Outfit,Arial,sans-serif;font-size:7pt;letter-spacing:.02em;color:#a74633}
+.album-menu .menu-item h3{font-size:14.5pt;font-weight:550;line-height:1.2}
+.album-menu .menu-item p{font-size:9pt;line-height:1.35;color:#7f6f5f;margin-top:2mm}
+.album-menu .price{font-size:23pt;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;color:#963e2d}
+.album-menu .price small{font-size:.43em}
+.album-bundles{background:#f2e5cc;padding:5mm 6mm;border-top:.35mm solid #a64432}
+.album-bundle-title{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4mm;color:#994532}
+.album-bundle-title h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:25pt;line-height:1;font-weight:600;margin:0}
+.album-bundle-title>span{font-size:8pt;letter-spacing:.2em}
+.album-bundles .bundle-grid{column-gap:8mm;row-gap:4mm}
+.album-bundles .bundle-number{display:none}
+.album-bundles .bundle-item h3{font-size:11pt;font-weight:500;line-height:1.3}
+.album-bundles .bundle-item p{font-size:8.5pt;color:#786453}
+.album-bundles .price{font-family:'Cormorant Garamond',Georgia,serif;font-size:22pt;font-weight:600;color:#963e2d}
+.album-footer{border-top:.35mm solid #a64432;padding-top:4mm}
+.album-footer .slogan{font-size:10pt;margin-bottom:2mm}
+.album-footer .contacts{font-size:8pt}
+.album-footer .price-note{font-size:6.5pt;margin-top:1.5mm}
+.sheet[data-margin="print"] .album-content{padding:9mm 11mm 9mm;gap:5mm}
+.sheet[data-margin="print"] .album-header{padding-bottom:5mm}
+.sheet[data-margin="print"] .album-topline{margin-bottom:6mm}
+.sheet[data-margin="print"] .album-feature{gap:6mm}
+.sheet[data-margin="print"] .album-title h1{font-size:55pt}
+.sheet[data-margin="print"] .album-menu .menu-list{column-gap:6mm;row-gap:2.5mm}
+.sheet[data-margin="print"] .album-menu .menu-item{gap:2mm;padding-left:4.5mm}
+.sheet[data-margin="print"] .album-menu .menu-item h3{font-size:14pt}
+.sheet[data-margin="print"] .album-bundles{padding:4.5mm 5mm}
+.sheet[data-margin="print"] .album-bundles .bundle-grid{column-gap:6mm;row-gap:3.5mm}

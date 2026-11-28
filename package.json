@@ -1,0 +1,23 @@
+{
+  "name": "sweet-times-poster",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sweet Times poster gallery and deterministic print exports",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "dev": "node scripts/serve.mjs --directory dist",
+    "build:preview": "node scripts/build.mjs --preview",
+    "build": "node scripts/build.mjs",
+    "export": "node scripts/export-posters.mjs",
+    "validate": "node scripts/validate-exports.mjs",
+    "test": "node --test tests/export-contract.test.mjs"
+  },
+  "devDependencies": {
+    "fflate": "0.8.3",
+    "pdf-lib": "1.17.1",
+    "playwright": "1.62.1",
+    "sharp": "0.35.5"
+  }
+}

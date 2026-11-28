@@ -1,0 +1,50 @@
+{
+  "verified_at": "2026-11-28",
+  "brand_links_source": "https://github.com/stsweettimes/links/blob/main/links.json",
+  "source_commit": "e7058de762a0ec598297140c2b525b3da56562ce",
+  "contacts": {
+    "instagram": "https://www.instagram.com/sweettimes.tempe",
+    "whatsapp": "https://wa.me/6285216948899",
+    "whatsapp_source_literal": "https://wa.me/+6285216948899",
+    "whatsapp_display": "+62 852-1694-8899",
+    "shopee": "https://shopee.co.id/sweettimes.tempe",
+    "blibli": "https://blibli.onelink.me/GNtk/kedgl0xv",
+    "email": "tempe.sweettimes@gmail.com",
+    "links": "https://stsweettimes.github.io/links/"
+  },
+  "slogan": "Pilihan Cerdas Pecinta #Superfood",
+  "photos": [
+    {
+      "filename": "tempe-chips.jpeg",
+      "source": "https://github.com/stsweettimes/links/blob/main/assets/docs/Sweet%20Times%20Company%20Profile.pdf",
+      "source_page": 9,
+      "pdf_xref": 730,
+      "width_px": 1118,
+      "height_px": 745,
+      "provenance": "Original embedded photograph extracted without modification from user-owned brand company profile. Supplied first-party brand source for this authorized poster project; no general public reuse license asserted.",
+      "max_width_mm_at_300dpi": 94.7
+    },
+    {
+      "filename": "tempe-higienis-assortment.jpeg",
+      "source": "https://github.com/stsweettimes/links/blob/main/assets/docs/Sweet%20Times%20Company%20Profile.pdf",
+      "source_page": 6,
+      "pdf_xref": 643,
+      "width_px": 1275,
+      "height_px": 850,
+      "provenance": "Original embedded photograph extracted without modification from user-owned brand company profile. Supplied first-party brand source for this authorized poster project; no general public reuse license asserted.",
+      "max_width_mm_at_300dpi": 107.9
+    }
+  ],
+  "design_observations": [
+    "Peach and warm cream backgrounds, brown type and orange accents.",
+    "Leafy soybean motifs around margins and preserved logo.",
+    "Small crowned tempeh mascot; bold headings and simple product labeling.",
+    "Company profile uses dense text, but new posters should favor legible menu hierarchy."
+  ],
+  "menu_notes": [
+    "Company Profile contains no bazaar menu prices.",
+    "The six menu items and four bundle offers follow the user-approved menu of 28 September 2026, including 3 packs Tempe Chips for55K. Marketplace prices were not used as authority.",
+    "Do not add products, portions, event dates, venues or certification marks unless confirmed."
+  ],
+  "font_notes": "Original links site includes Playlist Script.otf by Artimasa. Its embedded metadata says Copyright (c) 2016 by Artimasa. All rights reserved. No license file in repo. Prefer preserving the uploaded logo for exact brand script rather than redistributing this font without checking its license."
+}
