@@ -7,12 +7,12 @@ export const collections = new Map([['bazaar-dec-2026', designs]]);
 export const projects = [{
   id: 'bazaar-dec-2026',
   title: 'Bazaar Dec 2026',
-  description: 'Sepuluh arah desain untuk menu Sweet Times. Delapan tanpa foto produk, dua dengan foto asli.',
-  summary: 'Ten different directions for the Sweet Times menu, from quiet botanical layouts to bold typography.',
+  description: 'Menu Sweet Times untuk Bazaar Desember 2026.',
+  summary: 'Menu Sweet Times · A4 · 10 desain',
   created: '2026-11-28',
   format: {widthMm:210, heightMm:297, marginMm:8, dpi:300},
   contentNote: 'Menu dan harga mengikuti daftar yang disetujui pada 28 September 2026.',
-  assetNote: 'Product photographs: original Sweet Times company profile. Brand assets are preserved.',
+  assetNote: 'Logo dan maskot asli Sweet Times. Ilustrasi dekoratif dibuat dengan AI. Visual makanan dibuat dengan AI dari deskripsi menu; keripik dan tempe menggunakan foto Sweet Times sebagai referensi.',
   pages: designs.map(({id, name, description, hasPhoto})=>({id,name,description,hasPhoto}))
 }];
 

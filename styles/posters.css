@@ -31,6 +31,13 @@ body{font-family:Outfit,Arial,sans-serif;color:#3b3027;-webkit-print-color-adjus
 .slogan{font-size:10pt;line-height:1.4;font-weight:400}
 .slogan strong{font-weight:600}
 .contacts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2mm;font-size:8.5pt;letter-spacing:.015em;line-height:1.4}
+.contacts a{display:inline-flex;align-items:center;gap:1.7mm;color:inherit;text-decoration:none;white-space:nowrap}
+.contact-icon{width:3.8mm;height:3.8mm;flex:none;display:block}
+.poster-art{position:absolute;pointer-events:none;object-fit:contain}
+.poster-footer.with-qr{display:grid;grid-template-columns:1fr 19mm;align-items:center;gap:5mm}
+.contact-qr{display:flex;flex-direction:column;align-items:center;gap:1mm;width:19mm;color:inherit;text-decoration:none;flex:none}
+.contact-qr img{width:19mm;height:19mm;background:white;padding:.6mm}
+.contact-qr span{font-size:6.7pt;letter-spacing:.015em;white-space:nowrap;background:#fff8e9;color:#334432;padding:.4mm .8mm}
 .poster-footer .slogan{margin-bottom:3mm}
 .price-note{display:block;font-size:6.7pt;line-height:1.4;margin-top:2mm;opacity:.72}
 .botanical{position:absolute;pointer-events:none}

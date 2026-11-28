@@ -6,14 +6,15 @@ This guide is for people authorized to maintain the Sweet Times poster collectio
 
 A project is a named collection; a page is one downloadable composition within it. **Bazaar Dec 2026** is one project with ten alternative A4 menu designs. Future projects may contain different designs, a sequence of related pages, or both.
 
+The landing page must list projects only. It may feature the newest project, with other project cards below. Do not place individual page/design tiles, design filters, or a page gallery on the landing page. Individual pages belong inside their project viewer.
+
 Register projects in `posters/registry.mjs`. The registry has two coordinated exports: `projects` provides public metadata, while `collections` maps each project ID to that project's design definitions and render functions. `renderPage(projectId, pageId)` resolves both IDs and returns the markup for one page. Each project declares its physical format independently of the browser window:
 
 ```js
 {
   id: "bazaar-dec-2026",
   title: "Bazaar Dec 2026",
-  description: "Ten A4 menu designs for Sweet Times.",
-  summary: "Ten different compositions for the Sweet Times menu.",
+  description: "Sweet Times menu for December 2026.",
   created: "2026-11-28",
   format: {
     name: "A4",
@@ -23,12 +24,12 @@ Register projects in `posters/registry.mjs`. The registry has two coordinated ex
     dpi: 300
   },
   contentNote: "Menu approved on 28 September 2026.",
-  assetNote: "Original Sweet Times brand assets and product photographs.",
+  assetNote: "Original Sweet Times logo and mascot. Generated decorative art and menu food images; chips and plain tempe use original appearance references.",
   pages: [
     {
       id: "botanica",
       name: "Botanica",
-      description: "A botanical menu composition.",
+      description: "Menu Sweet Times",
       hasPhoto: false
     }
   ]
@@ -37,7 +38,9 @@ Register projects in `posters/registry.mjs`. The registry has two coordinated ex
 
 Keep project IDs unique across the registry and page IDs unique within their project. A different project may reuse a page ID because renderer lookup is scoped by project. Use lowercase words separated by hyphens for URLs and filenames. The example illustrates the metadata shape; the actual project contains all ten pages.
 
-`summary`, `contentNote`, `assetNote`, and `format.name` are optional. `summary` supplies the gallery-card description, falling back to `description`. `contentNote` records the approval/source context; `assetNote` records the project's actual image provenance. `format.name` supplies a display label such as A4; dimensions remain authoritative. The gallery calculates page/photo counts and pixel dimensions from metadata, so do not add hardcoded counts or output sizes to the interface.
+`summary`, `contentNote`, `assetNote`, and `format.name` are optional metadata. `contentNote` records the approval/source context; `assetNote` records the project's actual image provenance, including generated assets. The gallery does not display descriptive metadata as promotional copy. Its cards show names, dates, page counts, paper size and file formats. `format.name` supplies a display label such as A4; dimensions remain authoritative. Calculate counts and pixel dimensions from metadata instead of adding hardcoded values to the interface.
+
+The existing `hasPhoto` property is a compatibility field that identifies a page containing menu product imagery. It does not assert that the image is a real photograph. Use the neutral label **Product images** in the interface, and keep the actual provenance in the project metadata and asset documentation.
 
 ### Register a new project
 
@@ -59,9 +62,9 @@ Keep project IDs unique across the registry and page IDs unique within their pro
    ```
 
 4. Load any new poster stylesheet from `poster.html`. Scope design selectors so that pages in different projects do not accidentally share styling. The shared print renderer creates `.sheet` and `.artwork`; a design returns its inner content, normally inside `.poster-content`.
-5. Add original assets and their provenance, then run the full build. Every registered page receives exports and previews in both margin modes. Adding a page requires no hand-written download URLs or new dialog controls.
+5. Add the assets and their provenance, then run the full build. Every registered page receives exports and previews in both margin modes. Adding a page requires no hand-written download URLs or new dialog controls.
 
-The snippets show the existing project's registration pattern. Extend the current exports rather than replacing them or dropping the existing `getProject()` and `renderPage()` functions. The order of `projects` controls the project list, and its first entry is the featured collection on the landing page. Page order controls navigation, combined PDFs, and numbered download filenames.
+The snippets show the existing project's registration pattern. Extend the current exports rather than replacing them or dropping the existing `getProject()` and `renderPage()` functions. The landing page sorts projects by their `created` date, newest first, and features the newest project. Page order controls navigation, combined PDFs, and numbered download filenames.
 
 Open a single design directly with:
 
@@ -91,7 +94,7 @@ For each new design:
 4. Keep all meaningful text and images inside the selected content area.
 5. Check the two versions independently at full size before accepting their previews.
 
-Decorative overflow is deliberate only within the physical page. Text, logos, prices, food images, and QR codes must never be clipped to solve a spacing problem. If content does not fit, revise spacing or structure; do not silently hide it.
+Decorative art may be intentionally clipped at the artwork boundary. In print-margin mode, nothing may spill into the white margin. Text, logos, prices, food images, and QR codes must never be clipped to solve a spacing problem. If content does not fit, revise spacing or structure; do not silently hide it.
 
 ## Shared menu content
 
@@ -115,34 +118,73 @@ The starting menu for **Bazaar Dec 2026** is the user's last approved menu, date
 | Tempe-Kwa + 1 pack Tempe Chips | Rp50.000 |
 | 3 packs Tempe Chips | Rp55.000 |
 
-That date describes the content's approval history. It is shown in project details for maintainers and reviewers, not as a draft notice on the printed posters. Update both the menu data and its approval/source note when new information is confirmed. Public marketplace prices may differ and must not silently replace the approved bazaar prices.
+That date describes the content's approval history. Keep it in the project metadata and documentation for maintainers and reviewers, not as a draft notice on the printed posters. Update both the menu data and its approval/source note when new information is confirmed. Public marketplace prices may differ and must not silently replace the approved bazaar prices.
 
 Do not invent a venue, exact event dates, opening hours, discounts, scarcity, nutritional claims, or certifications. A project name is not evidence for those details.
 
-## Brand and copy
+## Copy rules for posters and gallery
 
-The established slogan is **Pilihan Cerdas Pecinta #Superfood**. It may be used as written. Prefer direct menu labels, useful product information, and clear pricing. Do not add sentimental, exaggerated, or novelty slogans just to fill space.
+These rules apply to printed posters, gallery headings, project cards, page details, download dialogs, badges and status messages. They are not optional style suggestions.
 
-The collection draws on the brand's peach, cream, brown, orange, and botanical palette, while allowing clearly different compositions and typography. Differences between designs should be visible in hierarchy and structure, not just in background color.
+Use only content with a clear function: names, dates, menu information, quantities, prices, contact details and necessary interface labels. File formats, physical dimensions, selected-page counts, download status and usage terms are functional information. The approved slogan **Pilihan Cerdas Pecinta #Superfood** may be used exactly as written.
 
-Use the original logo and mascot assets under `assets/brand`. Preserve their proportions, wording, artwork, and colors. Fit them with proportional image sizing; do not retype the logo, stretch it, recolor it, or replace it with an approximation. Select an existing supplied variant when a different shape works better.
+Do not add promotional filler or commentary about the composition, creative process, tools or production workflow. This excludes “Made for print,” “The same composition on every screen,” “Ten different directions,” “Browse projects. Find a design.” and “HTML · CSS · Made for A4.” Do not create replacement slogans, motivational lines or decorative claims to fill empty space. Use spacing, typography, artwork and material detail to complete the composition.
 
-Use real product photographs under `assets/photos`. The two photo-led Bazaar designs use photographs extracted unchanged from Sweet Times' own company profile. Do not generate a food image and present it as the product. Keep any future proposed illustrative product concepts distinct from the actual product photography.
+Keep maintainer explanations in this guide and provenance records, not in customer-facing poster copy or gallery prose. Metadata descriptions are not permission to introduce marketing sentences into the interface. Unless the user explicitly requests otherwise, keep gallery copy to functional labels and project facts.
 
-Eight of the ten starting designs have no product photographs; the logo and mascot are brand illustrations and do not count as product photographs. The other two designs allow comparison with actual product images. Preserve that 8/2 split unless the user requests a change.
+## Brand and visual assets
+
+The original logo and mascot are under `assets/brand/`. Preserve their proportions, wording, artwork and colors. Use proportional image sizing and an appropriate supplied variant. Do not redraw or retype the logo, stretch it, recolor it, or replace the mascot with an approximation.
+
+HTML and CSS remain the poster authoring system. Use JavaScript for shared content and rendering where useful. Finished bitmap assets, generated illustrations, textures, materials and layered depth are valid parts of those compositions. The user has explicitly authorized rich generated artwork where the theme calls for it. Keep menu text, prices, layout and controls editable as code rather than flattening the entire poster into a generated image.
+
+Themed designs need finished visual assets when their concept depends on botanical detail, paper, sculpture or atmosphere. Simple colored blocks and generic decorations are not a substitute for the visual work those themes require. Compose the assets with deliberate hierarchy, cropping, light, shadow and whitespace so they support a readable menu. Distinct designs should differ in structure, typography and imagery, not just background color.
+
+The current decorative asset set is under `assets/art/`:
+
+- `botanical-cluster.png`
+- `night-botanical.png`
+- `peach-sculpture.png`
+- `paper-texture.png`
+- `botanical-engraving.png`
+- `woven-paper.png`
+
+These are generated decorative assets, not replacements for the original Sweet Times logo or mascot.
+
+## Menu food imagery and provenance
+
+For **Bazaar Dec 2026**, eight designs contain no menu food imagery. Brand logos, the mascot, botanical motifs and non-food decorative materials do not count as menu food images. **Etalase** and **Album** are the two food-image designs. Preserve this 8/2 split unless the user changes it.
+
+Those two designs must depict the menu foods themselves. A bag, label, box or assortment of packaged tempe is not a substitute for food imagery. Show the relevant dish or food with enough detail to relate it to the menu entry, and keep the image secondary to legible names, portions and prices.
+
+The user's latest instruction authorizes generating missing food images from the menu descriptions. This supersedes the earlier restriction against generating food images. Generated images are permitted here; presenting them as documentary photographs of actual prepared products is not. Record their generated origin explicitly in `assetNote` and the project's asset provenance. Use neutral **Product images** language in the gallery rather than **Original photos** or **Actual product photos**.
+
+The five generated food assets are:
+
+| Asset under `assets/products/` | Menu use | Source guidance |
+| --- | --- | --- |
+| `parade-tempe.png` | Paket Nasi Parade Tempe | Based on the menu description: rice with tempe katsu, tempe lada hitam and tempe kecombrang |
+| `tempeballen.png` | Tempeballen + Cheese Dip | Based on the menu description; include the cheese dip |
+| `tempe-kwa.png` | Tempe-Kwa | Based on the supplied product description |
+| `tempe-chips.png` | Tempe Chips | Generated using original Sweet Times chips appearance references |
+| `tempe-higienis.png` | Both Tempe Higienis Reguler and Tempe Higienis GMO Free | Generated using original Sweet Times plain-tempe appearance references; the same asset serves both entries |
+
+Sharing the plain-tempe asset does not establish a visible difference between Reguler and GMO Free. Keep the menu names and prices distinct without inventing a visual distinction, new package, ingredient or claim.
+
+Original Sweet Times photographs remain untouched under `assets/photos/` as appearance references. Preserve them and distinguish them from the generated files under `assets/products/`. When a generated image uses a reference, record both that it is generated and which reference informed its appearance. Do not rename generated assets or describe them in documentation as original company-profile photographs.
 
 ## Image and font quality
 
-Exporting a page at 300 DPI does not add detail to a small source photograph. Keep the chips photo (1118 px wide) at about 95 mm wide or less and the assortment photo (1275 px wide) at about 108 mm wide or less when native 300 DPI detail is desired. Preserve the originals and avoid repeated lossy recompression.
+A 300 DPI export does not add detail to a small bitmap source. Choose source assets with enough native pixels for their printed size; the width at native resolution is `pixel width / dpi × 25.4` millimeters. Inspect the new art and food assets at the sizes actually used in both margin versions. Avoid distorted proportions, soft oversized assets, accidental halos, repeated lossy recompression and cropping that changes the meaning of a dish. Keep originals and generated source assets available for later revisions.
 
-Self-host production fonts in `assets/fonts` and retain their license files. A production export must wait until its fonts and images are fully loaded. Do not rely on a system font silently standing in for a missing brand font or on a remote font service being available at export time. Third-party font and software permissions remain separate from the proprietary poster license; see [third-party notices](../THIRD_PARTY_NOTICES.md).
+Self-host production fonts in `assets/fonts/` and retain their license files. A production export must wait until its fonts and images are fully loaded. Do not rely on a system font silently standing in for a missing brand font or on a remote font service being available at export time. Third-party font and software permissions remain separate from the proprietary poster license; see [third-party notices](../THIRD_PARTY_NOTICES.md).
 
 ## Export contract
 
 The build generates both margin variants from the original HTML/CSS artboards. Each A4 variant at 300 DPI has:
 
 - A full-resolution **2480 × 3508 px PNG**, corresponding to A4 at 300 DPI after whole-pixel rounding.
-- A **210 × 297 mm PDF** rendered directly from HTML/CSS, preserving text and vector shapes where the browser supports them. Included photographs and raster logos retain their source resolution.
+- A **210 × 297 mm PDF** rendered directly from HTML/CSS, preserving text and vector shapes where the browser supports them. Included decorative art, food images and raster logos retain their source resolution.
 - A smaller preview used only for browsing.
 
 For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. The total number of page variants is twice the sum of registered pages: the starting ten-page collection produces twenty variants. Every project also receives one all-page PDF per margin mode. Assets may be shared between projects when their provenance and permissions allow it; neither asset count nor page count is fixed by the interface.
@@ -154,6 +196,8 @@ A changed poster, font, asset, menu value, or margin rule requires regenerating 
 ## Review before publishing
 
 Review all affected designs in both margin modes. Check the menu against the shared source, then inspect the full-resolution PNGs and rendered PDFs for clipping, unintended line breaks, inconsistent prices, image distortion, missing fonts, and unreadable contrast. Confirm the PDF page size and the PNG dimensions.
+
+Review copy on both the posters and the gallery against the functional-copy rule. Check that the landing page contains project cards only, that individual pages appear within projects, and that generated food imagery has accurate provenance.
 
 In the gallery, verify opening a project, changing pages, changing margins, and downloading one page, a selected group, and all pages. For PDF selections of more than one page, verify both one combined PDF and a ZIP containing one PDF per page. Check PNG ZIPs, filename ordering, and selected-page order. Confirm exports are identical regardless of display zoom or screen size.
 

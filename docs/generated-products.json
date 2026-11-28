@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "created": "2026-11-28",
+  "purpose": "Food imagery for the Etalase and Album menu designs in Bazaar Dec 2026.",
+  "generationTool": "OpenAI built-in image generation",
+  "authorization": "The user requested food imagery instead of package photographs and authorized generation of missing menu food assets.",
+  "disclosure": "These assets are generated food illustrations rendered in a photographic style. They are not documentary photographs of finished Sweet Times servings. Plating and apparent quantities, except the visible ten Tempeballen, are illustrative.",
+  "assetTreatment": "Generated PNG files copied unchanged from image-generation outputs. Transparent alpha backgrounds retained. No artificial upscaling or raster repainting was applied.",
+  "commonDirection": "Warm-neutral light from upper left, approximately 40-degree elevated three-quarter view, minimal ivory ceramic plates, transparent backgrounds, no packaging, text or invented branding.",
+  "sources": [
+    {
+      "id": "approved-menu",
+      "description": "Sweet Times menu and prices last approved by the owner on 28 September 2026, recovered from project context.",
+      "status": "Owner-approved product identities and portions; not inferred from store listings."
+    },
+    {
+      "id": "company-profile",
+      "description": "Sweet Times Company Profile PDF from the brand's own links repository.",
+      "url": "https://github.com/stsweettimes/links/blob/main/assets/docs/Sweet%20Times%20Company%20Profile.pdf",
+      "commit": "e7058de762a0ec598297140c2b525b3da56562ce",
+      "use": "Appearance references for chips and fresh tempe. Product and event pages contained no usable close-up references for Parade Tempe, Tempeballen, or Tempe-Kwa."
+    }
+  ],
+  "assets": [
+    {
+      "id": "parade-tempe",
+      "file": "assets/products/parade-tempe.png",
+      "width": 1254,
+      "height": 1254,
+      "channels": "RGBA",
+      "sha256": "5ee849f724c74deea1233a55781c7aa43ada4b0eb4d305cfea6e7b2ca2bd5c66",
+      "basis": "Generated from the approved menu description.",
+      "menuIdentity": "Paket Nasi Parade Tempe: rice with tempe katsu, tempe lada hitam and tempe kecombrang.",
+      "sources": [
+        "approved-menu"
+      ],
+      "review": "All four food components visible. No packaging or branding.",
+      "prompts": [
+        "Generate a single isolated premium editorial food photograph asset for an Indonesian vegetarian tempe rice meal called Paket Nasi Parade Tempe. One simple broad shallow matte warm-ivory ceramic plate, viewed at a 40-degree elevated three-quarter angle. The plate contains FOUR clearly separated food components in a balanced realistic restaurant portion: a neat mound of steamed white rice; several golden crisp breaded tempe katsu strips with pale soybean-textured interior visible at a sliced edge; a small serving of bite-sized tempe cubes in glossy dark black-pepper sauce with visible cracked black pepper; and a small serving of golden tempe pieces lightly dressed with finely sliced pink torch-ginger flower (kecombrang) and minimal green herb slivers. No chicken or meat: every protein is Indonesian soybean tempe, visibly firm and soybean textured. Do not add unrelated dishes, eggs, satay, chili bowls or extravagant garnish. Soft warm-neutral studio daylight from upper left, realistic food texture, sophisticated natural restaurant photography, gentle contact shadow, no glossy plastic or CGI appearance. Plate fully visible, centered, roughly 8 percent transparent padding around every edge. Completely transparent alpha background outside the plate and faint shadow; no tabletop, no backdrop color, no painted checkerboard. No text, logo, package, utensils, hands, or crop cut-offs. Square high resolution composition, food-only asset."
+      ]
+    },
+    {
+      "id": "tempeballen",
+      "file": "assets/products/tempeballen.png",
+      "width": 1254,
+      "height": 1254,
+      "channels": "RGBA",
+      "sha256": "539ec435bf707bb36e9b47c8ff015fdb48e6bf9c3c49da8fedf67da185658f81",
+      "basis": "Generated from the approved menu description, then edited to correct the visible ball count.",
+      "menuIdentity": "Tempeballen + Cheese Dip, ready-to-eat serving of 10 pieces.",
+      "sources": [
+        "approved-menu"
+      ],
+      "review": "Exactly ten distinct whole balls visible in three rows: 3, 4 and 3. One cheese-dip ramekin. Frozen 12-piece option is described in menu text, not illustrated by this asset.",
+      "prompts": [
+        "Create a single isolated premium food photograph asset for an Indonesian tempe menu. Subject: exactly TEN (10) round tempe-based breaded croquette balls, warm golden brown crisp panko surface, all ten distinct and countable, carefully arranged in a natural compact 3-4-3 grouping on a simple shallow matte warm-ivory ceramic plate, together with one very small matching ramekin filled with smooth golden cheese dip at the upper right of the plate. This is Tempeballen + Cheese Dip, a vegetarian tempe snack; no meat, no extra food, no herbs, no salad, no utensil, no branding. Photograph at a 40-degree elevated three-quarter angle with professional soft warm-neutral studio daylight from upper left, realistic fine crumb texture, realistic food color and gentle contact shadow. Sophisticated editorial restaurant photography, not illustration, no plastic shine, no glossy CGI. Plate is fully visible and centered, with about 8 percent transparent padding around every edge; tight composed food asset filling the frame. Completely transparent alpha background outside the plate and the faint soft shadow, no tabletop or background color, no checkerboard painted into image. No text, logos, packaging, hands, or crop cut-offs. Square composition, high resolution.",
+        "Edit this food photo to fix the serving count. The reference currently shows NINE croquette balls. The final image must show exactly TEN whole distinct countable golden breaded tempe croquette balls, plus the cheese-dip ramekin. Add one extra matching whole ball, adjusting the plate size and arrangement as needed so nothing overlaps enough to hide a ball. Arrange as THREE in the back row, FOUR in the middle row, THREE in the front row: 3 + 4 + 3 = 10. Keep the cheese dip ramekin at upper right and preserve the beautiful food texture, soft warm-neutral light, ivory ceramic, photo realism, angle and visual style. Every ball must be a complete spherical snack, no halves or cut-open balls. Fully visible plate and no cropped objects, 8 percent transparent padding around every edge. Preserve transparent alpha background, no tabletop or text or packaging. This is exactly ten tempeballen with cheese dip."
+      ],
+      "rejectedIteration": "Initial image contained nine balls. It was revised and is not used in the posters."
+    },
+    {
+      "id": "tempe-kwa",
+      "file": "assets/products/tempe-kwa.png",
+      "width": 1254,
+      "height": 1254,
+      "channels": "RGBA",
+      "sha256": "dcfa176e7275bdc22177ab559738244f3ea6ccf92e786d8416cf92d8f62c0e19",
+      "basis": "Generated from the approved menu description.",
+      "menuIdentity": "Tempe-Kwa: tempe-based bak kwa style jerky, sold in a 100 g portion.",
+      "sources": [
+        "approved-menu"
+      ],
+      "review": "Thin caramel-brown pressed soybean sheets; no meat or packaging. The photographed-style arrangement does not measure or certify a 100 g weight.",
+      "prompts": [
+        "Generate a single isolated premium editorial food photograph asset for Tempe-Kwa, an Indonesian TEMPE-based vegetarian bak kwa style snack. Show a small attractive serving representing about 100 grams: several thin rectangular sheets of pressed soybean tempe jerky, overlapping casually on a simple shallow matte warm-ivory ceramic plate. The sheets are warm reddish-dark caramel brown, lightly glossy from sweet savory glaze, with subtly charred edges and a recognizable finely crumbled soybean grain texture inside the pressed sheets. Tempe bak kwa is thin, firm and slightly flexible, not thick steak, not bacon, not beef jerky strings, not sausage or any meat. No peppercorns scattered, no sesame topping, no garnish, no packaging. Photograph at a 40-degree elevated three-quarter angle with soft warm-neutral studio daylight from upper left, natural appetizing texture and gentle contact shadow. Sophisticated realistic food photography, no CGI or illustration. Plate fully visible and centered with roughly 8 percent transparent padding around every edge. Completely transparent alpha background outside plate and faint shadow; no tabletop, no backdrop color, no painted checkerboard. No text, logo, label, utensils, hands, or crop cut-offs. Square high resolution composition."
+      ]
+    },
+    {
+      "id": "tempe-chips",
+      "file": "assets/products/tempe-chips.png",
+      "width": 1254,
+      "height": 1254,
+      "channels": "RGBA",
+      "sha256": "747e53d21f325b475a54702d0cac9356d34fabe426604534444080dd3854d6fe",
+      "basis": "Generated with a first-party product photograph as an appearance reference.",
+      "menuIdentity": "Tempe Chips: thin round golden-brown tempe crisps.",
+      "sources": [
+        "approved-menu",
+        "company-profile"
+      ],
+      "reference": {
+        "source": "company-profile",
+        "page": 9,
+        "pdfImageObject": 730,
+        "originalDimensions": [
+          1118,
+          745
+        ],
+        "availableCopy": "assets/photos/tempe-chips.jpeg",
+        "description": "Original silver-pouch photograph with tempe chips on a clear glass dish. Only the food appearance informed the generated asset; the pouch, glass dish, board and lace were not retained."
+      },
+      "review": "Thin crisp slices with visible soybean texture; no packaging. This is a generated plate of chips rather than a cutout of the original photo.",
+      "prompts": [
+        "Create one isolated premium food photograph asset using the actual tempe chips in the provided photograph as the appearance reference. Preserve the reference food identity: small thin round to slightly irregular golden-brown tempe crisps with visible mottled soybean texture and a lightly crisp uneven edge. Present a generous small pile of these chips on a simple shallow matte warm-ivory ceramic plate. Remove the entire pouch, original glass dish, branding, wood board and lace. Show only the edible chips and the new minimal ceramic plate. Do not turn them into potato chips, nachos, crackers, or thick fried tempe. Photograph at a 40-degree elevated three-quarter angle with professional soft warm-neutral studio daylight from upper left, realistic fine crisp texture, realistic food color and gentle contact shadow. Sophisticated editorial restaurant photography, not illustration or CGI. Plate fully visible and centered, about 8 percent transparent padding around every edge; tightly composed food asset. Completely transparent alpha background outside the plate and faint shadow, no tabletop or background color, no checkerboard painted into image. No text, logos, packaging, hands, utensils, garnish, or crop cut-offs. Square composition, high resolution."
+      ]
+    },
+    {
+      "id": "tempe-higienis",
+      "file": "assets/products/tempe-higienis.png",
+      "width": 1254,
+      "height": 1254,
+      "channels": "RGBA",
+      "sha256": "5bb310f76fd75da476641c1f2bd6b6294d52ee215df09fe021526cc740e75e8c",
+      "basis": "Generated with a first-party product photograph as an appearance reference.",
+      "menuIdentity": "Plain fresh tempe, shared by Tempe Higienis Reguler and Tempe Higienis GMO Free.",
+      "sources": [
+        "approved-menu",
+        "company-profile"
+      ],
+      "reference": {
+        "source": "company-profile",
+        "page": 6,
+        "pdfImageObject": 646,
+        "originalDimensions": [
+          805,
+          537
+        ],
+        "description": "Original large packaged tempe block on a round wooden board. Reference used for pale soybean structure and block shape. The generated asset is unwrapped on an ivory plate."
+      },
+      "review": "One block and two slices expose the soybean texture. The same asset is deliberately used for both Reguler and GMO Free; no visible difference between these categories is asserted.",
+      "prompts": [
+        "Create a single isolated premium food photograph asset of plain Indonesian soybean tempe, using the actual tempe block in the reference photograph for realistic color, structure and shape. Show ONE unwrapped rectangular block of fresh uncooked tempe with two thick slices laid neatly against its front edge, exposing densely packed pale yellow soybean halves bound by clean white mycelium. Do not include plastic wrap, original label, any packaging, original wood board or tablecloth. Place the unwrapped tempe on a simple shallow matte warm-ivory ceramic plate, no garnish and no extra foods. Natural warm cream white, visibly authentic firm soybean texture, not tofu, not cheese, not bread, not a smooth solid. Photograph at a 40-degree elevated three-quarter angle with professional soft warm-neutral studio daylight from upper left, realistic gentle contact shadow and fine texture. Sophisticated editorial food photography, not illustration, no CGI. Plate fully visible and centered, roughly 8 percent transparent padding around all edges. Completely transparent alpha background outside the plate and faint shadow, no tabletop or backdrop color, no painted checkerboard. No text, logo, packaging, hands, utensils, or crop cut-offs. Square composition, high resolution. This neutral image will represent both regular and GMO-free tempe without implying any visible difference."
+      ]
+    }
+  ],
+  "publicationNotes": [
+    "Keep generated-image provenance available in project details or supporting documentation; do not describe these as original product photographs.",
+    "Menus remain editable HTML/CSS. These PNGs are only embedded food assets.",
+    "The original logo and mascot remain separate unchanged brand assets.",
+    "Future verified photographs can replace these assets without changing the product descriptions or prices."
+  ]
+}

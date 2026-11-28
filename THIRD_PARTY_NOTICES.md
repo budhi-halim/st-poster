@@ -55,6 +55,20 @@ The photographs in `assets/photos/` were extracted without modification from the
 | `tempe-chips.jpeg` | 9 | 1118 × 745 px |
 | `tempe-higienis-assortment.jpeg` | 6 | 1275 × 850 px |
 
-These are original brand photographs used for the authorized Sweet Times poster project. Public availability of the source PDF does not make the photographs stock assets or grant others a general reuse license.
+These original brand photographs are retained as appearance references for the generated chips and plain-tempe visuals. Public availability of the source PDF does not make the photographs stock assets or grant others a general reuse license.
 
 Contact and brand reference provenance is recorded in `docs/brand-sources.json`. The brand's [official links](https://stsweettimes.github.io/links/) establish the current contact destinations. Bazaar menu prices are based on the user's approved menu, not inferred from marketplace listings.
+
+## Contact icons
+
+The WhatsApp, Instagram and Shopee vector paths come from [Simple Icons](https://github.com/simple-icons/simple-icons). Their original SVG files and the upstream CC0 1.0 Universal license are retained in `assets/icons/`. `posters/icons.mjs` embeds the same paths in the posters so they print as vectors and inherit the composition's ink color. The respective brand owners retain their trademarks.
+
+The QR graphic in `assets/icons/contact-qr.svg` encodes `https://stsweettimes.github.io/links/`. It was generated from that URL; it is not an image-generation output.
+
+## Generated artwork and food visuals
+
+The six decorative PNGs in `assets/art/` were generated for this project with the built-in image-generation tool. Full prompts are in [generated-art.json](docs/generated-art.json).
+
+The five food PNGs in `assets/products/` were generated under the user's instruction to create missing menu imagery. The Parade Tempe, Tempeballen and Tempe-Kwa visuals use the approved menu descriptions. Chips and plain tempe use the original Sweet Times photographs above as appearance references. They are generated illustrations in a photographic style, not documentary photographs of finished Sweet Times servings. The same plain-tempe image is used for Reguler and GMO Free, without inventing a visible distinction.
+
+Full prompts, reference details and file hashes are recorded in [generated-products.json](docs/generated-products.json). Original logos and mascots remain unchanged. The proprietary license applies to rights held by Sweet Times to the extent protected by applicable law; it does not assert ownership of third-party marks or unprotectable material.

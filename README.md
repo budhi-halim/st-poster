@@ -2,7 +2,7 @@
 
 The HTML/CSS source and view-only gallery for Sweet Times posters. All future Sweet Times poster projects belong here. Designs remain editable as code, and downloads are generated at fixed print dimensions independently of the viewer's screen or zoom.
 
-**Current collection:** Bazaar Dec 2026 · 10 A4 menu designs · 8 without product photos, 2 with original Sweet Times product photos.
+**Current collection:** Bazaar Dec 2026 · 10 A4 menu designs · 8 without menu food imagery, 2 with generated menu food imagery.
 
 [Gallery address](https://budhi-halim.github.io/st-poster/) · [Authoring guide](docs/authoring.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -10,7 +10,7 @@ GitHub Pages is configured to deploy this repository through GitHub Actions. The
 
 ## Browse and download
 
-Open a project from the landing page to review its pages. The viewer supports zoom, page navigation, and selection of individual pages or the entire project. Editing takes place in the repository; the published gallery is view-only.
+The landing page lists projects only. The latest project can have a larger card; every other card also represents a complete project. Individual pages appear after opening a project, not as a separate grid on the landing page. The viewer supports zoom, page navigation, and selection of individual pages or the entire project. Editing takes place in the repository; the published gallery is view-only.
 
 | Selection | PNG | PDF |
 | --- | --- | --- |
@@ -19,15 +19,23 @@ Open a project from the landing page to review its pages. The viewer supports zo
 
 Choose **no margin** or **print margin** before downloading. For A4, the print version has an 8 mm margin inside the same 210 × 297 mm sheet. The composition lays out within that smaller content area; the sheet size stays unchanged. Both margin versions are available for every design.
 
-For the current A4 collection, PNG downloads are **2480 × 3508 px at 300 DPI** and PDFs are **210 × 297 mm**. Future projects declare their own physical dimensions, margin, and export DPI in the registry. PDFs retain browser-rendered text and vector shapes; photographs and original raster brand assets retain their source detail. Gallery thumbnails are separate, smaller files and are never used as download sources. Screen size, display zoom, and device-pixel ratio do not affect exported dimensions.
+For the current A4 collection, PNG downloads are **2480 × 3508 px at 300 DPI** and PDFs are **210 × 297 mm**. Future projects declare their own physical dimensions, margin, and export DPI in the registry. PDFs retain browser-rendered text and vector shapes; included illustrations, food images and raster brand assets retain their source detail. Gallery thumbnails are separate, smaller files and are never used as download sources. Screen size, display zoom, and device-pixel ratio do not affect exported dimensions.
 
 ## Bazaar Dec 2026
 
-The ten designs share one menu and four bundle definitions. They explore different type, spacing, color, botanical decoration, and mascot placement while preserving the supplied brand assets. Two designs use real photographs from Sweet Times' company profile. No product images are generated.
+The ten designs share one menu and four bundle definitions. HTML and CSS compose the typography, original brand assets, themed illustrations, textures and food imagery. The logo and mascot remain the supplied Sweet Times artwork.
 
-The initial menu and prices come from the user's last approval on **28 September 2026**. That source date is recorded in project details; it is not printed as a caveat on the posters. The complete menu is documented in the [authoring guide](docs/authoring.md#shared-menu-content). No event venue, specific bazaar dates, or opening hours have been invented.
+Eight designs contain no menu food imagery. **Etalase** and **Album** show the menu foods themselves, including rice with the three tempe preparations, Tempeballen with cheese dip, Tempe-Kwa, chips and plain tempe. Packaging photographs are not substitutes for those food images.
 
-The approved slogan is **Pilihan Cerdas Pecinta #Superfood**. Other poster copy stays factual and restrained.
+The user has authorized generating missing food images from the menu descriptions. The five PNGs in `assets/products/` are generated images; the chips and plain tempe also use original Sweet Times appearance references. One plain-tempe image is shared by the Reguler and GMO Free menu entries. These assets must not be described as documentary photographs of actual prepared products. Their generated origin is recorded in the project provenance. Original photographs remain unchanged under `assets/photos/` as references.
+
+The initial menu and prices come from the user's last approval on **28 September 2026**. That source date is recorded in the project metadata and authoring guide, not printed as a caveat on the posters. The complete menu is documented in the [authoring guide](docs/authoring.md#shared-menu-content). No event venue, specific bazaar dates, or opening hours have been invented.
+
+### Copy rule for posters and gallery
+
+Use functional labels, project or product names, dates, menu descriptions, quantities, prices and contact details. The only standing exception for a slogan is the approved **Pilihan Cerdas Pecinta #Superfood**.
+
+Do not add marketing filler, decorative slogans or commentary about the design process, tools or output. Phrases such as “Made for print,” “The same composition on every screen,” “Ten different directions” and “Browse projects. Find a design.” do not belong on either the posters or the gallery. Necessary interface labels, dimensions, file formats, status messages and usage terms remain appropriate. Rich artwork must carry the visual character without invented promotional copy.
 
 ## Run locally on Windows
 
@@ -84,7 +92,9 @@ Use the full build before publication. The preview-only command can intentionall
 | `app/` | Gallery navigation, selection, margin state, and original-file downloads |
 | `poster.html` | Fixed-artboard view used for review and export |
 | `assets/brand/` | Original supplied logos and mascots |
-| `assets/photos/` | Original Sweet Times product photographs |
+| `assets/products/` | Five generated menu food PNGs; plain tempe is shared by Reguler and GMO Free |
+| `assets/art/` | Generated themed artwork and textures used within HTML/CSS compositions |
+| `assets/photos/` | Unchanged original Sweet Times photographs retained as appearance references |
 | `assets/fonts/` | Self-hosted fonts and their licenses |
 | `scripts/` | Local server, build, export, and validation |
 | `tests/` | Export-contract checks |

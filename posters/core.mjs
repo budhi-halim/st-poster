@@ -1,3 +1,5 @@
+import { brandIcon } from './icons.mjs';
+
 // All menu prices and descriptions come from the menu approved on 28 September 2026.
 // Keep content separate from the artwork so every design stays in sync.
 export const menuItems = [
@@ -42,8 +44,12 @@ export function bundleRows(extra = '') {
 }
 export function bundlesBlock(title = 'Paket Bundling', extra = '') { return `<section class="bundles ${esc(extra)}"><h2>${esc(title)}</h2>${bundleRows()}</section>`; }
 export function slogan(extra = '') { return `<p class="slogan ${esc(extra)}">Pilihan Cerdas Pecinta <strong>#Superfood</strong></p>`; }
-export function contacts(extra = '') { return `<div class="contacts ${esc(extra)}"><span>@sweettimes.tempe</span><span>0852-1694-8899</span></div>`; }
-export function footer(extra = '') { return `<footer class="poster-footer ${esc(extra)}">${slogan()}${contacts()}<small class="price-note">Harga dalam ribuan rupiah</small></footer>`; }
+export function contacts(extra = '') {
+  return `<div class="contacts ${esc(extra)}"><a href="${brand.whatsappUrl}" aria-label="WhatsApp ${brand.whatsapp}">${brandIcon('whatsapp')}<span>${brand.whatsapp}</span></a><a href="${brand.instagramUrl}" aria-label="Instagram ${brand.instagram}">${brandIcon('instagram')}<span>@${brand.instagram}</span></a><a href="${brand.shopeeUrl}" aria-label="Shopee ${brand.instagram}">${brandIcon('shopee')}<span>${brand.instagram}</span></a></div>`;
+}
+export function qr(extra = '') { return `<a class="contact-qr ${esc(extra)}" href="${brand.linksUrl}" aria-label="Kontak dan toko Sweet Times"><img src="assets/icons/contact-qr.svg" alt="Kode QR kontak Sweet Times"><span>Kontak &amp; toko</span></a>`; }
+export function art(name, extra = '') { return `<img class="poster-art ${esc(extra)}" src="assets/art/${esc(name)}.png" alt="" aria-hidden="true">`; }
+export function footer(extra = '', withQR = false) { return `<footer class="poster-footer ${esc(extra)}${withQR ? ' with-qr' : ''}"><div class="footer-copy">${slogan()}${contacts()}<small class="price-note">Harga dalam ribuan rupiah</small></div>${withQR ? qr() : ''}</footer>`; }
 export function leaf(extra = '') {
   return `<svg class="botanical ${esc(extra)}" viewBox="0 0 180 320" fill="none" aria-hidden="true"><path d="M75 306C87 213 104 126 140 18" stroke="currentColor" stroke-width="2"/><path d="M97 208C21 210 6 164 10 135C67 138 93 160 97 208ZM110 163C164 160 183 123 177 94C127 97 108 124 110 163ZM124 110C62 102 48 67 52 43C106 50 124 75 124 110ZM137 67C170 47 169 19 160 2C135 24 132 44 137 67ZM87 259C150 247 168 215 164 185C105 193 87 225 87 259Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.2"/><path d="M12 138L94 205M176 96L112 161M54 46L122 108M163 187L89 257" stroke="currentColor" stroke-opacity=".55"/></svg>`;
 }

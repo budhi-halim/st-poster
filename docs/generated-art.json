@@ -1,0 +1,37 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-28",
+  "purpose": "Decorative assets for HTML/CSS poster compositions",
+  "assets": [
+    {
+      "path": "assets/art/botanical-cluster.png",
+      "prompt": "Use case: ads-marketing. Asset type: transparent botanical ornament for a sophisticated Indonesian tempe restaurant A4 menu. Generate a richly detailed natural soybean branch cluster: broad oval green soybean leaves with visible veins, curved stems, a few fuzzy green pods with 2-3 lobes, tiny pale lilac soybean blossoms, and 5 loose ivory-gold soybeans at its base. Elegant photographic botanical still life, soft warm directional studio light, tactile leaf surfaces, layered depth and gentle shadows within the isolated object. Composition: tall gracefully arching sprig, growing diagonally up and to the right, plenty of separation and deliberate silhouette. Entire cluster visible, no clipped leaves. Palette forest green, sage, soft yellow-cream and muted lilac. Truly transparent background, no background plane, no container, no food dish, no text, no logos, no watermark. Very high detail for print.",
+      "generated": true
+    },
+    {
+      "path": "assets/art/night-botanical.png",
+      "prompt": "Use case: ads-marketing. Asset type: full portrait background plate for a premium tempe menu; only decorative art, no layout or text. Portrait A4 aspect ratio. Deep dark espresso matte paper surface with a sophisticated botanical still life surrounding the edges: bronze-lit green soybean leaves and curved pods entering upper right corner and lower left corner, a few golden soybeans with small highlights, subtle thin etched botanical stems in the shadow. Cinematic warm raking light, highly tactile leaves and paper, quiet shadows, dark olive-black and burnished copper tones, no metallic glitter. Central 65 percent of width and 75 percent of height remains an almost uniform very dark espresso field with absolutely no objects so cream typography will be legible. Corner arrangements occupy no more than outer 20 percent; avoid full border frame, no text, no logo, no typography, no food dish. High-end editorial photography, graceful and restrained.",
+      "generated": true
+    },
+    {
+      "path": "assets/art/peach-sculpture.png",
+      "prompt": "Use case: stylized-concept. Asset type: portrait A4 background plate for a sophisticated Indonesian food brand menu. A tactile photoreal 3D studio composition in warm peach, terracotta, ivory, honey and tan. Sculpted smooth soybean-like oval organic forms, curved paper ribbons and layered arch forms sit along the upper left and lower right edges, with a finely grained warm peach plaster background and subtle long diagonal shadows. Materials: unglazed terracotta ceramic, satin cream paper, peach plaster; nuanced bevels and ambient occlusion, high-end editorial still-life. Central 70 percent stays flat soft warm ivory-peach, unobstructed, no objects behind text area. Keep depth concentrated along edges and top 15 percent, bottom 12 percent. No actual cooked food, no text, no letters, no logo, no watermarks. Rich visual detail without busy clutter, portrait composition.",
+      "generated": true
+    },
+    {
+      "path": "assets/art/paper-texture.png",
+      "prompt": "Use case: ads-marketing. Asset type: seamless-looking portrait A4 warm ivory handmade paper texture for a high-end menu background. Photograph of beautiful thick uncoated natural cotton paper, delicate short paper fibers and very subtle irregular grain visible at print scale, soft warm cream/ivory, nearly uniform lighting, no objects, no border, no writing, no stains, no folds, no dark edges. Highly detailed tactile microtexture but overall extremely light and low contrast so text remains perfectly legible. Flat straight-on macro surface scan, entire canvas filled with material. No text, no letters, no symbols, no watermark.",
+      "generated": true
+    },
+    {
+      "path": "assets/art/botanical-engraving.png",
+      "prompt": "Use case: illustration-story. Asset type: fine sepia botanical engraving with real transparent background for an elegant printed tempe menu. A single gracefully curving mature soybean plant branch with accurate oval trifoliate leaves, slender stems, delicate tiny flowers, and hanging plump fuzzy soybean pods. Antique botanical copperplate engraving style, beautiful engraved hatching and stippling, rich brown-black delicate ink, tiny hand-tinted muted sage touches on leaves and warm ochre pods, subtle off-white highlights contained within the plant, no rectangular paper backdrop. Tall airy composition diagonal sweep, all leaves and pods inside frame. Museum-quality nineteenth century plant illustration, detailed natural contours, refined and elegant. No scientific labels, no text, no lettering, no watermark, no border, no signature. Truly transparent background.",
+      "generated": true
+    },
+    {
+      "path": "assets/art/woven-paper.png",
+      "prompt": "Use case: ads-marketing. Asset type: portrait A4 background photograph for a refined Indonesian food market menu. Overhead still-life of a large clean warm ivory handmade cotton paper sheet resting on finely woven natural rattan. Warm tawny rattan weave visible as 15 percent width borders on left and right and a narrower border at top and bottom, softly uneven organic paper edge with a slight curl, natural low warm afternoon side lighting, convincing shadow of paper on rattan, delicate paper grain. A few tiny dry soybeans and a single slender soybean twig at the extreme upper left only, outside the paper. Central 72 percent width and 88 percent height is clean bright ivory paper with absolutely no objects, no stains. Rich handcrafted material texture at the outer edges; subtly reddish brown rattan, not yellow. No text, no logo, no letters, no graphics, no watermark. Sophisticated real editorial photography.",
+      "generated": true
+    }
+  ]
+}
