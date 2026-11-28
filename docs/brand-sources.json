@@ -1,5 +1,6 @@
 {
   "verified_at": "2026-11-28",
+  "menu_updated_at": "2026-11-29",
   "brand_links_source": "https://github.com/stsweettimes/links/blob/main/links.json",
   "source_commit": "e7058de762a0ec598297140c2b525b3da56562ce",
   "contacts": {
@@ -43,8 +44,25 @@
   ],
   "menu_notes": [
     "Company Profile contains no bazaar menu prices.",
-    "The six menu items and four bundle offers follow the user-approved menu of 28 September 2026, including 3 packs Tempe Chips for55K. Marketplace prices were not used as authority.",
+    "The eight preserved designs on pages 3–10 retain the six menu items and four bundle offers from the user-approved menu of 28 September 2026, including 3 packs Tempe Chips for 55K. Marketplace prices were not used as authority.",
+    "Maskot and Album, now pages 1 and 2, use the corrected menu supplied by the owner on 29 November 2026 for HUT Paroki Kosambi Baru. Their heading is All About Tempe.",
+    "The corrected event menu is: Paket Nasi Parade Tempe 25K (rice plus two tempe sides chosen from 4 pcs ballen, 1 pcs katsu, tempe lada hitam or tempe kecombrang); Tempeballen + Cheese Dip 25K (10 pcs ready to eat or 12 pcs frozen); Tempe Katsu 25K (mentai sauce, BBQ seasoning or Balado seasoning); Tempe Chips 1 pack 18K, 2 packs 35K, 3 packs 50K; Tempe Higienis Reguler 12.5K and GMO Free 14K. Bundle pricing applies only to chips on these two posters.",
+    "posters/bazaar-dec-2026/event-menu.mjs supplies the corrected content for Maskot and Album only. posters/core.mjs retains the earlier shared menu for the other eight designs.",
+    "The selected two posters omit the slogan, Instagram and WhatsApp details at the owner's request; Shopee remains. The brand contacts and slogan above remain source records and apply only where requested.",
+    "Both selected posters retain the supplied Sweet Times logo and mascot and include the black Halal Indonesia vector matching the owner's reference. Asset provenance is recorded in docs/halal-logo.json.",
     "Do not add products, portions, event dates, venues or certification marks unless confirmed."
+  ],
+  "page_order": [
+    "Maskot",
+    "Album",
+    "Botanica",
+    "Persik",
+    "Editorial",
+    "Pasar",
+    "Matcha",
+    "Malam",
+    "Kertas",
+    "Etalase"
   ],
   "font_notes": "Original links site includes Playlist Script.otf by Artimasa. Its embedded metadata says Copyright (c) 2016 by Artimasa. All rights reserved. No license file in repo. Prefer preserving the uploaded logo for exact brand script rather than redistributing this font without checking its license."
 }

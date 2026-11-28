@@ -1,0 +1,72 @@
+/* Only Maskot's selected event revision uses these classes. */
+.design-maskot .em-rays{position:absolute;width:118mm;height:118mm;right:-17mm;top:-31mm;border-radius:50%;background:repeating-conic-gradient(from 15deg,#f3b85e99 0 8deg,#ffeac58c 8deg 17deg);border:1mm solid #fff2d0;box-shadow:0 0 0 1.5mm #ba815630;opacity:.75}
+.design-maskot .em-dots{position:absolute;inset:0;background-image:radial-gradient(#af734737 .3mm,transparent .35mm);background-size:4mm 4mm;mask-image:linear-gradient(90deg,#000,transparent 14%,transparent 86%,#000)}
+.design-maskot .em-leaves{position:absolute;width:70mm;height:70mm;object-fit:contain;filter:drop-shadow(.8mm 1mm 1mm #754c293b);pointer-events:none}
+.design-maskot .em-leaves-top{left:-43mm;top:62mm;transform:rotate(20deg)}
+.design-maskot .em-leaves-bottom{right:-40mm;bottom:-26mm;transform:rotate(154deg)}
+.design-maskot .em-content{padding:9mm 12mm 9mm;display:grid;grid-template-rows:64mm minmax(0,1fr) 29mm 25mm 7mm;gap:3mm;color:#623b26}
+.design-maskot .em-header{display:grid;grid-template-columns:minmax(0,1fr) 58mm 14mm;gap:2mm;position:relative;align-items:start}
+.design-maskot .em-heading{position:relative;z-index:2}
+.design-maskot .em-heading .brand-logo{width:47mm;height:28mm;object-fit:contain;filter:drop-shadow(0 .5mm .5mm #94643235);margin-top:-2mm}
+.design-maskot .em-event{font-size:13.5pt;line-height:1.2;font-weight:550;color:#633b24;margin-top:1mm;white-space:nowrap;display:table;background:#fff1d6ee;box-shadow:1.3mm 0 0 #fff1d6ee,-1.3mm 0 0 #fff1d6ee;border-radius:.4mm}
+.design-maskot .em-heading h1{font-family:'Barlow Condensed',Impact,sans-serif;line-height:.84;letter-spacing:-.01em;color:#a84f29;margin-top:3mm;transform:rotate(-2deg);transform-origin:left center;text-shadow:.7mm .8mm 0 #ffe9b8,1.2mm 1.4mm 0 #613c28}
+.design-maskot .em-heading h1 span{display:block;font-size:36pt;font-weight:700;letter-spacing:.01em}
+.design-maskot .em-heading h1 strong{display:block;font-size:61pt;font-weight:700;margin-top:1.7mm;-webkit-text-stroke:.18mm #6b3d27}
+.design-maskot .em-mascot-stage{position:relative;height:64mm;align-self:end;isolation:isolate}
+.design-maskot .em-mascot{position:absolute;width:58mm;height:67mm;bottom:0;right:0;object-fit:contain;transform:rotate(4deg);filter:drop-shadow(1mm 1.5mm 1.1mm #98622d55);z-index:1}
+.design-maskot .em-shadow{position:absolute;height:4mm;left:4mm;right:2mm;bottom:2mm;border-radius:50%;background:#8d593a30;filter:blur(.8mm)}
+.design-maskot .em-header>.event-halal{width:13mm;height:23.3mm;object-fit:contain;justify-self:end;margin-top:1mm}
+.design-maskot .em-menu{position:relative;min-height:0;display:grid;grid-template-rows:1.35fr .8fr 1fr;gap:0;padding:3.5mm 5mm;background:#fff7e5 url('../assets/art/paper-texture.png') center/cover;border:.55mm solid #85502f;border-radius:6mm 2mm 6mm 2mm;box-shadow:1.2mm 1.2mm 0 #c2804f,1.7mm 1.7mm 0 .25mm #845031}
+.design-maskot .em-menu::before,.design-maskot .em-menu::after{content:'';position:absolute;top:-2.2mm;width:23mm;height:5mm;background:#e9b875b8;border:.2mm solid #c88a4e5e;box-shadow:0 .3mm .6mm #83572b22;transform:rotate(-5deg)}
+.design-maskot .em-menu::before{left:9mm}.design-maskot .em-menu::after{right:10mm;transform:rotate(5deg)}
+.design-maskot .em-dish{display:flex;flex-direction:column;justify-content:center;gap:1.6mm;padding:3mm 0;border-bottom:.35mm dashed #d2af83;min-height:0}
+.design-maskot .em-dish:last-child{border:0}
+.design-maskot .em-dish-heading{display:grid;grid-template-columns:10mm minmax(0,1fr) auto;align-items:center;gap:2.5mm;width:100%}
+.design-maskot .em-dish-icon{width:9.5mm;height:9.5mm;padding:1mm;background:#f6d997;border-radius:50%;color:#9b5b32;box-shadow:.4mm .4mm 0 #ca9c61;transform:rotate(-5deg)}
+.design-maskot .em-dish h3{font-family:Outfit,Arial,sans-serif;font-size:21pt;font-weight:650;line-height:1.08;letter-spacing:-.02em;color:#613a26}
+.design-maskot .em-dish .price{font-family:'Barlow Condensed',Impact,sans-serif;font-size:32pt;font-weight:700;color:#a64e28;letter-spacing:-.02em;line-height:1}
+.design-maskot .em-dish .price small{font-size:13pt;margin-left:.6mm;color:#7f492c}
+.design-maskot .em-dish>.item-copy{padding-left:12.5mm;width:100%}
+.design-maskot .em-dish p{font-size:14pt;line-height:1.24;color:#684d36;margin-top:0}
+.design-maskot .em-dish .event-choice-label{font-size:13.5pt;font-weight:550;margin-top:1.4mm}
+.design-maskot .em-dish .event-options ul{margin:1mm 0 0;padding-left:4.5mm;display:grid;grid-template-columns:1fr 1fr;gap:1.1mm 3mm;font-size:14pt;line-height:1.24;color:#684d36}
+.design-maskot .em-dish .event-options li{padding-left:.3mm}
+.design-maskot .em-ballen h3{font-size:20.5pt}
+.design-maskot .em-ballen .event-portions{font-size:14pt;line-height:1.35}
+.design-maskot .em-katsu .event-options ul{grid-template-columns:1fr 1fr}
+/* Normal alpha layers retain the dark panel in Chromium's PDF output. */
+.design-maskot .em-chips{position:relative;display:grid;grid-template-columns:43mm minmax(0,1fr);align-items:center;gap:4mm;background:linear-gradient(#2f4b2cf0,#2f4b2cf0),url('../assets/art/paper-texture.png') center/cover;color:#fff1d0;border:.8mm double #f2d190;outline:.2mm solid #385237;outline-offset:.4mm;box-shadow:.8mm 1mm 1.2mm #8356383d;padding:3mm 5mm}
+.design-maskot .em-chips h2{font-family:'Barlow Condensed',Impact,sans-serif;font-size:27pt;line-height:.93;letter-spacing:.01em;font-weight:700;color:#ffdf99;margin:0;text-shadow:.3mm .4mm 0 #273d29}
+.design-maskot .em-chips .event-price-list{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;text-align:center;align-items:center}
+.design-maskot .em-chips .event-price-list>div{padding:1mm 0;border-left:.25mm solid #d6bd844d}
+.design-maskot .em-chips dt{font-size:14pt;line-height:1.2;white-space:nowrap}
+.design-maskot .em-chips dd{margin:2mm 0 0}
+.design-maskot .em-chips .price{font-family:'Barlow Condensed',Impact,sans-serif;font-size:30pt;font-weight:700;letter-spacing:-.02em;color:#ffe3a5}
+.design-maskot .em-chips .price small{font-size:13pt}
+.design-maskot .em-fresh{display:grid;grid-template-columns:43mm minmax(0,1fr);align-items:center;gap:4mm;padding:3mm 5mm;background:#fff1dbe8;border:.3mm solid #b97d4f;border-radius:2mm;box-shadow:.5mm .8mm 0 #c8885e4d}
+.design-maskot .em-fresh h2{font-family:Outfit,Arial,sans-serif;font-size:20pt;font-weight:650;line-height:1.08;letter-spacing:-.02em;color:#70432a}
+.design-maskot .em-fresh .event-price-list{margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:4mm}
+.design-maskot .em-fresh .event-price-list>div{display:flex;flex-direction:column;align-items:center;gap:1.5mm;border-left:.25mm solid #c99e7559}
+.design-maskot .em-fresh dt{font-size:14pt;line-height:1.2;white-space:nowrap}
+.design-maskot .em-fresh dd{margin:0}
+.design-maskot .em-fresh .price{font-family:'Barlow Condensed',Impact,sans-serif;font-size:28pt;font-weight:700;color:#9f4e2d}
+.design-maskot .em-fresh .price small{font-size:12pt}
+.design-maskot .em-footer{display:flex;justify-content:space-between;align-items:center;gap:5mm;padding:0 1mm;color:#6f442c}
+.design-maskot .em-footer .event-shop{display:inline-flex;align-items:center;gap:1.8mm;font-size:12pt;line-height:1.2;text-decoration:none;color:inherit;white-space:nowrap}
+.design-maskot .em-footer .contact-icon{width:4.2mm;height:4.2mm}
+.design-maskot .em-footer small{font-size:10.5pt;line-height:1.2;white-space:nowrap}
+.sheet[data-margin='print'] .design-maskot .em-content{padding:8mm 10mm;grid-template-rows:58mm minmax(0,1fr) 29mm 25mm 7mm;gap:3mm}
+.sheet[data-margin='print'] .design-maskot .em-header{grid-template-columns:minmax(0,1fr) 51mm 13mm;gap:2mm}
+.sheet[data-margin='print'] .design-maskot .em-heading .brand-logo{width:43mm;height:25mm}
+.sheet[data-margin='print'] .design-maskot .em-heading h1{margin-top:2.4mm}
+.sheet[data-margin='print'] .design-maskot .em-heading h1 span{font-size:34pt}
+.sheet[data-margin='print'] .design-maskot .em-heading h1 strong{font-size:56pt;margin-top:1.5mm}
+.sheet[data-margin='print'] .design-maskot .em-mascot-stage{height:58mm}
+.sheet[data-margin='print'] .design-maskot .em-mascot{width:51mm;height:60mm;right:0}
+.sheet[data-margin='print'] .design-maskot .em-menu{padding:3mm 4.5mm}
+.sheet[data-margin='print'] .design-maskot .em-dish h3{font-size:20pt}
+.sheet[data-margin='print'] .design-maskot .em-ballen h3{font-size:19.5pt}
+.sheet[data-margin='print'] .design-maskot .em-dish-heading{gap:2mm;grid-template-columns:9mm minmax(0,1fr) auto}
+.sheet[data-margin='print'] .design-maskot .em-dish>.item-copy{padding-left:11mm}
+.sheet[data-margin='print'] .design-maskot .em-dish .event-options ul{gap:1mm 2mm}
+.sheet[data-margin='print'] .design-maskot .em-chips,.sheet[data-margin='print'] .design-maskot .em-fresh{grid-template-columns:39mm minmax(0,1fr);gap:3mm;padding-left:4mm;padding-right:4mm}

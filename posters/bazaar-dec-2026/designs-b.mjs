@@ -1,3 +1,5 @@
+import { renderMaskotEvent } from './maskot-event.mjs';
+import { renderAlbumEvent } from './album-event.mjs';
 import { logo, mascot, menuItems, menuList, bundleRows, bundlesBlock, footer, contacts, slogan, price, esc, lines } from '../core.mjs';
 
 const ART = {
@@ -71,16 +73,8 @@ export const designsB = [
   },
   {
     id:'maskot',name:'Maskot',hasPhoto:false,
-    description:'Maskot asli menjadi karakter utama di antara pita menu, stiker ilustrasi, dan lapisan persik serta madu.',
-    render:()=>`
-      <div class="play-ray-field" aria-hidden="true"></div><div class="play-dots" aria-hidden="true"></div>
-      ${foliage('play-foliage-one')}${foliage('play-foliage-two')}
-      <div class="poster-content play-content">
-        <header class="play-header"><div class="play-title">${logo()}<p class="eyebrow">Bazaar · Desember 2026</p><h1>MENU</h1></div><div class="play-mascot-stage"><span class="play-sticker-star star-one" aria-hidden="true">✦</span><span class="play-sticker-star star-two" aria-hidden="true">✦</span>${mascot('sun','play-mascot')}<span class="play-stage-shadow" aria-hidden="true"></span></div></header>
-        <section class="play-menu" aria-label="Menu satuan">${illustratedMenu()}</section>
-        <section class="bundles play-bundles"><div class="play-bundle-heading"><h2>Paket Bundling</h2><span aria-hidden="true">✦</span></div>${bundleRows()}</section>
-        ${footer('play-footer')}
-      </div>`
+    description:'Menu HUT Paroki Kosambi Baru dengan maskot Sweet Times, palet persik dan hijau, serta ilustrasi menu.',
+    render:renderMaskotEvent
   },
   {
     id:'etalase',name:'Etalase',hasPhoto:true,
@@ -96,14 +90,7 @@ export const designsB = [
   },
   {
     id:'album',name:'Album',hasPhoto:true,
-    description:'Jurnal menu dengan enam ilustrasi fotografis hidangan, kertas hangat, cap merah bata, dan komposisi editorial.',
-    render:()=>`
-      <div class="album-back-paper" aria-hidden="true"></div>${foliage('album-foliage-top')}${foliage('album-foliage-bottom')}
-      <div class="poster-content album-content">
-        <header class="album-header"><div class="album-title"><p class="eyebrow">Bazaar · Desember 2026</p><h1>Daftar<br><em>menu.</em></h1></div><div class="album-brand">${logo()}<div class="album-seal" aria-hidden="true"><span>SWEET TIMES</span><strong>12<br>2026</strong></div></div></header>
-        <section class="album-menu" aria-label="Menu satuan">${photoMenu()}</section>
-        <section class="bundles album-bundles"><div class="album-bundle-title"><h2>Paket Bundling</h2><span aria-hidden="true">01 — 04</span></div>${bundleRows()}</section>
-        <footer class="poster-footer album-footer">${slogan()}${contacts()}<small class="price-note">Harga dalam ribuan rupiah</small></footer>
-      </div>`
+    description:'Menu HUT Paroki Kosambi Baru dengan visual hidangan, maskot Sweet Times, dan kolase kertas hangat.',
+    render:renderAlbumEvent
   }
 ];

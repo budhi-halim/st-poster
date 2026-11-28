@@ -1,7 +1,12 @@
 import { designsA } from './bazaar-dec-2026/designs-a.mjs';
 import { designsB } from './bazaar-dec-2026/designs-b.mjs';
 
-export const designs = [...designsA, ...designsB];
+const allDesigns = [...designsA, ...designsB];
+const selectedIds = ['maskot', 'album'];
+export const designs = [
+  ...selectedIds.map(id => allDesigns.find(design => design.id === id)),
+  ...allDesigns.filter(design => !selectedIds.includes(design.id))
+];
 // Page IDs are scoped to their project, so another collection can reuse a name.
 export const collections = new Map([['bazaar-dec-2026', designs]]);
 export const projects = [{
@@ -11,7 +16,7 @@ export const projects = [{
   summary: 'Menu Sweet Times · A4 · 10 desain',
   created: '2026-11-28',
   format: {widthMm:210, heightMm:297, marginMm:8, dpi:300},
-  contentNote: 'Menu dan harga mengikuti daftar yang disetujui pada 28 September 2026.',
+  contentNote: 'Halaman 1–2 menggunakan menu HUT Paroki Kosambi Baru yang diperbarui pada 29 November 2026. Delapan desain lainnya mempertahankan menu sebelumnya.',
   assetNote: 'Logo dan maskot asli Sweet Times. Ilustrasi dekoratif dibuat dengan AI. Visual makanan dibuat dengan AI dari deskripsi menu; keripik dan tempe menggunakan foto Sweet Times sebagai referensi.',
   pages: designs.map(({id, name, description, hasPhoto})=>({id,name,description,hasPhoto}))
 }];

@@ -19,6 +19,12 @@
       "url": "https://github.com/stsweettimes/links/blob/main/assets/docs/Sweet%20Times%20Company%20Profile.pdf",
       "commit": "e7058de762a0ec598297140c2b525b3da56562ce",
       "use": "Appearance references for chips and fresh tempe. Product and event pages contained no usable close-up references for Parade Tempe, Tempeballen, or Tempe-Kwa."
+    },
+    {
+      "id": "event-menu-2026-11-29",
+      "description": "Corrected event menu supplied directly by the owner on 29 November 2026 for HUT Paroki Kosambi Baru.",
+      "status": "Applies only to the selected Maskot and Album designs. The other eight designs retain their existing menu and assets.",
+      "use": "Rice plus two selectable tempe side dishes, and the newly added Tempe Katsu with a choice of mentai sauce, BBQ seasoning or Balado seasoning."
     }
   ],
   "assets": [
@@ -131,6 +137,66 @@
       "prompts": [
         "Create a single isolated premium food photograph asset of plain Indonesian soybean tempe, using the actual tempe block in the reference photograph for realistic color, structure and shape. Show ONE unwrapped rectangular block of fresh uncooked tempe with two thick slices laid neatly against its front edge, exposing densely packed pale yellow soybean halves bound by clean white mycelium. Do not include plastic wrap, original label, any packaging, original wood board or tablecloth. Place the unwrapped tempe on a simple shallow matte warm-ivory ceramic plate, no garnish and no extra foods. Natural warm cream white, visibly authentic firm soybean texture, not tofu, not cheese, not bread, not a smooth solid. Photograph at a 40-degree elevated three-quarter angle with professional soft warm-neutral studio daylight from upper left, realistic gentle contact shadow and fine texture. Sophisticated editorial food photography, not illustration, no CGI. Plate fully visible and centered, roughly 8 percent transparent padding around all edges. Completely transparent alpha background outside the plate and faint shadow, no tabletop or backdrop color, no painted checkerboard. No text, logo, packaging, hands, utensils, or crop cut-offs. Square composition, high resolution. This neutral image will represent both regular and GMO-free tempe without implying any visible difference."
       ]
+    },
+    {
+      "id": "parade-tempe-event",
+      "file": "assets/products/parade-tempe-event.png",
+      "created": "2026-11-29",
+      "width": 1254,
+      "height": 1254,
+      "channels": "RGBA",
+      "sha256": "6042a6c58f46fe26c44db5bddc006ec017e425a7205c8d2bce58ef6e4810a2aa",
+      "bytes": 1986356,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "basis": "Generated from the corrected event menu, using an existing generated food asset for photographic consistency.",
+      "menuIdentity": "Rice with two tempe preparations: sliced tempe katsu and tempe in black-pepper sauce.",
+      "sources": [
+        "event-menu-2026-11-29"
+      ],
+      "reference": {
+        "asset": "parade-tempe",
+        "availableCopy": "assets/products/parade-tempe.png",
+        "kind": "Generated image, not an original product photograph.",
+        "description": "Existing generated food image used only for photography, plate, angle and tempe texture consistency"
+      },
+      "use": "Album event menu only. Separate filenames preserve the existing product assets used by the remaining designs.",
+      "review": "White rice, sliced tempe katsu and black-pepper tempe are visible. Exactly two side-dish preparations; no kecombrang third dish. Menu text lists the other selectable sides.",
+      "prompts": [
+        "Use case: product-mockup. Asset: premium menu food photograph with a real transparent background. Use the reference image ONLY for the same natural food photography, creamy white ceramic plate, three-quarter overhead angle, soft studio lighting, and tempe texture. Create a fresh image of Paket Nasi Parade Tempe: one mound of cooked white rice and EXACTLY TWO distinct tempe side dishes on the plate. Side dish 1 is ONE golden breaded tempe katsu patty cut into tidy strips, showing whole soybeans in the interior. Side dish 2 is a small portion of cubed tempe coated in glossy dark black-pepper sauce, with visible pepper specks. REMOVE the third pink kecombrang tempe dish from the reference; do not include pink flowers, shallots, salads, vegetables or other side dishes. Keep the food appetizing and realistically proportioned. Entire round plate visible, centered, generous clear edge padding, isolated cutout, transparent alpha outside the plate, no table, no background, no text, no logo, no packaging, no utensils. Square high-resolution image, at least 1254 pixels per side."
+      ]
+    },
+    {
+      "id": "tempe-katsu-event",
+      "file": "assets/products/tempe-katsu-event.png",
+      "created": "2026-11-29",
+      "width": 1254,
+      "height": 1254,
+      "channels": "RGBA",
+      "sha256": "9d397657a957f3983738bc3c84de95dddfe48aec8a3ec8ccc8a1b7fce48144d1",
+      "bytes": 2023257,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "basis": "Generated from the corrected event menu, using an existing generated food asset for photographic consistency.",
+      "menuIdentity": "Sliced tempe katsu with mentai sauce; no rice or other dishes.",
+      "sources": [
+        "event-menu-2026-11-29"
+      ],
+      "reference": {
+        "asset": "parade-tempe",
+        "availableCopy": "assets/products/parade-tempe.png",
+        "kind": "Generated image, not an original product photograph.",
+        "description": "Existing generated food image used only for photography, plate, angle and tempe texture consistency"
+      },
+      "use": "Album event menu only. Separate filenames preserve the existing product assets used by the remaining designs.",
+      "review": "Sliced breaded tempe with a modest mentai drizzle, no rice or other side dishes. This illustrates one topping choice; menu text retains BBQ and Balado choices.",
+      "prompts": [
+        "Use case: product-mockup. Asset: premium menu food photograph with a real transparent background. Use the reference image ONLY for matching natural food photography, creamy white ceramic plate, three-quarter overhead angle, soft studio lighting, realistic golden breadcrumb texture, and authentic soybeans visible inside tempe. Create a separate Tempe Katsu menu image: ONE golden breaded tempe katsu patty sliced into five tidy connected strips, arranged simply on a small round white ceramic plate, with a modest narrow drizzle of pale orange mentai sauce across part of the katsu. Clearly a plant-based tempe cutlet with soybean cross-section, not chicken or meat. No rice and no other side dishes. No greens, vegetables, garnish, sauce containers or cutlery. Entire plate visible, centered, generous clear edge padding. Isolated cutout with true transparent alpha background and only a very subtle natural shadow beneath plate. No table, text, logo, label or packaging. Square high-resolution image, at least 1254 pixels per side."
+      ]
     }
   ],
   "publicationNotes": [
@@ -138,5 +204,6 @@
     "Menus remain editable HTML/CSS. These PNGs are only embedded food assets.",
     "The original logo and mascot remain separate unchanged brand assets.",
     "Future verified photographs can replace these assets without changing the product descriptions or prices."
-  ]
+  ],
+  "updated": "2026-11-29"
 }

@@ -1,0 +1,21 @@
+{
+  "asset": "assets/brand/halal-indonesia-black.svg",
+  "description": "Black monochrome Halal Indonesia logo; true vector outlines with transparent background.",
+  "reference": "User supplied image.png, viewed 2026-11-29; matched to the Halal Indonesia vertical logo.",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Halal_Indonesia.svg",
+  "sourceAsset": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Halal_Indonesia.svg",
+  "sourceAttribution": "Halal Product Guarantee Agency, Ministry of Religion (Indonesia); vector file hosted on Wikimedia Commons, uploaded by Alex Neman (2022-08-22), with source attribution to halal.go.id.",
+  "primaryReference": "https://cmsbl.halal.go.id/uploads/Keputusan_Kepala_Badan_No_145_Tahun_2022_Tentang_Penggunaan_Logo_Halal_Dan_Label_Halal_Pada_Produk_Yang_Telah_Memperoleh_Sertifikat_Halal_dc508db296.pdf",
+  "changes": [
+    "Preserved all vector outlines, lettering, transforms and proportions.",
+    "Changed the single logo colour to solid black (#000000).",
+    "Removed editor metadata and unused style classes; no fonts, raster images, scripts or external references.",
+    "Added accessible SVG title."
+  ],
+  "viewBox": "0 0 656.75049 1174.8269",
+  "nativeVector": true,
+  "generatedWithAI": false,
+  "licenseNote": "Wikimedia Commons records PD-textlogo and PD Indonesian Government; this logo is an official mark and is separate from Sweet Times proprietary artwork.",
+  "sha256": "e4928873e50abe41502eddf6428ec47ae3319c8d9915a9075c4dc637eb4a72d2",
+  "sourceSha256": "b68db2ee538eff5795aa7c3cb3ad0db8c0196d7b6ac7e41a9c8792e02017646e"
+}

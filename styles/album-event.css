@@ -1,0 +1,83 @@
+/* Album's event revision is isolated from the eight retained designs. */
+/* A normal color overlay preserves the cover color in both PDF margin modes. */
+.design-album{background:linear-gradient(#963f29f5,#963f29f5),url('../assets/art/paper-texture.png') center/cover;background-blend-mode:normal}
+.design-album .ea-paper{position:absolute;inset:7mm 7mm 7mm 6mm;background:#f9efdb url('../assets/art/paper-texture.png') center/cover;box-shadow:0 .5mm 2mm #72492c22;transform:rotate(.5deg)}
+.design-album .ea-paper::after{content:'';position:absolute;inset:0;background:url('../assets/art/botanical-engraving.png') -24mm -20mm/114mm auto no-repeat;opacity:.09}
+.design-album .ea-foliage{position:absolute;pointer-events:none;object-fit:contain;width:72mm;height:72mm;filter:drop-shadow(.7mm 1mm 1.5mm #56322233)}
+.design-album .ea-foliage-top{right:-36mm;top:-25mm;transform:rotate(-80deg)}
+.design-album .ea-content{padding:11mm 13mm 10mm;display:grid;grid-template-rows:51mm 55mm minmax(0,1fr) 60mm 7mm;gap:3mm;color:#4b3527}
+.design-album .ea-header{display:grid;grid-template-columns:minmax(0,1fr) 75mm;gap:5mm;align-items:start;border-bottom:.65mm double #a36142;padding:0 0 3mm;position:relative}
+.design-album .ea-heading{padding-top:1mm;min-width:0}
+.design-album .ea-event{font-size:13.5pt;font-weight:550;line-height:1.3;color:#914c30;max-width:104mm}
+.design-album .ea-heading h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:51pt;font-weight:600;line-height:.83;letter-spacing:-.035em;color:#72442c;margin-top:4mm}
+.design-album .ea-heading h1 em{font-weight:500;font-style:italic}
+.design-album .ea-brand-block{display:grid;grid-template-columns:43mm 29mm;gap:3mm;align-items:center;height:46mm}
+.design-album .ea-brand-mark{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1.5mm;align-self:start}
+.design-album .ea-brand-mark .brand-logo{width:43mm;filter:drop-shadow(0 .4mm .5mm #9f74482b)}
+.design-album .ea-brand-mark .event-halal{display:block;width:10.9mm;height:19.5mm;object-fit:contain}
+.design-album .ea-brand-block .ea-mascot{width:45mm;height:46mm;margin-left:-8mm;max-width:none;object-fit:contain;filter:drop-shadow(.5mm .8mm .7mm #67462c25)}
+.design-album .ea-dish{position:relative;min-width:0;color:#4b3527}
+.design-album .ea-dish .item-copy{min-width:0}
+.design-album .ea-dish h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:22pt;line-height:1.06;font-weight:700;color:#66422d;letter-spacing:-.01em}
+.design-album .ea-dish p{font-family:Outfit,Arial,sans-serif;font-size:14pt;line-height:1.25;color:#664b34;margin-top:1.5mm}
+.design-album .ea-dish .event-choice-label{font-size:13.5pt;font-weight:550;margin-top:2mm}
+.design-album .ea-dish .event-options ul{margin:1.5mm 0 0;padding-left:4.5mm;font:400 14pt/1.26 Outfit,Arial,sans-serif;color:#664b34}
+.design-album .ea-dish .event-options li{padding-left:.3mm;margin:0 0 .8mm}
+.design-album .ea-dish .price{font-family:'Cormorant Garamond',Georgia,serif;font-size:31pt;font-weight:700;color:#a34e32;line-height:1;letter-spacing:-.025em}
+.design-album .ea-dish .price small{font-size:12pt;margin-left:.4mm;font-weight:550}
+.design-album .ea-photo{position:relative;margin:0;isolation:isolate;min-width:0}
+.design-album .ea-photo::before{content:'';position:absolute;inset:1mm 0;background:#efe2c8;border:.3mm solid #fff7e8;box-shadow:.6mm .9mm 1.3mm #6a4a2d30;transform:rotate(2deg);z-index:-1;clip-path:polygon(1% 0,100% 2%,99% 98%,0 100%)}
+.design-album .ea-photo::after{content:'';position:absolute;top:-.7mm;left:calc(50% - 9mm);width:18mm;height:5mm;background:#d1b98d8a;transform:rotate(-7deg);z-index:2}
+.design-album .ea-photo img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(.5mm .8mm .8mm #6b4d2736);padding:1mm}
+.design-album .ea-feature{border-bottom:.25mm solid #bc9873;padding-bottom:3mm;min-height:0}
+.design-album .ea-parade{display:grid;grid-template-columns:52mm minmax(0,1fr);gap:6mm;height:100%;align-items:center}
+.design-album .ea-parade .ea-photo{width:52mm;height:49mm;transform:rotate(-2deg)}
+.design-album .ea-parade .item-copy{padding:0 1mm 0 0}
+.design-album .ea-parade h3{padding-right:22mm;font-size:23pt}
+.design-album .ea-parade>.price{position:absolute;right:0;top:0}
+.design-album .ea-parade .event-options ul{display:grid;grid-template-columns:1fr 1fr;gap:.5mm 3mm}
+.design-album .ea-pair{display:grid;grid-template-columns:1fr 1fr;gap:7mm;min-height:0}
+.design-album .ea-pair .ea-dish{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:2mm;padding:1mm 2mm 3mm;border-bottom:.25mm dashed #b89570}
+.design-album .ea-pair .ea-dish+.ea-dish{border-left:.2mm solid #c7ab88;padding-left:6mm}
+.design-album .ea-pair .ea-photo{height:40mm;width:54mm;flex:none;align-self:center;transform:rotate(-2deg);margin-bottom:1mm}
+.design-album .ea-katsu .ea-photo{transform:rotate(2deg)}
+.design-album .ea-katsu .ea-photo::after{transform:rotate(7deg);background:#b7b49188}
+.design-album .ea-pair .item-copy{flex:1}
+.design-album .ea-pair>.ea-dish>.price{position:absolute;right:1mm;top:8mm;display:flex;align-items:center;justify-content:center;width:22mm;height:22mm;border-radius:50%;background:#9e4c32;color:#fff2d7;border:1mm double #f0d1a4;box-shadow:.4mm .8mm 1mm #76503540;transform:rotate(5deg);font-size:29pt}
+.design-album .ea-pair .event-portions{font-size:14pt;line-height:1.32}
+.design-album .ea-pair .event-portions>span{display:block}
+.design-album .ea-lower{display:grid;grid-template-columns:1fr 1fr;gap:7mm;min-height:0}
+.design-album .ea-offer{padding:4mm 3mm;background:#f3e5c9 url('../assets/art/paper-texture.png') center/cover;border-top:.5mm solid #a96040;border-bottom:.25mm solid #be9770;box-shadow:0 .8mm 1mm #875c331c;min-width:0}
+.design-album .ea-offer h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:24pt;font-weight:700;line-height:1;margin:0 0 4mm;color:#8d482f}
+.design-album .ea-offer-body{display:grid;grid-template-columns:27mm minmax(0,1fr);gap:3mm;align-items:center}
+.design-album .ea-offer .ea-photo{width:27mm;height:35mm;transform:rotate(-3deg)}
+.design-album .ea-offer .ea-photo::after{width:13mm;left:calc(50% - 6.5mm);height:4mm}
+.design-album .ea-fresh .ea-photo{transform:rotate(3deg)}
+.design-album .ea-offer .event-price-list{margin:0;display:flex;flex-direction:column;gap:3mm;min-width:0}
+.design-album .ea-offer .event-price-list>div{display:flex;align-items:baseline;justify-content:space-between;gap:2mm;padding-bottom:1.2mm;border-bottom:.2mm solid #c9ad86}
+.design-album .ea-offer .event-price-list>div:last-child{border:0;padding-bottom:0}
+.design-album .ea-offer dt{font-size:14pt;line-height:1.25;white-space:nowrap}
+.design-album .ea-offer dd{margin:0;flex:none}
+.design-album .ea-offer .price{font-family:'Cormorant Garamond',Georgia,serif;font-size:24pt;font-weight:700;color:#9b4a30;letter-spacing:-.035em;line-height:1}
+.design-album .ea-offer .price small{font-size:12pt;font-weight:550;margin-left:.3mm}
+.design-album .ea-footer{display:flex;align-items:center;justify-content:space-between;gap:5mm;color:#694830;border-top:.25mm solid #b4916b;padding-top:2mm}
+.design-album .ea-footer .event-shop{display:inline-flex;align-items:center;gap:2mm;text-decoration:none;color:inherit;font-size:12pt;line-height:1.2;white-space:nowrap}
+.design-album .ea-footer .contact-icon{width:4.2mm;height:4.2mm;display:block;flex:none}
+.design-album .ea-footer small{font-size:10.5pt;line-height:1.2;white-space:nowrap}
+.sheet[data-margin='print'] .design-album .ea-content{padding:9mm 10mm 8mm;grid-template-rows:49mm 54mm minmax(0,1fr) 58mm 7mm;gap:3mm}
+.sheet[data-margin='print'] .design-album .ea-header{grid-template-columns:minmax(0,1fr) 69mm;gap:4mm}
+.sheet[data-margin='print'] .design-album .ea-heading h1{font-size:49pt}
+.sheet[data-margin='print'] .design-album .ea-brand-block{grid-template-columns:40mm 26mm;gap:3mm;height:44mm}
+.sheet[data-margin='print'] .design-album .ea-brand-mark .brand-logo{width:40mm}
+.sheet[data-margin='print'] .design-album .ea-brand-block .ea-mascot{width:42mm;height:44mm}
+.sheet[data-margin='print'] .design-album .ea-parade{grid-template-columns:47mm minmax(0,1fr);gap:5mm}
+.sheet[data-margin='print'] .design-album .ea-parade .ea-photo{width:47mm;height:48mm}
+.sheet[data-margin='print'] .design-album .ea-pair{gap:5mm}
+.sheet[data-margin='print'] .design-album .ea-pair .ea-dish{padding-right:1mm}
+.sheet[data-margin='print'] .design-album .ea-pair .ea-dish+.ea-dish{padding-left:4mm}
+.sheet[data-margin='print'] .design-album .ea-pair .ea-photo{height:38mm;width:52mm}
+.sheet[data-margin='print'] .design-album .ea-pair>.ea-dish>.price{right:0;top:7mm}
+.sheet[data-margin='print'] .design-album .ea-lower{gap:5mm}
+.sheet[data-margin='print'] .design-album .ea-offer{padding:3.5mm 2.5mm}
+.sheet[data-margin='print'] .design-album .ea-offer-body{grid-template-columns:24mm minmax(0,1fr);gap:2mm}
+.sheet[data-margin='print'] .design-album .ea-offer .ea-photo{width:24mm;height:34mm}

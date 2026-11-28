@@ -4,7 +4,9 @@ This guide is for people authorized to maintain the Sweet Times poster collectio
 
 ## Project and page model
 
-A project is a named collection; a page is one downloadable composition within it. **Bazaar Dec 2026** is one project with ten alternative A4 menu designs. Future projects may contain different designs, a sequence of related pages, or both.
+A project is a named collection; a page is one downloadable composition within it. **Bazaar Dec 2026** is one project with ten A4 menu designs. The selected **Maskot** and **Album** designs are pages **1 and 2**, using the corrected event menu. The remaining eight designs retain their previous menus, prices and styles. Future projects may contain different designs, a sequence of related pages, or both.
+
+The current page order is **Maskot, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. Keep the stable page IDs when reordering; page order determines navigation and numbered download filenames, not which menu a design consumes.
 
 The landing page must list projects only. It may feature the newest project, with other project cards below. Do not place individual page/design tiles, design filters, or a page gallery on the landing page. Individual pages belong inside their project viewer.
 
@@ -23,13 +25,13 @@ Register projects in `posters/registry.mjs`. The registry has two coordinated ex
     marginMm: 8,
     dpi: 300
   },
-  contentNote: "Menu approved on 28 September 2026.",
-  assetNote: "Original Sweet Times logo and mascot. Generated decorative art and menu food images; chips and plain tempe use original appearance references.",
+  contentNote: "Pages 1–2 use the corrected event menu supplied on 29 November 2026; the other eight retain their earlier menu.",
+  assetNote: "Original Sweet Times logo and mascot, a separate Halal Indonesia vector mark, generated decorative art and food images.",
   pages: [
     {
-      id: "botanica",
-      name: "Botanica",
-      description: "Menu Sweet Times",
+      id: "maskot",
+      name: "Maskot",
+      description: "All About Tempe — HUT Paroki Kosambi Baru",
       hasPhoto: false
     }
   ]
@@ -45,11 +47,11 @@ The existing `hasPhoto` property is a compatibility field that identifies a page
 ### Register a new project
 
 1. Add its HTML render functions and page descriptors under `posters/`. A descriptor includes `id`, `name`, `description`, `hasPhoto`, and `render()`. Use shared content data for repeated menu information.
-2. Import those descriptors in `posters/registry.mjs` and add them to `collections` under the new project ID. The current entry follows this pattern:
+2. Import those descriptors in `posters/registry.mjs`, put them in the intended page order, and add them to `collections` under the new project ID. For the existing collection, `designs` places Maskot and Album first and retains the other designs in their previous relative order:
 
    ```js
    export const collections = new Map([
-     ["bazaar-dec-2026", [...designsA, ...designsB]]
+     ["bazaar-dec-2026", designs]
    ]);
    ```
 
@@ -69,8 +71,8 @@ The snippets show the existing project's registration pattern. Extend the curren
 Open a single design directly with:
 
 ```text
-poster.html?project=bazaar-dec-2026&page=botanica&margin=none
-poster.html?project=bazaar-dec-2026&page=botanica&margin=print
+poster.html?project=bazaar-dec-2026&page=maskot&margin=none
+poster.html?project=bazaar-dec-2026&page=maskot&margin=print
 ```
 
 ## Physical page and margin rules
@@ -98,9 +100,25 @@ Decorative art may be intentionally clipped at the artwork boundary. In print-ma
 
 ## Shared menu content
 
-Keep menu names, descriptions, portions, prices, and bundle definitions in shared data consumed by every design. A price change should require one content edit, followed by a complete rebuild. Avoid manually copied price strings scattered across templates.
+Share menu names, descriptions, portions and prices between designs that use the same menu revision. Avoid manually copied price strings scattered across templates. The two content sets in this collection are intentionally separate: `posters/bazaar-dec-2026/event-menu.mjs` supplies the selected Maskot and Album event posters, while `posters/core.mjs` retains the earlier menu used by the other eight designs. Do not propagate a correction to preserved designs without the owner's instruction.
 
-The starting menu for **Bazaar Dec 2026** is the user's last approved menu, dated **28 September 2026**:
+### Corrected event menu — pages 1 and 2
+
+The owner supplied this menu on **29 November 2026** for **HUT Paroki Kosambi Baru**. It applies only to **Maskot** and **Album**, whose heading is **All About Tempe**:
+
+| Item | Price | Details |
+| --- | ---: | --- |
+| Paket Nasi Parade Tempe | Rp25.000 | Nasi + 2 lauk tempe. Pilihan lauk: 4 pcs ballen, 1 pcs katsu, tempe lada hitam, tempe kecombrang |
+| Tempeballen + Cheese Dip | Rp25.000 | 10 pcs ready to eat / 12 pcs frozen |
+| Tempe Katsu | Rp25.000 | Pilihan topping: Saus mentai, Bumbu tabur BBQ, Bumbu tabur Balado |
+| Tempe Chips | Rp18.000 / Rp35.000 / Rp50.000 | 1 pack / 2 pack / 3 pack, respectively |
+| Tempe Higienis | Rp12.500 / Rp14.000 | Reguler / GMO Free, respectively |
+
+Multi-pack offers apply only to Tempe Chips. Do not include the earlier rice, Tempeballen or Tempe-Kwa bundles in these two posters, and do not add Tempe-Kwa as a separate item. All choices and quantities above must remain visible. The slogan, Instagram and WhatsApp details are removed from these two pages; Shopee is retained. Each page includes the Sweet Times logo, mascot and black Halal Indonesia mark.
+
+### Preserved menu — pages 3–10
+
+The other eight designs retain the menu originally approved on **28 September 2026**, including its earlier prices and four bundle offers:
 
 | Item | Price | Details |
 | --- | ---: | --- |
@@ -118,7 +136,7 @@ The starting menu for **Bazaar Dec 2026** is the user's last approved menu, date
 | Tempe-Kwa + 1 pack Tempe Chips | Rp50.000 |
 | 3 packs Tempe Chips | Rp55.000 |
 
-That date describes the content's approval history. Keep it in the project metadata and documentation for maintainers and reviewers, not as a draft notice on the printed posters. Update both the menu data and its approval/source note when new information is confirmed. Public marketplace prices may differ and must not silently replace the approved bazaar prices.
+These dates describe content history. Keep them in project metadata and documentation for maintainers and reviewers, not as draft notices on printed posters. Update the relevant menu data and its source note when new information is confirmed, respecting any instruction to preserve other pages. Public marketplace prices may differ and must not silently replace the approved bazaar prices.
 
 Do not invent a venue, exact event dates, opening hours, discounts, scarcity, nutritional claims, or certifications. A project name is not evidence for those details.
 
@@ -128,6 +146,8 @@ These rules apply to printed posters, gallery headings, project cards, page deta
 
 Use only content with a clear function: names, dates, menu information, quantities, prices, contact details and necessary interface labels. File formats, physical dimensions, selected-page counts, download status and usage terms are functional information. The approved slogan **Pilihan Cerdas Pecinta #Superfood** may be used exactly as written.
 
+The owner's **29 November 2026** instructions override that slogan permission for **Maskot and Album only**. Omit the slogan, Instagram and WhatsApp from those posters, retain Shopee, print **HUT Paroki Kosambi Baru**, and use **All About Tempe** in place of **Daftar Menu**. Keep the remaining eight designs unchanged.
+
 Do not add promotional filler or commentary about the composition, creative process, tools or production workflow. This excludes “Made for print,” “The same composition on every screen,” “Ten different directions,” “Browse projects. Find a design.” and “HTML · CSS · Made for A4.” Do not create replacement slogans, motivational lines or decorative claims to fill empty space. Use spacing, typography, artwork and material detail to complete the composition.
 
 Keep maintainer explanations in this guide and provenance records, not in customer-facing poster copy or gallery prose. Metadata descriptions are not permission to introduce marketing sentences into the interface. Unless the user explicitly requests otherwise, keep gallery copy to functional labels and project facts.
@@ -135,6 +155,8 @@ Keep maintainer explanations in this guide and provenance records, not in custom
 ## Brand and visual assets
 
 The original logo and mascot are under `assets/brand/`. Preserve their proportions, wording, artwork and colors. Use proportional image sizing and an appropriate supplied variant. Do not redraw or retype the logo, stretch it, recolor it, or replace the mascot with an approximation.
+
+Maskot and Album must each contain both original Sweet Times brand assets and `assets/brand/halal-indonesia-black.svg`. Keep the Halal Indonesia mark's proportions and outlined lettering intact. Its source and monochrome conversion are recorded separately in `docs/halal-logo.json`.
 
 HTML and CSS remain the poster authoring system. Use JavaScript for shared content and rendering where useful. Finished bitmap assets, generated illustrations, textures, materials and layered depth are valid parts of those compositions. The user has explicitly authorized rich generated artwork where the theme calls for it. Keep menu text, prices, layout and controls editable as code rather than flattening the entire poster into a generated image.
 
@@ -157,17 +179,21 @@ For **Bazaar Dec 2026**, eight designs contain no menu food imagery. Brand logos
 
 Those two designs must depict the menu foods themselves. A bag, label, box or assortment of packaged tempe is not a substitute for food imagery. Show the relevant dish or food with enough detail to relate it to the menu entry, and keep the image secondary to legible names, portions and prices.
 
-The user's latest instruction authorizes generating missing food images from the menu descriptions. This supersedes the earlier restriction against generating food images. Generated images are permitted here; presenting them as documentary photographs of actual prepared products is not. Record their generated origin explicitly in `assetNote` and the project's asset provenance. Use neutral **Product images** language in the gallery rather than **Original photos** or **Actual product photos**.
+The user has authorized generating missing food images from menu descriptions. Generated images are permitted here; presenting them as documentary photographs of actual prepared products is not. Record their generated origin explicitly in `assetNote` and the project's asset provenance. Use neutral **Product images** language in the gallery rather than **Original photos** or **Actual product photos**.
 
-The five generated food assets are:
+The seven generated food assets are:
 
 | Asset under `assets/products/` | Menu use | Source guidance |
 | --- | --- | --- |
-| `parade-tempe.png` | Paket Nasi Parade Tempe | Based on the menu description: rice with tempe katsu, tempe lada hitam and tempe kecombrang |
+| `parade-tempe.png` | Earlier Paket Nasi Parade Tempe in Etalase | Rice with tempe katsu, tempe lada hitam and tempe kecombrang; preserved for the earlier menu |
 | `tempeballen.png` | Tempeballen + Cheese Dip | Based on the menu description; include the cheese dip |
-| `tempe-kwa.png` | Tempe-Kwa | Based on the supplied product description |
+| `tempe-kwa.png` | Tempe-Kwa in Etalase | Based on the earlier supplied product description; not used in the corrected Album menu |
 | `tempe-chips.png` | Tempe Chips | Generated using original Sweet Times chips appearance references |
 | `tempe-higienis.png` | Both Tempe Higienis Reguler and Tempe Higienis GMO Free | Generated using original Sweet Times plain-tempe appearance references; the same asset serves both entries |
+| `parade-tempe-event.png` | Corrected Paket Nasi Parade Tempe in Album | Rice with two tempe preparations: katsu and black-pepper tempe. The printed menu also lists the other selectable sides |
+| `tempe-katsu-event.png` | Tempe Katsu in Album | Sliced tempe katsu with mentai sauce, illustrating one topping choice; BBQ and Balado remain in the printed options |
+
+Keep the original five assets untouched for the preserved designs. The two event assets use separate filenames and the existing generated Parade Tempe image as a photography-style reference; they are not edits to the original five files.
 
 Sharing the plain-tempe asset does not establish a visible difference between Reguler and GMO Free. Keep the menu names and prices distinct without inventing a visual distinction, new package, ingredient or claim.
 
@@ -195,6 +221,8 @@ Keep supporting text at the same readable size in both margin states and keep al
 The export step checks physical type sizes alongside clipping, price collisions, page dimensions and viewport independence. Every affected design still requires a visual review of both margin versions; passing a minimum-size check alone does not establish legibility.
 
 ## Image and font quality
+
+For the two event revisions, the dark Maskot chips panel and Album cover use ordinary alpha layers over their paper texture. Keep these layers free of `background-blend-mode`: Chromium's PDF export can omit its tint even when the browser and PNG look correct. Inspect the rendered PDFs in both margin modes as well as the PNGs before publishing.
 
 A 300 DPI export does not add detail to a small bitmap source. Choose source assets with enough native pixels for their printed size; the width at native resolution is `pixel width / dpi × 25.4` millimeters. Inspect the new art and food assets at the sizes actually used in both margin versions. Avoid distorted proportions, soft oversized assets, accidental halos, repeated lossy recompression and cropping that changes the meaning of a dish. Keep originals and generated source assets available for later revisions.
 
