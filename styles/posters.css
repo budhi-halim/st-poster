@@ -13,33 +13,34 @@ body{font-family:Outfit,Arial,sans-serif;color:#3b3027;-webkit-print-color-adjus
 .poster-content{position:relative;height:100%;z-index:1}
 .brand-logo{display:block;width:48mm;height:auto;object-fit:contain}
 .brand-mascot{display:block;object-fit:contain}
-.eyebrow{text-transform:uppercase;letter-spacing:.19em;font-size:8.2pt;font-weight:550;line-height:1.35}
+.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:10pt;font-weight:550;line-height:1.35}
 .menu-item{display:flex;align-items:flex-start;justify-content:space-between;gap:3mm;min-width:0}
 .item-copy{min-width:0}
-.menu-item h3{font-family:Outfit,Arial,sans-serif;font-size:13.5pt;line-height:1.23;font-weight:600}
-.menu-item p{font-size:8.5pt;line-height:1.45;margin-top:1.5mm}
+.menu-item h3{font-family:Outfit,Arial,sans-serif;font-size:14pt;line-height:1.23;font-weight:600}
+.menu-item p{font-size:11pt;line-height:1.35;margin-top:1.5mm}
 .price{display:inline-block;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:Fraunces,Georgia,serif;font-size:23pt;font-weight:600;letter-spacing:-.04em;line-height:1}
-.price small{font-family:Outfit,Arial,sans-serif;font-size:.48em;font-weight:500;letter-spacing:0;margin-left:.4mm}
+.price small{font-family:Outfit,Arial,sans-serif;font-size:max(10.5pt,.48em);font-weight:500;letter-spacing:0;margin-left:.4mm}
 .bundle-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;row-gap:4mm}
 .bundle-item{display:flex;align-items:flex-start;gap:2.5mm;min-width:0}
 .bundle-item .item-copy{flex:1}
-.bundle-item h3{font-family:Outfit,Arial,sans-serif;font-size:10pt;font-weight:500;line-height:1.3}
-.bundle-item p{font-size:7.5pt;line-height:1.3;margin-top:1mm}
+.bundle-item h3{font-family:Outfit,Arial,sans-serif;font-size:11.5pt;font-weight:500;line-height:1.3}
+.bundle-item p{font-size:11pt;line-height:1.3;margin-top:1mm}
 .bundle-item .price{font-size:20pt}
-.bundle-number{font-size:7pt;line-height:1.6;opacity:.65;flex:none}
+.bundle-number{font-size:9.5pt;line-height:1.6;opacity:.8;flex:none}
 .bundles h2{font-size:21pt;font-weight:550;line-height:1.1;margin-bottom:5mm}
-.slogan{font-size:10pt;line-height:1.4;font-weight:400}
+.slogan{font-size:11pt;line-height:1.4;font-weight:400}
 .slogan strong{font-weight:600}
-.contacts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2mm;font-size:8.5pt;letter-spacing:.015em;line-height:1.4}
+.contacts{display:grid;grid-template-columns:repeat(2,max-content);align-items:center;justify-content:space-between;gap:2mm 5mm;font-size:10.5pt;letter-spacing:0;line-height:1.3}
 .contacts a{display:inline-flex;align-items:center;gap:1.7mm;color:inherit;text-decoration:none;white-space:nowrap}
-.contact-icon{width:3.8mm;height:3.8mm;flex:none;display:block}
+.contacts a:last-child{grid-column:1/-1;justify-self:center}
+.contact-icon{width:4mm;height:4mm;flex:none;display:block}
 .poster-art{position:absolute;pointer-events:none;object-fit:contain}
-.poster-footer.with-qr{display:grid;grid-template-columns:1fr 19mm;align-items:center;gap:5mm}
-.contact-qr{display:flex;flex-direction:column;align-items:center;gap:1mm;width:19mm;color:inherit;text-decoration:none;flex:none}
-.contact-qr img{width:19mm;height:19mm;background:white;padding:.6mm}
-.contact-qr span{font-size:6.7pt;letter-spacing:.015em;white-space:nowrap;background:#fff8e9;color:#334432;padding:.4mm .8mm}
+.poster-footer.with-qr{display:grid;grid-template-columns:minmax(0,1fr) 23mm;align-items:center;gap:5mm}
+.contact-qr{display:flex;flex-direction:column;align-items:center;gap:1mm;width:23mm;color:inherit;text-decoration:none;flex:none}
+.contact-qr img{width:23mm;height:23mm;background:white;padding:.6mm}
+.contact-qr span{font-size:10pt;letter-spacing:0;white-space:nowrap;background:#fff8e9;color:#334432;padding:.4mm .8mm}
 .poster-footer .slogan{margin-bottom:3mm}
-.price-note{display:block;font-size:6.7pt;line-height:1.4;margin-top:2mm;opacity:.72}
+.price-note{display:block;font-size:10pt;line-height:1.3;margin-top:2mm;opacity:.9}
 .botanical{position:absolute;pointer-events:none}
 .poster-error{padding:20mm;font:14pt Outfit,Arial,sans-serif;color:#6d2318}
 @page{size:210mm 297mm;margin:0}

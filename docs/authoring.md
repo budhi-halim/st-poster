@@ -173,6 +173,27 @@ Sharing the plain-tempe asset does not establish a visible difference between Re
 
 Original Sweet Times photographs remain untouched under `assets/photos/` as appearance references. Preserve them and distinguish them from the generated files under `assets/products/`. When a generated image uses a reference, record both that it is generated and which reference informed its appearance. Do not rename generated assets or describe them in documentation as original company-profile photographs.
 
+## Printed text sizes
+
+Judge text on the physical sheet, not at a comfortable screen zoom. The following are the minimum authored sizes for these A4 menus, including the margin-on version:
+
+| Text | Minimum size |
+| --- | ---: |
+| Menu item names in Outfit | 14 pt |
+| Menu item names in Cormorant Garamond | 17 pt |
+| Descriptions, flavours, portions and bundle qualifiers | 11 pt |
+| Bundle names | 11.5 pt |
+| Contact details and the K price suffix | 10.5 pt |
+| Dates, price notes and QR captions | 10 pt |
+| Approved slogan | 11 pt |
+| Small indices and other typeset labels | 9.5 pt |
+
+These are project design limits, not a claim that every typeface at the same point size is equally readable. Check letter shape, weight, line spacing and contrast against the actual background. Cormorant Garamond needs larger item names than Outfit because its lowercase letters appear smaller. The original raster logo and mascot remain unchanged.
+
+Keep supporting text at the same readable size in both margin states and keep all text at or above its minimum. Reallocate heading space, artwork, padding and columns when the 8 mm margin reduces the available area. Do not shrink supporting information, put text over busy imagery, or hide it to preserve a layout. Contact details may use two rows. Each flavour, portion and bundle qualifier must remain present.
+
+The export step checks physical type sizes alongside clipping, price collisions, page dimensions and viewport independence. Every affected design still requires a visual review of both margin versions; passing a minimum-size check alone does not establish legibility.
+
 ## Image and font quality
 
 A 300 DPI export does not add detail to a small bitmap source. Choose source assets with enough native pixels for their printed size; the width at native resolution is `pixel width / dpi × 25.4` millimeters. Inspect the new art and food assets at the sizes actually used in both margin versions. Avoid distorted proportions, soft oversized assets, accidental halos, repeated lossy recompression and cropping that changes the meaning of a dish. Keep originals and generated source assets available for later revisions.

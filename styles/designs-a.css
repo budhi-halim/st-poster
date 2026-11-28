@@ -1,204 +1,196 @@
 /* These layouts respond only to the fixed artboard and selected margin. */
-.item-index{font-family:Outfit,sans-serif;font-size:8.5pt;letter-spacing:.08em;line-height:1;flex:none}
+.item-index{font-family:Outfit,sans-serif;font-size:9.5pt;letter-spacing:.06em;line-height:1;flex:none}
 .menu-entry{display:flex;align-items:center;gap:4mm;min-width:0}
 .menu-entry .menu-item{flex:1;min-width:0}
 
 /* 01 — Botanica */
 .design-botanica{color:#254631;background:#f6f1e3 url('../assets/art/paper-texture.png') center/cover}
-.botanica-content{padding:10mm 17mm 9mm;display:flex;flex-direction:column;gap:5mm}
+.botanica-content{padding:9mm 15mm 9mm;display:flex;flex-direction:column;gap:3mm}
 .botanica-frame{position:absolute;inset:6mm;border:.25mm solid #9ba17c;box-shadow:inset 0 0 0 1.4mm #f6f2e7,inset 0 0 0 1.6mm #b3b695;pointer-events:none}
 .botanica-leaves-top{width:89mm;height:125mm;object-fit:contain;left:-37mm;top:-28mm;transform:rotate(25deg);filter:drop-shadow(2mm 3mm 2mm #263c2730);z-index:1}
 .botanica-leaves-bottom{width:78mm;height:117mm;right:-36mm;bottom:-31mm;transform:rotate(196deg);filter:drop-shadow(-2mm -2mm 2mm #263c2728)}
 .botanica-header{text-align:center;position:relative;z-index:2;flex:none}
-.botanica-header .brand-logo{width:57mm;margin:0 auto 2.5mm;filter:drop-shadow(0 1.2mm 1mm #35221020)}
-.botanica-header .eyebrow{font-size:7.9pt;letter-spacing:.18em;margin-bottom:2mm}
-.botanica-header h1{font-size:49pt;line-height:1;font-weight:450;letter-spacing:-.055em}
-.botanica-header h1::after{content:'';display:block;width:15mm;height:.5mm;background:#ad7850;margin:3mm auto 0}
+.botanica-header .brand-logo{width:46mm;margin:0 auto 1.5mm;filter:drop-shadow(0 1.2mm 1mm #35221020)}
+.botanica-header .eyebrow{font-size:10pt;letter-spacing:.13em;margin-bottom:1.5mm}
+.botanica-header h1{font-size:42pt;line-height:1;font-weight:450;letter-spacing:-.055em}
+.botanica-header h1::after{content:'';display:block;width:15mm;height:.5mm;background:#ad7850;margin:2mm auto 0}
 .botanica-menu{display:flex;flex-direction:column;flex:1;justify-content:space-evenly;position:relative;z-index:2;background:linear-gradient(90deg,#f7f3e8ba,#f8f4e9e8 30%,#f8f4e9e8 70%,#f7f3e8ba);padding:0 2mm}
-.botanica-menu .menu-entry{border-bottom:.2mm solid #a9b29888;padding:3mm 0}
+.botanica-menu .menu-entry{border-bottom:.2mm solid #a9b29888;padding:2.5mm 0}
 .botanica-menu .menu-entry:last-child{border:0}
 .botanica-menu .item-index{color:#91734b;width:6mm}
 .botanica-menu .menu-item{align-items:center;gap:5mm}
 .botanica-menu h3{font-size:15.2pt;font-weight:550;line-height:1.2}
-.botanica-menu p{font-size:9pt;line-height:1.35;margin-top:1.5mm;color:#5c6754}
+.botanica-menu p{font-size:11pt;line-height:1.3;margin-top:1.2mm;color:#4c5b45}
 .botanica-menu .price{font-size:28pt;font-weight:450;color:#8e562f}
-.botanica-bundles{position:relative;z-index:2;background:linear-gradient(115deg,#31533b,#1e3b29);color:#fff4dc;padding:5mm 6mm;box-shadow:0 1.4mm 0 #af9b70,0 3mm 4mm #26332122;flex:none}
-.botanica-bundles h2{font-size:21pt;font-weight:450;margin-bottom:4mm}
-.botanica-bundles .bundle-grid{gap:4mm 7mm}
+.botanica-bundles{position:relative;z-index:2;background:linear-gradient(115deg,#31533b,#1e3b29);color:#fff4dc;padding:4mm 5mm;box-shadow:0 1.4mm 0 #af9b70,0 3mm 4mm #26332122;flex:none}
+.botanica-bundles h2{font-size:21pt;font-weight:450;margin-bottom:3mm}
+.botanica-bundles .bundle-grid{gap:3mm 6mm}
 .botanica-bundles .bundle-number{display:none}
-.botanica-bundles .bundle-item h3{font-size:9.5pt;line-height:1.35;font-weight:400}
-.botanica-bundles .bundle-item p{font-size:7.7pt;opacity:.8}
+.botanica-bundles .bundle-item h3{font-size:11.5pt;line-height:1.3;font-weight:450}
+.botanica-bundles .bundle-item p{font-size:11pt;opacity:1}
 .botanica-bundles .price{font-size:22pt;font-weight:450;color:#ead5ab}
 .botanica-footer{position:relative;z-index:2;flex:none}
-.botanica-footer .slogan{font-size:9.5pt;margin-bottom:2mm}
-.botanica-footer .contacts{justify-content:flex-start;gap:1.5mm 4mm;font-size:8pt}
-.botanica-footer .contacts a:last-child{margin-right:15mm}
-.botanica-footer .price-note{font-size:6.6pt;margin-top:1.2mm}
-.sheet[data-margin='print'] .botanica-content{padding:9mm 13mm 8mm;gap:4mm}
-.sheet[data-margin='print'] .botanica-header .brand-logo{width:51mm}
-.sheet[data-margin='print'] .botanica-header h1{font-size:45pt}
-.sheet[data-margin='print'] .botanica-menu h3{font-size:14.3pt}
-.sheet[data-margin='print'] .botanica-menu .menu-entry{padding:2.6mm 0}
-.sheet[data-margin='print'] .botanica-bundles{padding:4.5mm 5mm}
+.botanica-footer .slogan{font-size:11pt;margin-bottom:2mm}
+.botanica-footer .contacts{gap:1.5mm 4mm;font-size:10.5pt}
+.botanica-footer .price-note{font-size:10pt;margin-top:1.2mm}
+.sheet[data-margin='print'] .botanica-content{padding:9mm 12mm 8mm;gap:2.5mm}
+.sheet[data-margin='print'] .botanica-header .brand-logo{width:43mm}
+.sheet[data-margin='print'] .botanica-header h1{font-size:39pt}
+.sheet[data-margin='print'] .botanica-menu .menu-entry{padding:2mm 0}
+.sheet[data-margin='print'] .botanica-bundles{padding:3.5mm 4mm}
 .sheet[data-margin='print'] .botanica-bundles .bundle-grid{column-gap:5mm}
 
 /* 02 — Persik */
 .design-persik{color:#6a3526;background:#f4ceb6 url('../assets/art/peach-sculpture.png') center/cover}
-.persik-content{padding:13mm 13mm 10mm;display:flex;flex-direction:column;gap:6mm}
+.persik-content{padding:11mm 12mm 9mm;display:flex;flex-direction:column;gap:4mm}
 .persik-header{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;flex:none;gap:5mm;position:relative}
 .persik-header>div:first-child{width:82mm;max-width:52%}
-.persik-header .eyebrow{font-size:8.2pt;letter-spacing:.13em;margin-bottom:4mm}
-.persik-header h1{font-size:49pt;line-height:.98;font-weight:500;letter-spacing:-.05em}
+.persik-header .eyebrow{font-size:10pt;letter-spacing:.1em;margin-bottom:2.5mm}
+.persik-header h1{font-size:43pt;line-height:.98;font-weight:500;letter-spacing:-.05em}
 .persik-header h1 em{font-weight:450;color:#a45134}
-.persik-brand{width:68mm;height:49mm;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(ellipse,#fff6e8f5,#f8e5d6cf 65%,transparent 72%);filter:drop-shadow(0 3mm 2mm #6a352623)}
-.persik-brand .brand-logo{width:63mm;transform:rotate(-3deg)}
+.persik-brand{width:62mm;height:43mm;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(ellipse,#fff6e8f5,#f8e5d6cf 65%,transparent 72%);filter:drop-shadow(0 3mm 2mm #6a352623)}
+.persik-brand .brand-logo{width:58mm;transform:rotate(-3deg)}
 .persik-menu{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);flex:1;gap:0;background:#fff7eaf2;border-radius:3mm 18mm 3mm 3mm;padding:4mm 6mm;box-shadow:0 1mm 0 #bc967e,0 4mm 6mm #79472f25;border:.25mm solid #fffdf6}
-.persik-card{position:relative;padding:4mm 5mm 3.5mm 0;border-bottom:.25mm solid #d9bda7;display:flex;flex-direction:column;gap:2.5mm}
+.persik-card{position:relative;padding:3mm 4mm 3mm 0;border-bottom:.25mm solid #d9bda7;display:flex;flex-direction:column;gap:0}
 .persik-card:nth-child(even){border-left:.25mm solid #d9bda7;padding-right:0;padding-left:5mm}
 .persik-card:nth-last-child(-n+2){border-bottom:0}
-.persik-card .item-index{color:#b37e5b;font-size:8pt}
-.persik-card .menu-item{flex:1;flex-direction:column;gap:3mm}
+.persik-card .item-index{color:#956042;font-size:9.5pt;position:absolute;top:5mm;left:0}
+.persik-card:nth-child(even) .item-index{left:5mm}
+.persik-card .menu-item{flex:1;flex-direction:column-reverse;gap:2mm}
 .persik-card .item-copy{flex:1}
 .persik-card h3{font-size:14.7pt;font-weight:550;line-height:1.2}
-.persik-card p{font-size:8.6pt;line-height:1.35;margin-top:1.5mm}
+.persik-card p{font-size:11pt;line-height:1.3;margin-top:1.2mm}
 .persik-card .price{font-size:29pt;font-weight:450;color:#ab5131;align-self:flex-end}
 .persik-bundles{background:linear-gradient(110deg,#a75235,#86412d);padding:4.5mm 6mm;color:#fff0da;box-shadow:0 2mm 4mm #743e2220;flex:none;border-radius:2mm}
-.persik-bundles h2{font-size:21pt;font-weight:450;line-height:1;margin-bottom:4mm}
-.persik-bundles .bundle-grid{gap:4mm 7mm}
+.persik-bundles h2{font-size:21pt;font-weight:450;line-height:1;margin-bottom:3mm}
+.persik-bundles .bundle-grid{gap:3mm 6mm}
 .persik-bundles .bundle-number{display:none}
-.persik-bundles .bundle-item h3{font-size:9.4pt;line-height:1.3;font-weight:400}
-.persik-bundles .bundle-item p{font-size:7.4pt;opacity:.8}
+.persik-bundles .bundle-item h3{font-size:11.5pt;line-height:1.3;font-weight:450}
+.persik-bundles .bundle-item p{font-size:11pt;opacity:1}
 .persik-bundles .price{font-size:22pt;font-weight:450}
 .persik-footer{flex:none;background:#f9e8d9d9;padding:3mm 4mm;border-radius:2mm;box-shadow:0 .4mm 0 #b9896d}
-.persik-footer .slogan{font-size:9.4pt;margin-bottom:2mm;text-align:center}
-.persik-footer .contacts{font-size:8pt;gap:2mm;justify-content:center;column-gap:5mm}
-.persik-footer .price-note{text-align:center;font-size:6.5pt;margin-top:1.5mm}
-.sheet[data-margin='print'] .persik-content{padding:10mm 10mm 8mm;gap:4.5mm}
-.sheet[data-margin='print'] .persik-header h1{font-size:44pt}
-.sheet[data-margin='print'] .persik-brand{width:61mm;height:45mm}
-.sheet[data-margin='print'] .persik-brand .brand-logo{width:57mm}
-.sheet[data-margin='print'] .persik-card{padding-top:3.2mm;padding-bottom:3mm}
-.sheet[data-margin='print'] .persik-card h3{font-size:13.7pt}
+.persik-footer .slogan{font-size:11pt;margin-bottom:2mm;text-align:center}
+.persik-footer .contacts{font-size:10.5pt;gap:1.5mm 5mm}
+.persik-footer .price-note{text-align:center;font-size:10pt;margin-top:1.5mm}
+.sheet[data-margin='print'] .persik-content{padding:9mm 10mm 8mm;gap:3mm}
+.sheet[data-margin='print'] .persik-header h1{font-size:40pt}
+.sheet[data-margin='print'] .persik-brand{width:57mm;height:40mm}
+.sheet[data-margin='print'] .persik-brand .brand-logo{width:54mm}
+.sheet[data-margin='print'] .persik-card{padding-top:2.5mm;padding-bottom:2.5mm}
 .sheet[data-margin='print'] .persik-bundles{padding:4mm 5mm}
 
 /* 03 — Editorial */
 .design-editorial{background:#f9f5e9 url('../assets/art/paper-texture.png') center/cover;color:#34382f}
-.editorial-content{padding:11mm 14mm 9mm;display:flex;flex-direction:column;gap:5mm}
-.editorial-topline{display:flex;justify-content:space-between;align-items:center;border-top:.6mm solid #544b37;border-bottom:.2mm solid #afa58b;padding:2.7mm 0;font-size:7pt;letter-spacing:.12em;flex:none}
-.editorial-topline .eyebrow{font-size:7pt;letter-spacing:.12em}
+.editorial-content{padding:10mm 13mm 9mm;display:flex;flex-direction:column;gap:3mm}
+.editorial-topline{display:flex;justify-content:space-between;align-items:center;border-top:.6mm solid #544b37;border-bottom:.2mm solid #afa58b;padding:2mm 0;font-size:10pt;letter-spacing:.08em;flex:none}
+.editorial-topline .eyebrow{font-size:10pt;letter-spacing:.08em}
 .editorial-header{display:flex;justify-content:space-between;align-items:center;gap:8mm;flex:none}
-.editorial-header h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:80pt;font-weight:500;line-height:.95;letter-spacing:-.055em}
-.editorial-header .brand-logo{width:56mm;filter:drop-shadow(1mm 1.2mm .8mm #5144211d)}
-.editorial-main{display:grid;grid-template-columns:42mm 1fr;gap:5mm;flex:1;min-height:0;position:relative}
+.editorial-header h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:70pt;font-weight:500;line-height:.95;letter-spacing:-.055em}
+.editorial-header .brand-logo{width:48mm;filter:drop-shadow(1mm 1.2mm .8mm #5144211d)}
+.editorial-main{display:grid;grid-template-columns:31mm 1fr;gap:4mm;flex:1;min-height:0;position:relative}
 .editorial-art{position:relative;min-width:0;z-index:0}
 .editorial-plant{width:83mm;height:146mm;left:-29mm;top:50%;transform:translateY(-50%) rotate(-13deg);filter:drop-shadow(2mm 2mm 1mm #574a2d18);z-index:1}
 .editorial-ring{position:absolute;width:100mm;height:100mm;border:.25mm solid #a8a08388;border-radius:50%;top:28mm;left:-69mm;box-shadow:0 0 0 2mm #f6f0df,0 0 0 2.2mm #a8a08366}
 .editorial-menu{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-around;background:linear-gradient(90deg,#fcf8ebf2,#f8f3e5cc);padding:0 0 0 4mm;border-left:.25mm solid #aaa28b}
-.editorial-menu .menu-entry{padding:3mm 0;border-bottom:.22mm solid #bfb8a0;gap:2.5mm}
+.editorial-menu .menu-entry{padding:2.5mm 0;border-bottom:.22mm solid #bfb8a0;gap:2.5mm}
 .editorial-menu .menu-entry:last-child{border:0}
-.editorial-menu .item-index{font-size:6.5pt;color:#94876d;align-self:flex-start;margin-top:1.1mm}
+.editorial-menu .item-index{font-size:9.5pt;color:#817258;align-self:flex-start;margin-top:1.1mm}
 .editorial-menu .menu-item{align-items:center;gap:4mm}
 .editorial-menu h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:19pt;font-weight:600;line-height:1.05}
-.editorial-menu p{font-size:8.8pt;line-height:1.4;color:#626652;margin-top:1.2mm}
+.editorial-menu p{font-size:11pt;line-height:1.3;color:#535a45;margin-top:1.2mm}
 .editorial-menu .price{font-family:'Cormorant Garamond',Georgia,serif;font-size:27pt;font-weight:600}
-.editorial-bundles{position:relative;z-index:2;background:#3c4436;color:#fff5de;flex:none;padding:5mm 6mm;box-shadow:2mm 2mm 0 #d7c8a5}
-.editorial-bundles h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:24pt;font-weight:500;line-height:1;margin-bottom:4mm}
-.editorial-bundles .bundle-grid{gap:4mm 7mm}
+.editorial-bundles{position:relative;z-index:2;background:#3c4436;color:#fff5de;flex:none;padding:4mm 5mm;box-shadow:2mm 2mm 0 #d7c8a5}
+.editorial-bundles h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:24pt;font-weight:500;line-height:1;margin-bottom:3mm}
+.editorial-bundles .bundle-grid{gap:3mm 6mm}
 .editorial-bundles .bundle-number{display:none}
-.editorial-bundles .bundle-item h3{font-size:9.3pt;font-weight:400}
-.editorial-bundles .bundle-item p{font-size:7.5pt;opacity:.8}
+.editorial-bundles .bundle-item h3{font-size:11.5pt;font-weight:450}
+.editorial-bundles .bundle-item p{font-size:11pt;opacity:1}
 .editorial-bundles .price{font-size:22pt;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
 .editorial-footer{flex:none;padding-top:1.5mm}
-.editorial-footer .slogan{font-size:9.5pt;margin-bottom:2mm}
-.editorial-footer .contacts{justify-content:flex-start;gap:1.5mm 4mm;font-size:8pt}
-.editorial-footer .contacts a:last-child{margin-right:16mm}
-.editorial-footer .price-note{margin-top:1mm;font-size:6.5pt}
-.sheet[data-margin='print'] .editorial-content{padding:9mm 11mm 8mm;gap:4mm}
-.sheet[data-margin='print'] .editorial-header h1{font-size:74pt}
-.sheet[data-margin='print'] .editorial-header .brand-logo{width:51mm}
-.sheet[data-margin='print'] .editorial-main{grid-template-columns:36mm 1fr;gap:4mm}
+.editorial-footer .slogan{font-size:11pt;margin-bottom:2mm}
+.editorial-footer .contacts{gap:1.5mm 4mm;font-size:10.5pt}
+.editorial-footer .price-note{margin-top:1mm;font-size:10pt}
+.sheet[data-margin='print'] .editorial-content{padding:9mm 10mm 8mm;gap:2.5mm}
+.sheet[data-margin='print'] .editorial-header h1{font-size:64pt}
+.sheet[data-margin='print'] .editorial-header .brand-logo{width:44mm}
+.sheet[data-margin='print'] .editorial-main{grid-template-columns:26mm 1fr;gap:3mm}
 .sheet[data-margin='print'] .editorial-plant{left:-33mm;width:78mm}
-.sheet[data-margin='print'] .editorial-menu h3{font-size:17.5pt}
-.sheet[data-margin='print'] .editorial-menu .menu-entry{padding:2.5mm 0}
-.sheet[data-margin='print'] .editorial-bundles{padding:4.5mm 5mm}
+.sheet[data-margin='print'] .editorial-menu .menu-entry{padding:2mm 0}
+.sheet[data-margin='print'] .editorial-bundles{padding:3.5mm 4mm}
 
 /* 04 — Pasar */
 .design-pasar{color:#65351e;background:#ccaa76 url('../assets/art/woven-paper.png') center/cover}
-.pasar-content{padding:19mm 22mm 17mm;display:flex;flex-direction:column;gap:5mm}
-.pasar-header{color:#fff0d6;background:#a84c2d;padding:5mm 7mm;margin:0 -5mm;box-shadow:0 1mm 0 #6c341e,0 3mm 5mm #50260c30;position:relative;flex:none;transform:rotate(-.8deg)}
+.pasar-content{padding:15mm 20mm 19mm;display:flex;flex-direction:column;gap:3mm}
+.pasar-header{color:#fff0d6;background:#a84c2d;padding:4mm 7mm;margin:0 -5mm;box-shadow:0 1mm 0 #6c341e,0 3mm 5mm #50260c30;position:relative;flex:none;transform:rotate(-.8deg)}
 .pasar-header::before,.pasar-header::after{content:'';position:absolute;width:1.7mm;height:1.7mm;border:.35mm solid #74321e;border-radius:50%;background:#e7bf76;top:3mm}
 .pasar-header::before{left:3mm}.pasar-header::after{right:3mm}
-.pasar-header .eyebrow{font-size:7.3pt;letter-spacing:.13em}
+.pasar-header .eyebrow{font-size:10pt;letter-spacing:.1em}
 .pasar-masthead{display:flex;align-items:center;justify-content:space-between;gap:6mm;margin:2.5mm 0 1.5mm}
-.pasar-masthead h1{font-family:'Barlow Condensed',Impact,sans-serif;font-size:65pt;line-height:.9;letter-spacing:.005em;color:#fff4de;text-shadow:.6mm .7mm 0 #7d331c}
+.pasar-masthead h1{font-family:'Barlow Condensed',Impact,sans-serif;font-size:58pt;line-height:.9;letter-spacing:.005em;color:#fff4de;text-shadow:.6mm .7mm 0 #7d331c}
 .pasar-logo{padding:1.5mm 3mm;background:#fff0dc;border-radius:50%;box-shadow:0 1mm 2mm #50291540}
-.pasar-logo .brand-logo{width:53mm}
-.pasar-header .slogan{font-size:8.7pt;line-height:1.3}
-.pasar-main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.2fr 1.1fr 1fr;gap:0;flex:1;min-height:0;padding-top:2mm}
-.pasar-entry{padding:4mm 4mm 3.5mm 0;border-bottom:.3mm solid #c3a780;position:relative;display:flex;flex-direction:column;gap:2mm}
+.pasar-logo .brand-logo{width:47mm}
+.pasar-header .slogan{font-size:11pt;line-height:1.3}
+.pasar-main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.2fr 1.1fr 1fr;gap:0;flex:1;min-height:0;padding-top:1mm}
+.pasar-entry{padding:3mm 4mm 3mm 0;border-bottom:.3mm solid #c3a780;position:relative;display:flex;flex-direction:column;gap:0}
 .pasar-entry:nth-child(even){padding-left:5mm;padding-right:0;border-left:.3mm solid #c3a780}
 .pasar-entry:nth-last-child(-n+2){border-bottom:0}
-.pasar-entry .item-index{font-size:7.5pt;color:#a76b35}
-.pasar-entry .menu-item{flex:1;flex-direction:column;gap:3mm;align-items:flex-start}
+.pasar-entry .item-index{font-size:9.5pt;color:#8c5729;position:absolute;right:4mm;bottom:5mm}
+.pasar-entry:nth-child(even) .item-index{right:0}
+.pasar-entry .menu-item{flex:1;flex-direction:column;gap:2mm;align-items:flex-start}
 .pasar-entry .item-copy{flex:1}
 .pasar-entry h3{font-size:14pt;line-height:1.2;font-weight:650}
-.pasar-entry p{font-size:8.4pt;line-height:1.35;margin-top:1.2mm}
+.pasar-entry p{font-size:11pt;line-height:1.3;margin-top:1.2mm}
 .pasar-entry .price{font-family:'Barlow Condensed',Impact,sans-serif;font-size:31pt;line-height:.9;color:#9f4526}
 .pasar-entry .price small{font-size:.42em}
-.pasar-bundles{border-top:.65mm solid #91472a;border-bottom:.65mm solid #91472a;padding:4mm 0 4.5mm;flex:none}
-.pasar-bundles h2{font-family:'Barlow Condensed',Impact,sans-serif;font-size:25pt;line-height:1;letter-spacing:.025em;margin-bottom:3.5mm;color:#964427}
-.pasar-bundles .bundle-grid{gap:4mm 5mm}
+.pasar-bundles{border-top:.65mm solid #91472a;border-bottom:.65mm solid #91472a;padding:3mm 0 3.5mm;flex:none}
+.pasar-bundles h2{font-family:'Barlow Condensed',Impact,sans-serif;font-size:25pt;line-height:1;letter-spacing:.025em;margin-bottom:3mm;color:#964427}
+.pasar-bundles .bundle-grid{gap:3mm 5mm}
 .pasar-bundles .bundle-number{display:none}
-.pasar-bundles .bundle-item h3{font-size:9pt;line-height:1.3;font-weight:500}
-.pasar-bundles .bundle-item p{font-size:7.3pt}
+.pasar-bundles .bundle-item h3{font-size:11.5pt;line-height:1.3;font-weight:500}
+.pasar-bundles .bundle-item p{font-size:11pt}
 .pasar-bundles .price{font-family:'Barlow Condensed',Impact,sans-serif;font-size:24pt;color:#91472a}
 .pasar-footer{flex:none}
-.pasar-footer .contacts{justify-content:flex-start;gap:2mm 5mm;font-size:7.6pt}
-.pasar-footer .contact-icon{width:3.5mm;height:3.5mm}
-.pasar-footer .price-note{font-size:6.5pt;margin-top:1.5mm}
-.sheet[data-margin='print'] .pasar-content{padding:17mm 19mm 15mm;gap:4mm}
-.sheet[data-margin='print'] .pasar-header{padding:4.5mm 6mm}
-.sheet[data-margin='print'] .pasar-masthead h1{font-size:57pt}
-.sheet[data-margin='print'] .pasar-logo .brand-logo{width:47mm}
-.sheet[data-margin='print'] .pasar-entry{padding-top:3mm;padding-bottom:3mm}
-.sheet[data-margin='print'] .pasar-entry h3{font-size:13.2pt}
-.sheet[data-margin='print'] .pasar-entry p{font-size:8.1pt}
-.sheet[data-margin='print'] .pasar-bundles .bundle-item h3{font-size:8.7pt}
+.pasar-footer .contacts{gap:1.5mm 5mm;font-size:10.5pt}
+.pasar-footer .contact-icon{width:4mm;height:4mm}
+.pasar-footer .price-note{font-size:10pt;margin-top:1.5mm}
+.sheet[data-margin='print'] .pasar-content{padding:13mm 16mm 17mm;gap:2.5mm}
+.sheet[data-margin='print'] .pasar-header{padding:3.5mm 6mm}
+.sheet[data-margin='print'] .pasar-masthead h1{font-size:53pt}
+.sheet[data-margin='print'] .pasar-logo .brand-logo{width:43mm}
+.sheet[data-margin='print'] .pasar-entry{padding-top:2.5mm;padding-bottom:2.5mm}
 
 /* 05 — Matcha */
 .design-matcha{background:#193e2f;color:#f6eed8}
 .design-matcha::before{content:'';position:absolute;inset:0;background:linear-gradient(125deg,#47745555,#071f1888),url('../assets/art/paper-texture.png') center/cover;mix-blend-mode:soft-light;opacity:.55;pointer-events:none}
-.matcha-content{padding:12mm 16mm 10mm;display:flex;flex-direction:column;gap:6mm}
+.matcha-content{padding:10mm 15mm 9mm;display:flex;flex-direction:column;gap:4mm}
 .matcha-leaves-one{width:104mm;height:143mm;right:-34mm;top:-47mm;transform:rotate(185deg);filter:drop-shadow(-2mm 4mm 2mm #071e1c88);z-index:0}
 .matcha-leaves-two{width:91mm;height:131mm;left:-40mm;bottom:-48mm;transform:rotate(25deg);filter:brightness(.65) drop-shadow(2mm 3mm 2mm #071e1c88);opacity:.28;z-index:0}
 .matcha-header{display:flex;align-items:center;justify-content:space-between;gap:5mm;position:relative;z-index:1;flex:none}
-.matcha-header .eyebrow{font-size:8pt;letter-spacing:.13em;color:#d2d6b1;margin-bottom:3mm}
-.matcha-header h1{font-size:58pt;line-height:.96;font-weight:450;letter-spacing:-.06em}
-.matcha-header .slogan{font-size:8.8pt;line-height:1.4;margin-top:3mm;max-width:91mm}
-.matcha-brand{width:67mm;height:48mm;background:#fff4dc;border-radius:50%;padding:4mm;display:flex;align-items:center;justify-content:center;border:.35mm solid #d3ba81;box-shadow:0 1.3mm 0 #ab9568,0 4mm 6mm #0b251e66;transform:rotate(4deg)}
-.matcha-brand .brand-logo{width:59mm}
+.matcha-header .eyebrow{font-size:10pt;letter-spacing:.1em;color:#e0e4c6;margin-bottom:2mm}
+.matcha-header h1{font-size:50pt;line-height:.96;font-weight:450;letter-spacing:-.06em}
+.matcha-header .slogan{font-size:11pt;line-height:1.3;margin-top:2mm;max-width:91mm}
+.matcha-brand{width:60mm;height:42mm;background:#fff4dc;border-radius:50%;padding:3mm;display:flex;align-items:center;justify-content:center;border:.35mm solid #d3ba81;box-shadow:0 1.3mm 0 #ab9568,0 4mm 6mm #0b251e66;transform:rotate(4deg)}
+.matcha-brand .brand-logo{width:54mm}
 .matcha-panel{background:#faf4e6 url('../assets/art/paper-texture.png') center/cover;color:#2b4736;padding:4mm 7mm;border-radius:3mm 3mm 15mm 3mm;position:relative;z-index:1;box-shadow:2mm 2mm 0 #cbbd91,0 5mm 8mm #06261d66;flex:1;display:flex;min-height:0;border:.2mm solid #fff9e9}
 .matcha-menu{display:flex;flex-direction:column;justify-content:space-around;flex:1}
-.matcha-menu .menu-item{padding:3.5mm 0;border-bottom:.25mm solid #b0b798;align-items:center;gap:6mm}
+.matcha-menu .menu-item{padding:2.8mm 0;border-bottom:.25mm solid #b0b798;align-items:center;gap:6mm}
 .matcha-menu .menu-item:last-child{border:0}
 .matcha-menu h3{font-size:15.5pt;line-height:1.18;font-weight:600}
-.matcha-menu p{font-size:9.2pt;line-height:1.4;margin-top:1.5mm;color:#697058}
+.matcha-menu p{font-size:11pt;line-height:1.3;margin-top:1.2mm;color:#505e42}
 .matcha-menu .price{font-size:30pt;color:#36603e;font-weight:450;border-left:.25mm solid #b0b798;padding-left:4mm;min-width:23mm;text-align:right}
 .matcha-bundles{position:relative;z-index:1;flex:none;padding:1mm 1mm 4mm;border-bottom:.25mm solid #adc098}
-.matcha-bundles h2{font-size:22pt;font-weight:450;line-height:1.15;margin-bottom:4mm}
-.matcha-bundles .bundle-grid{gap:4mm 8mm}
+.matcha-bundles h2{font-size:22pt;font-weight:450;line-height:1.15;margin-bottom:3mm}
+.matcha-bundles .bundle-grid{gap:3mm 7mm}
 .matcha-bundles .bundle-number{display:none}
-.matcha-bundles .bundle-item h3{font-size:10pt;line-height:1.35;font-weight:400}
-.matcha-bundles .bundle-item p{font-size:7.8pt;color:#ccdabd}
+.matcha-bundles .bundle-item h3{font-size:11.5pt;line-height:1.3;font-weight:450}
+.matcha-bundles .bundle-item p{font-size:11pt;color:#e2e8cd}
 .matcha-bundles .price{font-size:23pt;font-weight:450;color:#e8d6a6}
 .matcha-footer{position:relative;z-index:1;flex:none}
-.matcha-footer .contacts{font-size:8pt;gap:2mm;justify-content:space-between}
-.matcha-footer .price-note{font-size:6.5pt;margin-top:1.5mm;color:#e2e8cd}
-.sheet[data-margin='print'] .matcha-content{padding:10mm 12mm 8mm;gap:5mm}
-.sheet[data-margin='print'] .matcha-header h1{font-size:52pt}
-.sheet[data-margin='print'] .matcha-brand{width:60mm;height:45mm}
-.sheet[data-margin='print'] .matcha-brand .brand-logo{width:53mm}
+.matcha-footer .contacts{font-size:10.5pt;gap:1.5mm 5mm}
+.matcha-footer .price-note{font-size:10pt;margin-top:1.5mm;color:#e2e8cd}
+.sheet[data-margin='print'] .matcha-content{padding:9mm 11mm 8mm;gap:3mm}
+.sheet[data-margin='print'] .matcha-header h1{font-size:46pt}
+.sheet[data-margin='print'] .matcha-brand{width:56mm;height:39mm}
+.sheet[data-margin='print'] .matcha-brand .brand-logo{width:50mm}
 .sheet[data-margin='print'] .matcha-panel{padding:4mm 6mm}
-.sheet[data-margin='print'] .matcha-menu h3{font-size:14.4pt}
-.sheet[data-margin='print'] .matcha-menu .menu-item{padding:3mm 0}
-.sheet[data-margin='print'] .matcha-bundles .bundle-item h3{font-size:9.4pt}
+.sheet[data-margin='print'] .matcha-menu .menu-item{padding:2.5mm 0}

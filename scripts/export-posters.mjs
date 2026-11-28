@@ -53,10 +53,31 @@ async function inspect(page) {
     const ignored = element => element.closest('[aria-hidden="true"], [data-export-ignore], script, style');
     const overflow = [];
     const collisions = [];
+    const smallType = [];
+    const typeFloors = [
+      ['.menu-item h3', 14],
+      ['.menu-item p, .bundle-item p', 11],
+      ['.bundle-item h3', 11.5],
+      ['.contacts, .price small', 10.5],
+      ['.eyebrow, .price-note, .contact-qr span', 10],
+      ['.slogan', 11],
+    ];
     const walker = document.createTreeWalker(artwork, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
       if (!node.textContent.trim() || !visible(node.parentElement) || ignored(node.parentElement)) continue;
+      const style = getComputedStyle(node.parentElement);
+      let minimumPt = 9.5;
+      for (const [selector, floor] of typeFloors) {
+        if (node.parentElement.closest(selector)) minimumPt = Math.max(minimumPt, floor);
+      }
+      if (node.parentElement.closest('.menu-item h3') && style.fontFamily.includes('Cormorant Garamond')) minimumPt = Math.max(minimumPt, 17);
+      // CSS uses 96 px per inch; print points use 72. Check authored physical
+      // sizes rather than the gallery preview, browser zoom, or PNG resolution.
+      const actualPt = parseFloat(style.fontSize) * 72 / 96;
+      if (actualPt < minimumPt - 0.05) {
+        smallType.push(`${node.textContent.trim().slice(0, 65)}: ${actualPt.toFixed(2)} pt (minimum ${minimumPt} pt)`);
+      }
       const range = document.createRange(); range.selectNodeContents(node);
       for (const rect of range.getClientRects()) {
         if (rect.width && rect.height && (rect.left < ar.left - 0.8 || rect.top < ar.top - 0.8 || rect.right > ar.right + 0.8 || rect.bottom > ar.bottom + 0.8)) {
@@ -104,7 +125,7 @@ async function inspect(page) {
       sheet: { x: sr.x, y: sr.y, width: sr.width, height: sr.height, transform: getComputedStyle(sheet).transform },
       artwork: { width: ar.width, height: ar.height, transform: getComputedStyle(artwork).transform },
       insets: { left: ar.left - sr.left, right: sr.right - ar.right, top: ar.top - sr.top, bottom: sr.bottom - ar.bottom },
-      overflow, collisions,
+      overflow, collisions, smallType,
       brokenImages: [...sheet.querySelectorAll('img')].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src')),
       failedFonts: [...document.fonts].filter(f => f.status === 'error').map(f => f.family),
       signature,
@@ -167,6 +188,7 @@ try {
         assert.equal(wide.failedFonts.length, 0, `${label}: failed fonts: ${wide.failedFonts.join(', ')}`);
         assert.equal(wide.overflow.length, 0, `${label}: text outside artwork: ${wide.overflow.join(' | ')}`);
         assert.equal(wide.collisions.length, 0, `${label}: menu collisions: ${wide.collisions.join(' | ')}`);
+        assert.equal(wide.smallType.length, 0, `${label}: print text is too small: ${wide.smallType.join(' | ')}`);
 
         // Only the gallery wrapper may react to the device. The print composition
         // must retain every element's geometry and styling at a phone viewport.

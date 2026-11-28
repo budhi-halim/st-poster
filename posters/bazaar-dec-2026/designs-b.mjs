@@ -26,11 +26,18 @@ function categoryIcon(id, extra='') {
   return `<svg class="category-icon ${extra}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[id] || paths.regular}</svg>`;
 }
 function itemName(name) { return esc(name).replace('GMO Free', '<span class="b-nowrap">GMO Free</span>').replace('Cheese Dip', '<span class="b-nowrap">Cheese Dip</span>'); }
+function photoDescription(item) {
+  // Keep portions and flavour names together at the fixed printed column width.
+  if (item.id === 'parade') return lines(item.description.replace(', ', ',\n'));
+  if (item.id === 'ballen') return lines(item.description.replace(' / ', ' /\n'));
+  if (item.id === 'chips') return lines(item.description.replace(' · Cheese', '\nCheese'));
+  return lines(item.description);
+}
 function illustratedMenu(extra='') {
   return `<div class="menu-list ${extra}">${menuItems.map((item, i) => `<div class="menu-item" data-item="${item.id}"><span class="menu-emblem">${categoryIcon(item.id)}<span>0${i+1}</span></span><div class="item-copy"><h3>${itemName(item.name)}</h3>${item.description ? `<p>${lines(item.description)}</p>` : ''}</div>${price(item.price)}</div>`).join('')}</div>`;
 }
 function photoMenu(extra='') {
-  return `<div class="menu-list ${extra}">${menuItems.map((item,i)=>`<article class="menu-item" data-item="${item.id}"><figure class="product-visual"><span class="product-halo" aria-hidden="true"></span><img src="assets/products/${FOOD[item.id]}.png" alt="${esc(item.name)}"><span class="product-index" aria-hidden="true">0${i+1}</span></figure><div class="item-copy"><h3>${itemName(item.name)}</h3>${item.description ? `<p>${lines(item.description)}</p>` : ''}</div>${price(item.price)}</article>`).join('')}</div>`;
+  return `<div class="menu-list ${extra}">${menuItems.map((item,i)=>`<article class="menu-item" data-item="${item.id}"><figure class="product-visual"><span class="product-halo" aria-hidden="true"></span><img src="assets/products/${FOOD[item.id]}.png" alt="${esc(item.name)}"><span class="product-index" aria-hidden="true">0${i+1}</span></figure><div class="item-copy"><h3>${itemName(item.name)}</h3>${item.description ? `<p>${photoDescription(item)}</p>` : ''}</div>${price(item.price)}</article>`).join('')}</div>`;
 }
 
 /** Editable HTML/CSS compositions; only the artwork inset responds to print margins. */
