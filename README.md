@@ -23,9 +23,9 @@ For the current A4 collection, PNG downloads are **2480 × 3508 px at 300 DPI** 
 
 ## Bazaar Dec 2026
 
-**Maskot appears in three closely related versions on pages 1–3**; the existing Album is preserved on page 4. All four use the corrected menu supplied on **29 November 2026** for **HUT Paroki Kosambi Baru**. Their heading is **All About Tempe**. Each includes the original Sweet Times logo and mascot plus the black Halal Indonesia vector mark. The slogan, Instagram and WhatsApp details are omitted; Shopee remains. The three Maskot layouts enlarge the brand/event titles and menu details and show six Tempe Chips flavors.
+**Maskot appears in three closely related versions on pages 1–3**; the existing Album is preserved on page 4. All four use the corrected menu supplied on **29 November 2026** for **HUT Paroki Kosambi Baru**. Their heading is **All About Tempe**. Each includes the original Sweet Times logo and mascot plus the black Halal Indonesia vector mark. The slogan, Instagram and WhatsApp are omitted in all four event designs. Shopee is also removed from the three Maskot variants; Album remains unchanged. The three Maskot layouts enlarge the brand/event titles and menu details and show six Tempe Chips flavors. Design 1 retains the classic stacked menu, design 2 features Parade Tempe in a tall column beside Ballen and Katsu, and design 3 puts Parade Tempe across the top with two menu cards beneath it. “All About Tempe” uses an ivory paper-and-botanical label with high-contrast green lettering.
 
-The page order is **Maskot, Maskot — Ceria, Maskot — Botani, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. The original Album and eight other designs are unchanged. The corrected event menu is shared by Maskot and Album through `posters/bazaar-dec-2026/event-menu.mjs`; the three Maskot pages also list chip flavors through `maskot-event.mjs`. `posters/core.mjs` preserves the earlier menu used by pages 5–12.
+The page order is **Maskot, Maskot — Sorotan, Maskot — Kartu, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. The original Album and eight other designs are unchanged. The corrected event menu is shared by Maskot and Album through `posters/bazaar-dec-2026/event-menu.mjs`; the three Maskot pages also list chip flavors through `maskot-event.mjs`. `posters/core.mjs` preserves the earlier menu used by pages 5–12.
 
 The corrected menu contains Paket Nasi Parade Tempe, Tempeballen with cheese dip, Tempe Katsu, Tempe Chips and Tempe Higienis. Multi-pack offers apply only to chips. The complete current and preserved menus are documented in the [authoring guide](docs/authoring.md#shared-menu-content).
 
@@ -37,7 +37,7 @@ The earlier menu's **28 September 2026** approval and the corrected event menu's
 
 Use functional labels, project or product names, dates, menu descriptions, quantities, prices and contact details. The only standing exception for a slogan is the approved **Pilihan Cerdas Pecinta #Superfood**.
 
-For the three Maskot versions and the unchanged Album poster, the owner's later instruction overrides that slogan permission: omit it, omit Instagram and WhatsApp, retain Shopee, and use **All About Tempe** instead of **Daftar Menu**. These exceptions do not change the other eight designs.
+For the three Maskot versions and the unchanged Album poster, the owner's later instruction overrides that slogan permission: omit it, omit Instagram and WhatsApp, and use **All About Tempe** instead of **Daftar Menu**. The three Maskot versions also omit Shopee, whereas the preserved Album retains it. These exceptions do not change the other eight designs.
 
 Do not add marketing filler, decorative slogans or commentary about the design process, tools or output. Phrases such as “Made for print,” “The same composition on every screen,” “Ten different directions” and “Browse projects. Find a design.” do not belong on either the posters or the gallery. Necessary interface labels, dimensions, file formats, status messages and usage terms remain appropriate. Rich artwork must carry the visual character without invented promotional copy.
 
@@ -93,6 +93,7 @@ Use the full build before publication. The preview-only command can intentionall
 | --- | --- |
 | `posters/registry.mjs` | Projects, page metadata, physical formats, and renderers indexed by project and page |
 | `posters/` and `styles/` | Shared poster content, layouts, and styles |
+| `styles/maskot-layouts.css` | Three distinct Maskot page layouts and the readable subtitle treatment (pages 1–3 only) |
 | `posters/bazaar-dec-2026/event-menu.mjs` | Corrected event menu used by Maskot pages 1–3 and Album page 4 |
 | `posters/core.mjs` | Earlier menu data retained for the other eight designs, plus common helpers |
 | `app/` | Gallery navigation, selection, margin state, and original-file downloads |

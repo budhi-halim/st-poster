@@ -141,3 +141,37 @@
 .sheet[data-margin="print"] .design-maskot-3 :is(.em-ballen,.em-katsu) p{font-size:15.5pt}
 .sheet[data-margin="print"] .design-maskot-3 .em-parade .event-options ul{font-size:17.5pt}
 .sheet[data-margin="print"] .design-maskot-3 .em-katsu .event-options ul{font-size:15.5pt}
+
+/* Screenshot-based type refinement: the featured Parade Tempe column has
+   room to emphasize quantities and side choices rather than empty paper. */
+.design-maskot-2 .em-parade{gap:2.6mm}
+.design-maskot-2 .em-parade h3{font-size:24pt}
+.design-maskot-2 .em-parade .event-description{font-size:19pt}
+.design-maskot-2 .em-parade .event-choice-label{font-size:18.3pt}
+.design-maskot-2 .em-parade .event-options ul{font-size:19pt;line-height:1.23}
+.design-maskot-2 .em-parade .event-options li{margin-bottom:3.6mm}
+.design-maskot-2 .em-ballen h3{font-size:20.5pt}
+.design-maskot-2 .em-katsu h3{font-size:21pt}
+.design-maskot-2 .em-ballen .event-portions{font-size:17.7pt}
+.design-maskot-2 .em-katsu .event-options ul{font-size:17pt}
+.design-maskot-3 :is(.em-ballen,.em-katsu) h3{font-size:21.2pt}
+.design-maskot-3 .em-ballen .event-portions{font-size:17.5pt}
+.design-maskot-3 .em-katsu .event-options ul{font-size:17.3pt}
+/* A restrained paper tab keeps the existing small price note legible over
+   the patterned artwork, rather than using shadowed text on orange. */
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-footer small{
+  padding:.5mm 2.2mm;border:.15mm solid #bc916d;border-radius:2mm;
+  background:#fff3deed;color:#4b3425;font-weight:600;
+}
+.sheet[data-margin="print"] .design-maskot-2 .em-parade h3{font-size:22.7pt}
+.sheet[data-margin="print"] .design-maskot-2 .em-parade .event-description{font-size:18pt}
+.sheet[data-margin="print"] .design-maskot-2 .em-parade .event-choice-label{font-size:17.6pt}
+.sheet[data-margin="print"] .design-maskot-2 .em-parade .event-options ul{font-size:18pt}
+.sheet[data-margin="print"] .design-maskot-2 .em-parade .event-options li{margin-bottom:3mm}
+.sheet[data-margin="print"] .design-maskot-2 .em-ballen h3{font-size:19.3pt}
+.sheet[data-margin="print"] .design-maskot-2 .em-katsu h3{font-size:19.6pt}
+.sheet[data-margin="print"] .design-maskot-2 .em-ballen .event-portions{font-size:16.4pt}
+.sheet[data-margin="print"] .design-maskot-2 .em-katsu .event-options ul{font-size:16pt}
+.sheet[data-margin="print"] .design-maskot-3 :is(.em-ballen,.em-katsu) h3{font-size:19.5pt}
+.sheet[data-margin="print"] .design-maskot-3 .em-ballen .event-portions{font-size:16.5pt}
+.sheet[data-margin="print"] .design-maskot-3 .em-katsu .event-options ul{font-size:16.2pt}

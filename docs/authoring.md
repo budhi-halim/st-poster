@@ -4,9 +4,9 @@ This guide is for people authorized to maintain the Sweet Times poster collectio
 
 ## Project and page model
 
-A project is a named collection; a page is one downloadable composition within it. **Bazaar Dec 2026** is one project with twelve A4 menu designs. **Maskot**, **Maskot — Ceria**, and **Maskot — Botani** are pages **1–3**; **Album** moves to page **4** without altering its design. The remaining eight original designs retain their previous menus, prices and styles. Future projects may contain different designs, a sequence of related pages, or both.
+A project is a named collection; a page is one downloadable composition within it. **Bazaar Dec 2026** is one project with twelve A4 menu designs. **Maskot**, **Maskot — Sorotan**, and **Maskot — Kartu** are pages **1–3**; **Album** moves to page **4** without altering its design. The remaining eight original designs retain their previous menus, prices and styles. Future projects may contain different designs, a sequence of related pages, or both.
 
-The current page order is **Maskot, Maskot — Ceria, Maskot — Botani, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. Keep the stable page IDs when reordering; page order determines navigation and numbered download filenames, not which menu a design consumes.
+The current page order is **Maskot, Maskot — Sorotan, Maskot — Kartu, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. Keep the stable page IDs when reordering; page order determines navigation and numbered download filenames, not which menu a design consumes.
 
 The landing page must list projects only. It may feature the newest project, with other project cards below. Do not place individual page/design tiles, design filters, or a page gallery on the landing page. Individual pages belong inside their project viewer.
 
@@ -114,7 +114,7 @@ The owner supplied this menu on **29 November 2026** for **HUT Paroki Kosambi Ba
 | Tempe Chips | Rp18.000 / Rp35.000 / Rp50.000 | 1 pack / 2 pack / 3 pack, respectively |
 | Tempe Higienis | Rp12.500 / Rp14.000 | Reguler / GMO Free, respectively |
 
-On Maskot pages 1–3, the Tempe Chips section also lists **Original, BBQ, Cheese, Rendang, Kaffir Lime Leaves and Balado**. Album remains unchanged. Multi-pack offers apply only to Tempe Chips. Do not include the earlier rice, Tempeballen or Tempe-Kwa bundles in these four posters, and do not add Tempe-Kwa as a separate item. All choices and quantities above must remain visible. The slogan, Instagram and WhatsApp details are removed from these four pages; Shopee is retained. Each page includes the Sweet Times logo, mascot and black Halal Indonesia mark.
+On Maskot pages 1–3, the Tempe Chips section also lists **Original, BBQ, Cheese, Rendang, Kaffir Lime Leaves and Balado**. Album remains unchanged. Multi-pack offers apply only to Tempe Chips. Do not include the earlier rice, Tempeballen or Tempe-Kwa bundles in these four posters, and do not add Tempe-Kwa as a separate item. All choices and quantities above must remain visible. The slogan, Instagram and WhatsApp details are removed from all four event pages. Shopee is also removed from the three Maskot variations; Album alone retains its original footer. Each page includes the Sweet Times logo, mascot and black Halal Indonesia mark.
 
 ### Preserved menu — pages 5–12
 
@@ -146,7 +146,7 @@ These rules apply to printed posters, gallery headings, project cards, page deta
 
 Use only content with a clear function: names, dates, menu information, quantities, prices, contact details and necessary interface labels. File formats, physical dimensions, selected-page counts, download status and usage terms are functional information. The approved slogan **Pilihan Cerdas Pecinta #Superfood** may be used exactly as written.
 
-The owner's **29 November 2026** instructions override that slogan permission for **Maskot variants and Album only**. Omit the slogan, Instagram and WhatsApp from those posters, retain Shopee, print **HUT Paroki Kosambi Baru**, and use **All About Tempe** in place of **Daftar Menu**. Keep the remaining eight designs unchanged.
+The owner's **29 November 2026** instructions override that slogan permission for **Maskot variants and Album only**. Omit the slogan, Instagram and WhatsApp from those posters. Shopee is also omitted from the three Maskot designs, while the preserved Album keeps it. Print **HUT Paroki Kosambi Baru** and use **All About Tempe** in place of **Daftar Menu**. Keep the remaining eight designs unchanged.
 
 Do not add promotional filler or commentary about the composition, creative process, tools or production workflow. This excludes “Made for print,” “The same composition on every screen,” “Ten different directions,” “Browse projects. Find a design.” and “HTML · CSS · Made for A4.” Do not create replacement slogans, motivational lines or decorative claims to fill empty space. Use spacing, typography, artwork and material detail to complete the composition.
 
@@ -198,6 +198,16 @@ Keep the original five assets untouched for the preserved designs. The two event
 Sharing the plain-tempe asset does not establish a visible difference between Reguler and GMO Free. Keep the menu names and prices distinct without inventing a visual distinction, new package, ingredient or claim.
 
 Original Sweet Times photographs remain untouched under `assets/photos/` as appearance references. Preserve them and distinguish them from the generated files under `assets/products/`. When a generated image uses a reference, record both that it is generated and which reference informed its appearance. Do not rename generated assets or describe them in documentation as original company-profile photographs.
+
+### Maskot page layouts (pages 1–3)
+
+These three pages use identical menu data, original mascot, logo, halal mark and art assets. They differ in the **actual HTML/CSS menu geometry**, not background regeneration or mascot rotation:
+
+- **Maskot (page 1):** Original full-width parchment menu with three stacked rows.
+- **Maskot — Sorotan (page 2):** Parade Tempe as the large left-hand column; Tempeballen and Katsu stacked in two smaller right-hand cards.
+- **Maskot — Kartu (page 3):** Parade Tempe as a full-width feature, followed by side-by-side Tempeballen and Katsu cards.
+
+The shared `em-topic-lockup` introduces warm ivory paper, green lettering, fine border treatment and a small botanical ornament for **All About Tempe**. The black/white Halal Indonesia mark and original Sweet Times logo/mascot are unchanged. Shopee, Instagram and WhatsApp are absent from these three designs. The page-specific layouts and margin adjustments reside in `styles/maskot-layouts.css`. Do not propagate them to Album or pages 5–12.
 
 ## Printed text sizes
 
