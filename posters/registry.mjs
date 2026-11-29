@@ -1,8 +1,15 @@
 import { designsA } from './bazaar-dec-2026/designs-a.mjs';
 import { designsB } from './bazaar-dec-2026/designs-b.mjs';
+import { renderMaskotEvent } from './bazaar-dec-2026/maskot-event.mjs';
 
-const allDesigns = [...designsA, ...designsB];
-const selectedIds = ['maskot', 'album'];
+const maskotVariants = [
+  { id:'maskot-2', name:'Maskot — Ceria', hasPhoto:false,
+    description:'Variasi desain Maskot dengan aksen persik dan ornamen hangat.', render:renderMaskotEvent },
+  { id:'maskot-3', name:'Maskot — Botani', hasPhoto:false,
+    description:'Variasi desain Maskot dengan sentuhan botani dan bingkai hijau.', render:renderMaskotEvent }
+];
+const allDesigns = [...designsA, ...designsB, ...maskotVariants];
+const selectedIds = ['maskot', 'maskot-2', 'maskot-3', 'album'];
 export const designs = [
   ...selectedIds.map(id => allDesigns.find(design => design.id === id)),
   ...allDesigns.filter(design => !selectedIds.includes(design.id))
@@ -13,10 +20,10 @@ export const projects = [{
   id: 'bazaar-dec-2026',
   title: 'Bazaar Dec 2026',
   description: 'Menu Sweet Times untuk Bazaar Desember 2026.',
-  summary: 'Menu Sweet Times · A4 · 10 desain',
+  summary: 'Menu Sweet Times · A4 · 12 desain',
   created: '2026-11-28',
   format: {widthMm:210, heightMm:297, marginMm:8, dpi:300},
-  contentNote: 'Halaman 1–2 menggunakan menu HUT Paroki Kosambi Baru yang diperbarui pada 29 November 2026. Delapan desain lainnya mempertahankan menu sebelumnya.',
+  contentNote: 'Halaman 1–3 adalah variasi Maskot dengan menu HUT Paroki Kosambi Baru. Album tetap di halaman 4. Delapan desain lainnya mempertahankan menu sebelumnya.',
   assetNote: 'Logo dan maskot asli Sweet Times. Ilustrasi dekoratif dibuat dengan AI. Visual makanan dibuat dengan AI dari deskripsi menu; keripik dan tempe menggunakan foto Sweet Times sebagai referensi.',
   pages: designs.map(({id, name, description, hasPhoto})=>({id,name,description,hasPhoto}))
 }];

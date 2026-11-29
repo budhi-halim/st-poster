@@ -38,6 +38,19 @@ jobs:
         run: npm test
       - name: Generate every poster and both margin versions
         run: npm run build
+      - name: Retain Maskot layout screenshots for review
+        uses: actions/upload-artifact@v7
+        with:
+          name: maskot-review-screenshots
+          path: |
+            dist/thumbnails/bazaar-dec-2026/none/maskot.webp
+            dist/thumbnails/bazaar-dec-2026/none/maskot-2.webp
+            dist/thumbnails/bazaar-dec-2026/none/maskot-3.webp
+            dist/thumbnails/bazaar-dec-2026/print/maskot.webp
+            dist/thumbnails/bazaar-dec-2026/print/maskot-2.webp
+            dist/thumbnails/bazaar-dec-2026/print/maskot-3.webp
+          if-no-files-found: error
+          retention-days: 30
       - name: Keep the complete site and print downloads
         uses: actions/upload-artifact@v7
         with:

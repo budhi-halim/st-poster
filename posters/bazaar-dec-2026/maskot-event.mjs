@@ -1,6 +1,8 @@
 import { logo, mascot, price, esc } from '../core.mjs';
 import { eventName, eventTitle, eventItems, chipOffers, freshOffers, eventDetails, eventPriceList, halalLogo, eventShop } from './event-menu.mjs';
 
+// Flavours apply to the Maskot variants only. The Album poster remains unchanged.
+const chipFlavours = ['Original','BBQ','Cheese','Rendang','Kaffir Lime Leaves','Balado'];
 function dishIcon(id) {
   const icons = {
     parade: '<path d="M6 25h36c-1 12-8 17-18 17S7 37 6 25Z"/><path d="M10 25c0-8 5-13 14-13s14 5 14 13M17 21l2-3m6 3 2-3m5 4 2-3M18 4v5m6-7v6m6-4v5"/>',
@@ -20,12 +22,12 @@ export function renderMaskotEvent() {
     <img class="em-leaves em-leaves-bottom" src="assets/art/botanical-cluster.png" alt="" aria-hidden="true">
     <div class="poster-content em-content">
       <header class="em-header">
-        <div class="em-heading">${logo()}<p class="em-event">${esc(eventName)}</p><h1 aria-label="${esc(eventTitle)}"><span>All About</span><strong>Tempe</strong></h1></div>
+        <div class="em-heading">${logo()}<h1 class="em-event">${esc(eventName)}</h1><p class="em-topic">${esc(eventTitle)}</p></div>
         <div class="em-mascot-stage">${mascot('sun','em-mascot')}<i class="em-shadow" aria-hidden="true"></i></div>
         ${halalLogo()}
       </header>
       <section class="em-menu" aria-label="Menu tempe">${eventItems.map(dish).join('')}</section>
-      <section class="em-chips" aria-label="Tempe chips"><h2>Tempe<br>Chips</h2>${eventPriceList(chipOffers)}</section>
+      <section class="em-chips" aria-label="Tempe chips"><div class="em-chips-title"><h2>Tempe<br>Chips</h2></div><div class="em-chips-main">${eventPriceList(chipOffers)}</div><p class="em-chip-variants"><strong>Varian:</strong><span>${chipFlavours.map(esc).join(" · ")}</span></p></section>
       <section class="em-fresh" aria-label="Tempe higienis"><h2>Tempe<br>Higienis</h2>${eventPriceList(freshOffers)}</section>
       <footer class="em-footer">${eventShop()}<small>Harga dalam ribuan rupiah</small></footer>
     </div>`;
