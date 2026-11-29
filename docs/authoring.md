@@ -4,9 +4,9 @@ This guide is for people authorized to maintain the Sweet Times poster collectio
 
 ## Project and page model
 
-A project is a named collection; a page is one downloadable composition within it. **Bazaar Dec 2026** is one project with twelve A4 menu designs. **Maskot**, **Maskot — Sorotan**, and **Maskot — Kartu** are pages **1–3**; **Album** moves to page **4** without altering its design. The remaining eight original designs retain their previous menus, prices and styles. Future projects may contain different designs, a sequence of related pages, or both.
+A project is a named collection; a page is one downloadable composition within it. **Bazaar Dec 2026** contains 13 A4 menu designs. Page 1 is the revised **Maskot** and page 2 is its new **Maskot — Mayo** duplicate. The eleven older designs shift to pages **3–13**, keeping their original content and styling.
 
-The current page order is **Maskot, Maskot — Sorotan, Maskot — Kartu, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. Keep the stable page IDs when reordering; page order determines navigation and numbered download filenames, not which menu a design consumes.
+The current page order is **Maskot, Maskot — Mayo, Maskot — Sorotan, Maskot — Kartu, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. The new page uses a unique stable ID; existing page IDs remain untouched.
 
 The landing page must list projects only. It may feature the newest project, with other project cards below. Do not place individual page/design tiles, design filters, or a page gallery on the landing page. Individual pages belong inside their project viewer.
 
@@ -25,7 +25,7 @@ Register projects in `posters/registry.mjs`. The registry has two coordinated ex
     marginMm: 8,
     dpi: 300
   },
-  contentNote: "Maskot pages 1–3 and Album page 4 use the corrected event menu supplied on 29 November 2026; the remaining eight retain their earlier menu.",
+  contentNote: "Revised Maskot at pages 1–2; eleven existing posters shifted to pages 3–13 unchanged.",
   assetNote: "Original Sweet Times logo and mascot, a separate Halal Indonesia vector mark, generated decorative art and food images.",
   pages: [
     {
@@ -38,7 +38,7 @@ Register projects in `posters/registry.mjs`. The registry has two coordinated ex
 }
 ```
 
-Keep project IDs unique across the registry and page IDs unique within their project. A different project may reuse a page ID because renderer lookup is scoped by project. Use lowercase words separated by hyphens for URLs and filenames. The example illustrates the metadata shape; the actual project contains all twelve pages.
+Keep project IDs unique across the registry and page IDs unique within their project. A different project may reuse a page ID because renderer lookup is scoped by project. Use lowercase words separated by hyphens for URLs and filenames. The example illustrates the metadata shape; the actual project contains all thirteen pages.
 
 `summary`, `contentNote`, `assetNote`, and `format.name` are optional metadata. `contentNote` records the approval/source context; `assetNote` records the project's actual image provenance, including generated assets. The gallery does not display descriptive metadata as promotional copy. Its cards show names, dates, page counts, paper size and file formats. `format.name` supplies a display label such as A4; dimensions remain authoritative. Calculate counts and pixel dimensions from metadata instead of adding hardcoded values to the interface.
 
@@ -47,7 +47,7 @@ The existing `hasPhoto` property is a compatibility field that identifies a page
 ### Register a new project
 
 1. Add its HTML render functions and page descriptors under `posters/`. A descriptor includes `id`, `name`, `description`, `hasPhoto`, and `render()`. Use shared content data for repeated menu information.
-2. Import those descriptors in `posters/registry.mjs`, put them in the intended page order, and add them to `collections` under the new project ID. For the existing collection, `designs` places the three Maskot variations and Album first and retains the other designs in their previous relative order:
+2. Import those descriptors in `posters/registry.mjs`, put them in the intended page order, and add them to `collections` under the new project ID. For the existing collection, `designs` places Maskot and its new Mayo duplicate first, then the eleven previous designs and retains the other designs in their previous relative order:
 
    ```js
    export const collections = new Map([
@@ -100,11 +100,11 @@ Decorative art may be intentionally clipped at the artwork boundary. In print-ma
 
 ## Shared menu content
 
-Share menu names, descriptions, portions and prices between designs that use the same menu revision. Avoid manually copied price strings scattered across templates. The two content sets in this collection are intentionally separate: `posters/bazaar-dec-2026/event-menu.mjs` supplies the three Maskot versions and Album, while `posters/core.mjs` retains the earlier menu used by the other eight designs. Do not propagate a correction to preserved designs without the owner's instruction.
+Share menu names, descriptions, portions and prices between designs that use the same menu revision. Avoid manually copied price strings scattered across templates. The two content sets in this collection are intentionally separate: `posters/bazaar-dec-2026/event-menu.mjs` supplies the Maskot family and Album, while `posters/core.mjs` retains the earlier menu used by the other eight designs. Do not propagate a correction to preserved designs without the owner's instruction.
 
-### Corrected event menu — Maskot pages 1–3 and Album page 4
+### Event menu — revised Maskot pages 1–2 and preserved pages 3–5
 
-The owner supplied this menu on **29 November 2026** for **HUT Paroki Kosambi Baru**. It applies only to all three **Maskot** versions and the preserved **Album**, whose heading is **All About Tempe**:
+The shared menu supplied on **29 November 2026** for **HUT Paroki Kosambi Baru** remains unchanged for the original Maskot — Sorotan, Maskot — Kartu and Album. Only revised Maskot (page 1) and its exact duplicate (page 2) receive shortened lauk labels, the new Katsu portion description, and a removed price-unit footer; page 2 alone adds Saus mayo.
 
 | Item | Price | Details |
 | --- | ---: | --- |
@@ -114,9 +114,9 @@ The owner supplied this menu on **29 November 2026** for **HUT Paroki Kosambi Ba
 | Tempe Chips | Rp18.000 / Rp35.000 / Rp50.000 | 1 pack / 2 pack / 3 pack, respectively |
 | Tempe Higienis | Rp12.500 / Rp14.000 | Reguler / GMO Free, respectively |
 
-On Maskot pages 1–3, the Tempe Chips section also lists **Original, BBQ, Cheese, Rendang, Kaffir Lime Leaves and Balado**. Album remains unchanged. Multi-pack offers apply only to Tempe Chips. Do not include the earlier rice, Tempeballen or Tempe-Kwa bundles in these four posters, and do not add Tempe-Kwa as a separate item. All choices and quantities above must remain visible. The slogan, Instagram and WhatsApp details are removed from all four event pages. Shopee is also removed from the three Maskot variations; Album alone retains its original footer. Each page includes the Sweet Times logo, mascot and black Halal Indonesia mark.
+Maskot pages 1–4 list **Original, BBQ, Cheese, Rendang, Kaffir Lime Leaves and Balado** for Tempe Chips; Album is unchanged. In revised pages **1–2 only**, the Parade Tempe options read **Lada hitam** and **Kecombrang**, Tempe Katsu includes **3 pcs ready to eat** beneath its title, the mascot is upright, the white title glow is subtler, and the price-unit footer and its container are removed. Design 2 alone adds **Saus mayo**, aligned next to **Saus mentai** in the same first topping row. Pages 3–13 retain their prior content.
 
-### Preserved menu — pages 5–12
+### Preserved earlier-price menu — pages 6–13
 
 The other eight designs retain the menu originally approved on **28 September 2026**, including its earlier prices and four bundle offers:
 
@@ -146,7 +146,7 @@ These rules apply to printed posters, gallery headings, project cards, page deta
 
 Use only content with a clear function: names, dates, menu information, quantities, prices, contact details and necessary interface labels. File formats, physical dimensions, selected-page counts, download status and usage terms are functional information. The approved slogan **Pilihan Cerdas Pecinta #Superfood** may be used exactly as written.
 
-The owner's **29 November 2026** instructions override that slogan permission for **Maskot variants and Album only**. Omit the slogan, Instagram and WhatsApp from those posters. Shopee is also omitted from the three Maskot designs, while the preserved Album keeps it. Print **HUT Paroki Kosambi Baru** and use **All About Tempe** in place of **Daftar Menu**. Keep the remaining eight designs unchanged.
+The owner's **29 November 2026** instructions override that slogan permission for **Maskot variants and Album only**. Omit the slogan, Instagram and WhatsApp from those posters. Shopee is also omitted from the four Maskot pages, while the preserved Album keeps it. Print **HUT Paroki Kosambi Baru** and use **All About Tempe** in place of **Daftar Menu**. Keep the remaining eight designs unchanged.
 
 Do not add promotional filler or commentary about the composition, creative process, tools or production workflow. This excludes “Made for print,” “The same composition on every screen,” “Ten different directions,” “Browse projects. Find a design.” and “HTML · CSS · Made for A4.” Do not create replacement slogans, motivational lines or decorative claims to fill empty space. Use spacing, typography, artwork and material detail to complete the composition.
 
@@ -156,7 +156,7 @@ Keep maintainer explanations in this guide and provenance records, not in custom
 
 The original logo and mascot are under `assets/brand/`. Preserve their proportions, wording, artwork and colors. Use proportional image sizing and an appropriate supplied variant. Do not redraw or retype the logo, stretch it, recolor it, or replace the mascot with an approximation.
 
-All three Maskot versions and Album must each contain both original Sweet Times brand assets and `assets/brand/halal-indonesia-black.svg`. Keep the Halal Indonesia mark's proportions and outlined lettering intact. Its source and monochrome conversion are recorded separately in `docs/halal-logo.json`.
+All four Maskot pages and Album must each contain both original Sweet Times brand assets and `assets/brand/halal-indonesia-black.svg`. Keep the Halal Indonesia mark's proportions and outlined lettering intact. Its source and monochrome conversion are recorded separately in `docs/halal-logo.json`.
 
 HTML and CSS remain the poster authoring system. Use JavaScript for shared content and rendering where useful. Finished bitmap assets, generated illustrations, textures, materials and layered depth are valid parts of those compositions. The user has explicitly authorized rich generated artwork where the theme calls for it. Keep menu text, prices, layout and controls editable as code rather than flattening the entire poster into a generated image.
 
@@ -199,15 +199,16 @@ Sharing the plain-tempe asset does not establish a visible difference between Re
 
 Original Sweet Times photographs remain untouched under `assets/photos/` as appearance references. Preserve them and distinguish them from the generated files under `assets/products/`. When a generated image uses a reference, record both that it is generated and which reference informed its appearance. Do not rename generated assets or describe them in documentation as original company-profile photographs.
 
-### Maskot page layouts (pages 1–3)
+### Maskot page layouts (pages 1–4)
 
-These three pages use identical menu data, original mascot, logo, halal mark and art assets. They differ in the **actual HTML/CSS menu geometry**, not background regeneration or mascot rotation:
+The four Maskot pages share the original logo, mascot, halal mark and artwork. Revised pages 1–2 have the same layout and differ only in the Mayo topping. Pages 3 and 4 preserve the two existing alternative layouts:
 
-- **Maskot (page 1):** Original full-width parchment menu with three stacked rows.
-- **Maskot — Sorotan (page 2):** Parade Tempe as the large left-hand column; Tempeballen and Katsu stacked in two smaller right-hand cards.
-- **Maskot — Kartu (page 3):** Parade Tempe as a full-width feature, followed by side-by-side Tempeballen and Katsu cards.
+- **Maskot (page 1):** Revised classic full-width parchment menu, upright mascot, Katsu portion line and no footer note.
+- **Maskot — Mayo (page 2):** Exact copy of revised page 1, with Saus mayo adjacent to Saus mentai.
+- **Maskot — Sorotan (page 3):** Parade Tempe as the large left-hand column; Tempeballen and Katsu stacked in two smaller right-hand cards.
+- **Maskot — Kartu (page 4):** Parade Tempe as a full-width feature, followed by side-by-side Tempeballen and Katsu cards.
 
-The large **Sweet Times** and **HUT Paroki Kosambi Baru** display titles sit directly over the poster artwork, supported only by a borderless, feathered transparency gradient and subtle hairline text strokes/shadows—not a title card, background rectangle, or hard-edged container. The smaller `em-topic-lockup` retains a pale-sage label, green lettering, a fine border and a botanical ornament for **All About Tempe**. The black/white Halal Indonesia mark and original Sweet Times logo/mascot are unchanged. Shopee, Instagram and WhatsApp are absent from these three designs. The page-specific layouts and margin adjustments reside in `styles/maskot-layouts.css`. Do not propagate them to Album or pages 5–12.
+The large **Sweet Times** and **HUT Paroki Kosambi Baru** display titles sit directly over the poster artwork, supported only by a borderless, feathered transparency gradient and subtle hairline text strokes/shadows—not a title card, background rectangle, or hard-edged container. The smaller `em-topic-lockup` retains a pale-sage label, green lettering, a fine border and a botanical ornament for **All About Tempe**. The black/white Halal Indonesia mark and original Sweet Times logo/mascot are unchanged. Shopee, Instagram and WhatsApp are absent from these four designs. The page-specific layouts and margin adjustments reside in `styles/maskot-layouts.css`. Do not propagate the latest menu revisions to Sorotan, Kartu, Album or pages 6–13.
 
 ## Printed text sizes
 
@@ -232,7 +233,7 @@ The export step checks physical type sizes alongside clipping, price collisions,
 
 ## Image and font quality
 
-For the three Maskot revisions and Album, the dark Maskot chips panel and Album cover use ordinary alpha layers over their paper texture. Keep these layers free of `background-blend-mode`: Chromium's PDF export can omit its tint even when the browser and PNG look correct. Inspect the rendered PDFs in both margin modes as well as the PNGs before publishing.
+For the four Maskot pages and Album, the dark Maskot chips panel and Album cover use ordinary alpha layers over their paper texture. Keep these layers free of `background-blend-mode`: Chromium's PDF export can omit its tint even when the browser and PNG look correct. Inspect the rendered PDFs in both margin modes as well as the PNGs before publishing.
 
 A 300 DPI export does not add detail to a small bitmap source. Choose source assets with enough native pixels for their printed size; the width at native resolution is `pixel width / dpi × 25.4` millimeters. Inspect the new art and food assets at the sizes actually used in both margin versions. Avoid distorted proportions, soft oversized assets, accidental halos, repeated lossy recompression and cropping that changes the meaning of a dish. Keep originals and generated source assets available for later revisions.
 
@@ -246,7 +247,7 @@ The build generates both margin variants from the original HTML/CSS artboards. E
 - A **210 × 297 mm PDF** rendered directly from HTML/CSS, preserving text and vector shapes where the browser supports them. Included decorative art, food images and raster logos retain their source resolution.
 - A smaller preview used only for browsing.
 
-For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. The total number of page variants is twice the sum of registered pages: the current twelve-page collection produces twenty-four variants. Every project also receives one all-page PDF per margin mode. Assets may be shared between projects when their provenance and permissions allow it; neither asset count nor page count is fixed by the interface.
+For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. The total number of page variants is twice the sum of registered pages: the current thirteen-page collection produces twenty-six variants. Every project also receives one all-page PDF per margin mode. Assets may be shared between projects when their provenance and permissions allow it; neither asset count nor page count is fixed by the interface.
 
 Downloads must use the full-resolution exports. Never export from the gallery thumbnail, the displayed preview, a scaled iframe, or a canvas sized from the user's screen. Combining selected PDF pages must preserve their physical dimensions and existing content. ZIP downloads must contain the original page files, not recompressed preview images.
 
