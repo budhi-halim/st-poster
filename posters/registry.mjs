@@ -3,10 +3,10 @@ import { designsB } from './bazaar-dec-2026/designs-b.mjs';
 import { renderMaskotEvent } from './bazaar-dec-2026/maskot-event.mjs';
 
 const maskotVariants = [
-  { id:'maskot-2', name:'Maskot — Ceria', hasPhoto:false,
-    description:'Variasi desain Maskot dengan aksen persik dan ornamen hangat.', render:renderMaskotEvent },
-  { id:'maskot-3', name:'Maskot — Botani', hasPhoto:false,
-    description:'Variasi desain Maskot dengan sentuhan botani dan bingkai hijau.', render:renderMaskotEvent }
+  { id:'maskot-2', name:'Maskot — Sorotan', hasPhoto:false,
+    description:'Parade Tempe menjadi kolom utama; Ballen dan Katsu bertumpuk di samping.', render:renderMaskotEvent },
+  { id:'maskot-3', name:'Maskot — Kartu', hasPhoto:false,
+    description:'Parade Tempe selebar poster, Ballen dan Katsu berjajar sebagai dua kartu.', render:renderMaskotEvent }
 ];
 const allDesigns = [...designsA, ...designsB, ...maskotVariants];
 const selectedIds = ['maskot', 'maskot-2', 'maskot-3', 'album'];

@@ -1,5 +1,5 @@
 import { logo, mascot, price, esc } from '../core.mjs';
-import { eventName, eventTitle, eventItems, chipOffers, freshOffers, eventDetails, eventPriceList, halalLogo, eventShop } from './event-menu.mjs';
+import { eventName, eventTitle, eventItems, chipOffers, freshOffers, eventDetails, eventPriceList, halalLogo } from './event-menu.mjs';
 
 // Flavours apply to the Maskot variants only. The Album poster remains unchanged.
 const chipFlavours = ['Original','BBQ','Cheese','Rendang','Kaffir Lime Leaves','Balado'];
@@ -22,13 +22,15 @@ export function renderMaskotEvent() {
     <img class="em-leaves em-leaves-bottom" src="assets/art/botanical-cluster.png" alt="" aria-hidden="true">
     <div class="poster-content em-content">
       <header class="em-header">
-        <div class="em-heading">${logo()}<p class="em-brand-title">Sweet Times</p><h1 class="em-event">${esc(eventName)}</h1><p class="em-topic">${esc(eventTitle)}</p></div>
+        <div class="em-heading">${logo()}<p class="em-brand-title">Sweet Times</p><h1 class="em-event">${esc(eventName)}</h1>
+          <div class="em-topic-lockup"><i class="em-topic-leaf" aria-hidden="true"></i><p class="em-topic">${esc(eventTitle)}</p><i class="em-topic-leaf" aria-hidden="true"></i></div>
+        </div>
         <div class="em-mascot-stage">${mascot('sun','em-mascot')}<i class="em-shadow" aria-hidden="true"></i></div>
         ${halalLogo()}
       </header>
       <section class="em-menu" aria-label="Menu tempe">${eventItems.map(dish).join('')}</section>
       <section class="em-chips" aria-label="Tempe chips"><div class="em-chips-title"><h2>Tempe<br>Chips</h2></div><div class="em-chips-main">${eventPriceList(chipOffers)}</div><p class="em-chip-variants"><strong>Varian:</strong><span>${chipFlavours.slice(0,4).map(esc).join(" · ")}<br>${chipFlavours.slice(4).map(esc).join(" · ")}</span></p></section>
       <section class="em-fresh" aria-label="Tempe higienis"><h2>Tempe<br>Higienis</h2>${eventPriceList(freshOffers)}</section>
-      <footer class="em-footer">${eventShop()}<small>Harga dalam ribuan rupiah</small></footer>
+      <footer class="em-footer"><small>Harga dalam ribuan rupiah</small></footer>
     </div>`;
 }

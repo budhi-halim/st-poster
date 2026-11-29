@@ -100,18 +100,7 @@
 :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-chip-variants span{min-width:0}
 :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-fresh h2{font-size:21.5pt}
 :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-fresh dt{font-size:16.5pt}
-/* Small visual variations preserve the original character and grid. */
-.design-maskot-2 .em-rays{transform:rotate(11deg);right:-15mm;opacity:.65}
-.design-maskot-2 .em-menu{border-radius:2mm 6mm 2mm 6mm;border-color:#9d663b}
-.design-maskot-2 .em-chips{background:linear-gradient(#355633f0,#355633f0),url('../assets/art/paper-texture.png') center/cover}
-.design-maskot-2 .em-leaves-top{transform:rotate(31deg);left:-39mm}
-.design-maskot-2 .em-mascot{transform:rotate(-3deg)}
-.design-maskot-3 .em-rays{transform:rotate(-9deg);opacity:.55}
-.design-maskot-3 .em-menu{border-radius:4mm;border-color:#60794d;background:#fff8e9 url('../assets/art/paper-texture.png') center/cover}
-.design-maskot-3 .em-chips{background:linear-gradient(#33513df0,#33513df0),url('../assets/art/paper-texture.png') center/cover}
-.design-maskot-3 .em-chip-variants{background:#f6edc6}
-.design-maskot-3 .em-leaves-bottom{transform:rotate(137deg);right:-35mm}
-.design-maskot-3 .em-mascot{transform:rotate(1deg)}
+/* Variants share the same source art, colors and mascot orientation. Layout-only differences are in maskot-layouts.css. */
 /* Print-margin version reflows within an equally inset 8 mm A4 artboard. */
 .sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-content{padding:6mm 8mm;grid-template-rows:64mm minmax(0,1fr) 37mm 26mm 7mm;gap:2.5mm}
 .sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-header{grid-template-columns:minmax(0,1fr) 52mm 13mm;gap:2mm}
