@@ -175,3 +175,70 @@
 .sheet[data-margin="print"] .design-maskot-3 :is(.em-ballen,.em-katsu) h3{font-size:19.5pt}
 .sheet[data-margin="print"] .design-maskot-3 .em-ballen .event-portions{font-size:16.5pt}
 .sheet[data-margin="print"] .design-maskot-3 .em-katsu .event-options ul{font-size:16.2pt}
+
+
+/* 2026-11-29 · Header legibility correction, applied to ALL title text.
+   Warm paper against the sculptural terracotta artwork, deep brown/forest
+   inks, and a coordinated sage subtitle tab. No source image was edited. */
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading{
+  position:relative;z-index:2;isolation:isolate;min-width:0;
+  align-self:stretch;height:100%;
+  margin:-.6mm 0 0 -3.2mm;padding:2mm 2.9mm 2.6mm 3.3mm;
+  border:.32mm solid #ae8257;border-left:1mm solid #56795d;
+  border-radius:3.2mm 11mm 3.2mm 3.2mm;
+  background:linear-gradient(130deg,#fffaf0f6 0%,#ffefceec 100%),
+    url('../assets/art/paper-texture.png') center/cover;
+  box-shadow:1mm 1.1mm 0 #86593e50,1.7mm 2.1mm 2.2mm #4b2c1d33,
+    inset 0 .45mm 0 #fffefa;
+}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading::before{
+  content:"";position:absolute;top:1.8mm;right:3mm;width:12mm;
+  border-top:.6mm solid #bf9b6e;opacity:.6;transform:rotate(-3deg);
+  pointer-events:none;
+}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading .brand-logo{
+  width:56mm;height:25mm;max-width:100%;object-fit:contain;
+  margin:-1.5mm 0 0 0;filter:drop-shadow(0 .25mm .4mm #70503433);
+}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading .em-brand-title{
+  font:720 40pt/.99 Fraunces,Georgia,serif;
+  margin:.6mm 0 0;white-space:nowrap;letter-spacing:-.044em;
+  color:#412a1f;text-shadow:0 .3mm 0 #fff6e6;
+}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading h1.em-event{
+  font:700 33pt/.98 'Barlow Condensed',Impact,sans-serif;
+  color:#244c39;letter-spacing:.003em;max-width:100%;width:auto;
+  white-space:nowrap;text-wrap:nowrap;
+  margin:1.15mm 0 0;text-shadow:none;-webkit-text-stroke:0;
+}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading .em-topic-lockup{
+  margin-top:1.7mm;padding:1mm 2.3mm 1.2mm;gap:1.8mm;
+  border:.24mm solid #89a17b;border-left:.7mm solid #466b52;
+  background:linear-gradient(110deg,#f1f4df,#dde8cb);
+  box-shadow:0 .45mm 0 #71876b40,inset 0 .35mm 0 #fffbed;
+}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading .em-topic-lockup .em-topic{
+  font-size:20pt;color:#294939;line-height:1.06;
+}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading .em-topic-leaf::before{
+  background:#5d8565;
+}
+.sheet[data-margin="print"] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading{
+  padding:1.5mm 2.3mm 1.8mm 2.8mm;margin:-.4mm 0 0 -2.6mm;
+  border-radius:2.8mm 8mm 2.8mm 2.8mm;
+}
+.sheet[data-margin="print"] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading .brand-logo{
+  width:51mm;height:22mm;margin-top:-1.3mm;
+}
+.sheet[data-margin="print"] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading .em-brand-title{
+  font-size:37pt;margin-top:.5mm;
+}
+.sheet[data-margin="print"] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading h1.em-event{
+  font-size:30pt;margin-top:1mm;
+}
+.sheet[data-margin="print"] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading .em-topic-lockup{
+  margin-top:1.1mm;padding:.8mm 1.7mm 1mm;gap:1.5mm;
+}
+.sheet[data-margin="print"] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading .em-topic-lockup .em-topic{
+  font-size:19pt;
+}
