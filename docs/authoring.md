@@ -207,7 +207,7 @@ These three pages use identical menu data, original mascot, logo, halal mark and
 - **Maskot — Sorotan (page 2):** Parade Tempe as the large left-hand column; Tempeballen and Katsu stacked in two smaller right-hand cards.
 - **Maskot — Kartu (page 3):** Parade Tempe as a full-width feature, followed by side-by-side Tempeballen and Katsu cards.
 
-The shared `em-topic-lockup` introduces warm ivory paper, green lettering, fine border treatment and a small botanical ornament for **All About Tempe**. The black/white Halal Indonesia mark and original Sweet Times logo/mascot are unchanged. Shopee, Instagram and WhatsApp are absent from these three designs. The page-specific layouts and margin adjustments reside in `styles/maskot-layouts.css`. Do not propagate them to Album or pages 5–12.
+The large **Sweet Times** and **HUT Paroki Kosambi Baru** display titles sit directly over the poster artwork, supported only by a borderless, feathered transparency gradient and subtle hairline text strokes/shadows—not a title card, background rectangle, or hard-edged container. The smaller `em-topic-lockup` retains a pale-sage label, green lettering, a fine border and a botanical ornament for **All About Tempe**. The black/white Halal Indonesia mark and original Sweet Times logo/mascot are unchanged. Shopee, Instagram and WhatsApp are absent from these three designs. The page-specific layouts and margin adjustments reside in `styles/maskot-layouts.css`. Do not propagate them to Album or pages 5–12.
 
 ## Printed text sizes
 
