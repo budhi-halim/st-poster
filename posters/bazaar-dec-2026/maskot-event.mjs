@@ -22,7 +22,7 @@ export function renderMaskotEvent() {
     <img class="em-leaves em-leaves-bottom" src="assets/art/botanical-cluster.png" alt="" aria-hidden="true">
     <div class="poster-content em-content">
       <header class="em-header">
-        <div class="em-heading">${logo()}<h1 class="em-event">${esc(eventName)}</h1><p class="em-topic">${esc(eventTitle)}</p></div>
+        <div class="em-heading">${logo()}<p class="em-brand-title">Sweet Times</p><h1 class="em-event">${esc(eventName)}</h1><p class="em-topic">${esc(eventTitle)}</p></div>
         <div class="em-mascot-stage">${mascot('sun','em-mascot')}<i class="em-shadow" aria-hidden="true"></i></div>
         ${halalLogo()}
       </header>

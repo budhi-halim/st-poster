@@ -129,3 +129,35 @@
 .sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-chips h2{font-size:25pt}
 .sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-chip-variants{font-size:14.5pt;padding:.9mm 1.8mm}
 .sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-fresh dt{font-size:16pt}
+
+/* Screenshot review pass: the first export revealed spare menu space and an
+   insufficiently prominent brand title. Enlarge text without rasterizing it. */
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-content{grid-template-rows:70mm minmax(0,1fr) 44mm 27mm 7mm}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading .brand-logo{width:60mm;height:30mm;margin-top:-3mm}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-brand-title{font:720 42pt/.96 Fraunces,Georgia,serif;letter-spacing:-.045em;color:#613b27;text-shadow:0 .55mm 0 #ffebcb;margin-top:-1mm;white-space:nowrap}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading h1.em-event{font-size:29.5pt;white-space:nowrap;text-wrap:nowrap;max-width:none;width:max-content;margin-top:1.7mm;letter-spacing:-.04em}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-topic{font-size:22pt;margin-top:1mm}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-menu{grid-template-rows:1.36fr .7fr 1.1fr}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-dish{gap:1.4mm;padding:1.5mm 0}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-dish h3{font-size:25.5pt}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-ballen h3{font-size:25pt}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-dish p{font-size:20pt;line-height:1.22}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-dish .event-choice-label{font-size:19pt;margin-top:.75mm}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-dish .event-options ul{font-size:19.5pt;line-height:1.2;gap:1.5mm 2mm;margin-top:.5mm}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-ballen .event-portions{font-size:20pt;line-height:1.25}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-chip-variants{font-size:17.2pt;line-height:1.12}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-fresh h2{font-size:22.5pt}
+:is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-fresh dt{font-size:17.5pt}
+.sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-content{grid-template-rows:64mm minmax(0,1fr) 42mm 26mm 7mm}
+.sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading .brand-logo{width:56mm;height:28mm;margin-top:-3mm}
+.sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-brand-title{font-size:39pt}
+.sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading h1.em-event{font-size:27pt;margin-top:1.3mm}
+.sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-topic{font-size:20.5pt;margin-top:.8mm}
+.sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-dish h3{font-size:24.5pt}
+.sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-ballen h3{font-size:24pt}
+.sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-dish p{font-size:18.5pt}
+.sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-dish .event-choice-label{font-size:18pt}
+.sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-dish .event-options ul{font-size:18.5pt;gap:1.2mm 1.8mm}
+.sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-ballen .event-portions{font-size:18.5pt}
+.sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-chip-variants{font-size:16.5pt;line-height:1.13}
+.sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-fresh dt{font-size:17pt}
