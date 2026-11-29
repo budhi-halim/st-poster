@@ -1,6 +1,6 @@
 import { designsA } from './bazaar-dec-2026/designs-a.mjs';
 import { designsB } from './bazaar-dec-2026/designs-b.mjs';
-import { renderMaskotEvent } from './bazaar-dec-2026/maskot-event.mjs';
+import { renderMaskotEvent, renderMaskotRevised, renderMaskotMayo } from './bazaar-dec-2026/maskot-event.mjs';
 
 const maskotVariants = [
   { id:'maskot-2', name:'Maskot — Sorotan', hasPhoto:false,
@@ -8,10 +8,18 @@ const maskotVariants = [
   { id:'maskot-3', name:'Maskot — Kartu', hasPhoto:false,
     description:'Parade Tempe selebar poster, Ballen dan Katsu berjajar sebagai dua kartu.', render:renderMaskotEvent }
 ];
-const allDesigns = [...designsA, ...designsB, ...maskotVariants];
-const selectedIds = ['maskot', 'maskot-2', 'maskot-3', 'album'];
+const mayoDesign = {
+  id: 'maskot-mayo', name: 'Maskot — Mayo', hasPhoto: false,
+  description: 'Salinan desain Maskot dengan tambahan Saus mayo untuk Tempe Katsu.',
+  render: renderMaskotMayo
+};
+const allDesigns = [...designsA, ...designsB, ...maskotVariants, mayoDesign];
+const selectedIds = ['maskot', 'maskot-mayo', 'maskot-2', 'maskot-3', 'album'];
 export const designs = [
-  ...selectedIds.map(id => allDesigns.find(design => design.id === id)),
+  ...selectedIds.map(id => {
+    const design = allDesigns.find(design => design.id === id);
+    return id === 'maskot' ? { ...design, render: renderMaskotRevised } : design;
+  }),
   ...allDesigns.filter(design => !selectedIds.includes(design.id))
 ];
 // Page IDs are scoped to their project, so another collection can reuse a name.
@@ -20,10 +28,10 @@ export const projects = [{
   id: 'bazaar-dec-2026',
   title: 'Bazaar Dec 2026',
   description: 'Menu Sweet Times untuk Bazaar Desember 2026.',
-  summary: 'Menu Sweet Times · A4 · 12 desain',
+  summary: 'Menu Sweet Times · A4 · 13 desain',
   created: '2026-11-28',
   format: {widthMm:210, heightMm:297, marginMm:8, dpi:300},
-  contentNote: 'Halaman 1–3 adalah variasi Maskot dengan menu HUT Paroki Kosambi Baru. Album tetap di halaman 4. Delapan desain lainnya mempertahankan menu sebelumnya.',
+  contentNote: 'Halaman 1 adalah Maskot revisi. Halaman 2 adalah salinannya dengan tambahan Saus mayo. Sebelas desain lainnya digeser ke halaman 3–13 tanpa perubahan.',
   assetNote: 'Logo dan maskot asli Sweet Times. Ilustrasi dekoratif dibuat dengan AI. Visual makanan dibuat dengan AI dari deskripsi menu; keripik dan tempe menggunakan foto Sweet Times sebagai referensi.',
   pages: designs.map(({id, name, description, hasPhoto})=>({id,name,description,hasPhoto}))
 }];

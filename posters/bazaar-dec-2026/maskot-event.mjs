@@ -1,6 +1,27 @@
 import { logo, mascot, price, esc } from '../core.mjs';
 import { eventName, eventTitle, eventItems, chipOffers, freshOffers, eventDetails, eventPriceList, halalLogo } from './event-menu.mjs';
 
+// The existing renderer's no-argument output stays unchanged for pages 3 and 4.
+// Revisions are isolated to page 1 and its new Mayo copy on page 2.
+const selectedEventItems = mayo => eventItems.map(item => {
+  if (item.id === 'parade') return {
+    ...item,
+    choices: item.choices.map(choice => choice === 'Tempe lada hitam' ? 'Lada hitam' : choice === 'Tempe kecombrang' ? 'Kecombrang' : choice)
+  };
+  if (item.id === 'katsu') return {
+    ...item, portions: ['3 pcs ready to eat'],
+    choices: mayo ? [item.choices[0], 'Saus mayo', ...item.choices.slice(1)] : [...item.choices]
+  };
+  return item;
+});
+
+export function renderMaskotRevised() {
+  return renderMaskotEvent({ items: selectedEventItems(false), includeFooter: false });
+}
+export function renderMaskotMayo() {
+  return renderMaskotEvent({ items: selectedEventItems(true), includeFooter: false });
+}
+
 // Flavours apply to the Maskot variants only. The Album poster remains unchanged.
 const chipFlavours = ['Original','BBQ','Cheese','Rendang','Kaffir Lime Leaves','Balado'];
 function dishIcon(id) {
@@ -15,7 +36,7 @@ function dish(item) {
   return `<article class="menu-item em-dish em-${item.id}" data-item="${item.id}"><div class="em-dish-heading">${dishIcon(item.id)}<h3>${esc(item.name)}</h3>${price(item.price)}</div><div class="item-copy">${eventDetails(item)}</div></article>`;
 }
 
-export function renderMaskotEvent() {
+export function renderMaskotEvent({ items = eventItems, includeFooter = true } = {}) {
   return `
     <div class="em-rays" aria-hidden="true"></div><div class="em-dots" aria-hidden="true"></div>
     <img class="em-leaves em-leaves-top" src="assets/art/botanical-cluster.png" alt="" aria-hidden="true">
@@ -28,9 +49,9 @@ export function renderMaskotEvent() {
         <div class="em-mascot-stage">${mascot('sun','em-mascot')}<i class="em-shadow" aria-hidden="true"></i></div>
         ${halalLogo()}
       </header>
-      <section class="em-menu" aria-label="Menu tempe">${eventItems.map(dish).join('')}</section>
+      <section class="em-menu" aria-label="Menu tempe">${items.map(dish).join('')}</section>
       <section class="em-chips" aria-label="Tempe chips"><div class="em-chips-title"><h2>Tempe<br>Chips</h2></div><div class="em-chips-main">${eventPriceList(chipOffers)}</div><p class="em-chip-variants"><strong>Varian:</strong><span>${chipFlavours.slice(0,4).map(esc).join(" · ")}<br>${chipFlavours.slice(4).map(esc).join(" · ")}</span></p></section>
       <section class="em-fresh" aria-label="Tempe higienis"><h2>Tempe<br>Higienis</h2>${eventPriceList(freshOffers)}</section>
-      <footer class="em-footer"><small>Harga dalam ribuan rupiah</small></footer>
+      ${includeFooter ? '<footer class="em-footer"><small>Harga dalam ribuan rupiah</small></footer>' : ''}
     </div>`;
 }

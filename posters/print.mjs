@@ -23,7 +23,10 @@ try {
   sheet.style.setProperty('--page-width',`${widthMm}mm`);
   sheet.style.setProperty('--page-height',`${heightMm}mm`);
   sheet.style.setProperty('--print-margin',`${marginMm}mm`);
-  sheet.innerHTML = `<div class="artwork design-${esc(pageId)}">${renderPage(projectId,pageId)}</div>`;
+  // New Mayo variation inherits the original Maskot appearance without
+  // affecting any existing design class or other page.
+  const extraClass = pageId === 'maskot-mayo' ? ' design-maskot' : '';
+  sheet.innerHTML = `<div class="artwork design-${esc(pageId)}${extraClass}">${renderPage(projectId,pageId)}</div>`;
   document.getElementById('poster').append(sheet);
   document.title = `${page.name} — ${project.title} — Sweet Times`;
   await document.fonts.ready;

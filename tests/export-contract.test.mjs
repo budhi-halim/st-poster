@@ -34,3 +34,38 @@ test('manifest and project paths cannot leave the export directory', () => {
   assert.throws(() => validateProjects([input]), /Unsafe project/);
   assert.equal(safePath('/tmp/poster-output', 'exports/bazaar/page.pdf'), '/tmp/poster-output/exports/bazaar/page.pdf');
 });
+
+
+test('new Mayo copy is inserted as page 2 and all earlier designs retain stable page IDs', async () => {
+  const { projects, renderPage } = await import('../posters/registry.mjs');
+  const project = projects.find(project => project.id === 'bazaar-dec-2026');
+  assert.equal(project.pages.length, 13);
+  assert.deepEqual(project.pages.map(page => page.id), [
+    'maskot', 'maskot-mayo', 'maskot-2', 'maskot-3', 'album',
+    'botanica', 'persik', 'editorial', 'pasar', 'matcha', 'malam', 'kertas', 'etalase'
+  ]);
+  const original = renderPage(project.id, 'maskot');
+  const mayo = renderPage(project.id, 'maskot-mayo');
+  for (const value of ['Lada hitam', 'Kecombrang', '3 pcs ready to eat']) {
+    assert(original.includes(value));
+    assert(mayo.includes(value));
+  }
+  for (const html of [original, mayo]) {
+    assert(!html.includes('Tempe lada hitam'));
+    assert(!html.includes('Tempe kecombrang'));
+    assert(!html.includes('Harga dalam ribuan rupiah'));
+    assert(!html.includes('em-footer'));
+    assert(!html.includes('Shopee'));
+  }
+  assert(!original.includes('Saus mayo'));
+  assert(mayo.includes('Saus mayo'));
+  const originalOptions = [...original.matchAll(/<li>([^<]*)<\/li>/g)].map(match => match[1]);
+  const mayoOptions = [...mayo.matchAll(/<li>([^<]*)<\/li>/g)].map(match => match[1]);
+  assert.deepEqual(originalOptions.slice(-3), ['Saus mentai', 'Bumbu tabur BBQ', 'Bumbu tabur Balado']);
+  assert.deepEqual(mayoOptions.slice(-4), ['Saus mentai', 'Saus mayo', 'Bumbu tabur BBQ', 'Bumbu tabur Balado']);
+  assert.equal(mayo.replace('<li>Saus mayo</li>', ''), original);
+  const previousPage2 = renderPage(project.id, 'maskot-2');
+  assert(previousPage2.includes('Tempe lada hitam'));
+  assert(previousPage2.includes('Harga dalam ribuan rupiah'));
+  assert(!previousPage2.includes('Saus mayo'));
+});
