@@ -27,7 +27,7 @@ export function renderMaskotEvent() {
         ${halalLogo()}
       </header>
       <section class="em-menu" aria-label="Menu tempe">${eventItems.map(dish).join('')}</section>
-      <section class="em-chips" aria-label="Tempe chips"><div class="em-chips-title"><h2>Tempe<br>Chips</h2></div><div class="em-chips-main">${eventPriceList(chipOffers)}</div><p class="em-chip-variants"><strong>Varian:</strong><span>${chipFlavours.map(esc).join(" · ")}</span></p></section>
+      <section class="em-chips" aria-label="Tempe chips"><div class="em-chips-title"><h2>Tempe<br>Chips</h2></div><div class="em-chips-main">${eventPriceList(chipOffers)}</div><p class="em-chip-variants"><strong>Varian:</strong><span>${chipFlavours.slice(0,4).map(esc).join(" · ")}<br>${chipFlavours.slice(4).map(esc).join(" · ")}</span></p></section>
       <section class="em-fresh" aria-label="Tempe higienis"><h2>Tempe<br>Higienis</h2>${eventPriceList(freshOffers)}</section>
       <footer class="em-footer">${eventShop()}<small>Harga dalam ribuan rupiah</small></footer>
     </div>`;
