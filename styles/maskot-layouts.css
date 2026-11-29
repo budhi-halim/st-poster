@@ -281,7 +281,7 @@
 .design-maskot .em-menu{grid-template-rows:1.34fr .68fr 1.30fr}
 .design-maskot .em-katsu .event-portions{
   font-size:20pt;line-height:1.24;margin:0 0 1.4mm;
-  font-weight:500;color:#684d36;
+  font-weight:400;color:#684d36;
 }
 .sheet[data-margin="print"] .design-maskot .em-katsu .event-portions{
   font-size:18.5pt;margin-bottom:1.2mm;
