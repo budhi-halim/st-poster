@@ -24,6 +24,7 @@ const mime = {
   '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.webp': 'image/webp', '.pdf': 'application/pdf', '.woff': 'font/woff',
+  '.wasm': 'application/wasm', '.bcmap': 'application/octet-stream',
   '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.otf': 'font/otf',
   '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8',
 };

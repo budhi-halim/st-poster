@@ -101,7 +101,7 @@
 :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-fresh h2{font-size:21.5pt}
 :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-fresh dt{font-size:16.5pt}
 /* Variants share the same source art, colors and mascot orientation. Layout-only differences are in maskot-layouts.css. */
-/* Print-margin version reflows within an equally inset 8 mm A4 artboard. */
+/* Print-margin version reflows within an equally inset A4 artboard. */
 .sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-content{padding:6mm 8mm;grid-template-rows:64mm minmax(0,1fr) 37mm 26mm 7mm;gap:2.5mm}
 .sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-header{grid-template-columns:minmax(0,1fr) 52mm 13mm;gap:2mm}
 .sheet[data-margin='print'] :is(.design-maskot,.design-maskot-2,.design-maskot-3) .em-heading .brand-logo{width:62mm;height:37mm;margin-top:-3mm}

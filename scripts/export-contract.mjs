@@ -3,10 +3,12 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { MARGIN_VALUES, marginKey } from '../posters/margins.mjs';
 
 export const ROOT = fileURLToPath(new URL('../', import.meta.url));
 export const DIST = path.join(ROOT, 'dist');
-export const MODES = Object.freeze(['none', 'print']);
+export const MODES = Object.freeze(MARGIN_VALUES.map(marginKey));
+export const DIRECT_MODES = Object.freeze(['none', 'print']);
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function dimensions(format) {
@@ -73,7 +75,7 @@ export async function sourceFingerprint(directory = DIST) {
     const entries = await readdir(path.join(directory, relative), { withFileTypes: true });
     for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name, 'en'))) {
       const name = path.posix.join(relative, entry.name);
-      if (['exports', 'thumbnails'].includes(name) || name === 'data/export-manifest.json') continue;
+      if (['exports', 'thumbnails', 'previews'].includes(name) || name === 'data/export-manifest.json') continue;
       if (entry.isSymbolicLink()) throw new Error(`Symlinks are not allowed in the site output: ${name}`);
       if (entry.isDirectory()) await visit(name);
       else if (entry.isFile()) digest.update(name + '\0').update(await readFile(path.join(directory, name)));

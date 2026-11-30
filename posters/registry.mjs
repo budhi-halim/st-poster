@@ -30,7 +30,7 @@ export const projects = [{
   description: 'Menu Sweet Times untuk Bazaar Desember 2026.',
   summary: 'Menu Sweet Times · A4 · 13 desain',
   created: '2026-11-28',
-  format: {widthMm:210, heightMm:297, marginMm:8, dpi:300},
+  format: {widthMm:210, heightMm:297, marginMm:4, dpi:300},
   contentNote: 'Halaman 1 adalah Maskot revisi. Halaman 2 adalah salinannya dengan tambahan Saus mayo. Sebelas desain lainnya digeser ke halaman 3–13 tanpa perubahan.',
   assetNote: 'Logo dan maskot asli Sweet Times. Ilustrasi dekoratif dibuat dengan AI. Visual makanan dibuat dengan AI dari deskripsi menu; keripik dan tempe menggunakan foto Sweet Times sebagai referensi.',
   pages: designs.map(({id, name, description, hasPhoto})=>({id,name,description,hasPhoto}))

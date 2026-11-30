@@ -1,5 +1,6 @@
 import { getProject, renderPage } from './registry.mjs';
 import { esc } from './core.mjs';
+import { MARGIN_VALUES, BUNDLE_MARGIN_VALUES, normalizeMargin } from './margins.mjs';
 
 window.__POSTER_READY__ = false;
 window.__POSTER_ERROR__ = null;
@@ -9,32 +10,38 @@ try {
   const project = getProject(projectId);
   if (!project) throw new Error('Proyek poster tidak ditemukan.');
   const pageId = params.get('page') || project.pages[0].id;
-  const page = project.pages.find(page=>page.id===pageId);
-  if (!page) throw new Error('Halaman poster tidak ditemukan.');
-  const margin = params.get('margin') === 'print' ? 'print' : 'none';
-  const { widthMm, heightMm, marginMm } = project.format;
+  const pages = pageId === 'all' ? project.pages : [project.pages.find(page=>page.id===pageId)].filter(Boolean);
+  if (!pages.length) throw new Error('Halaman poster tidak ditemukan.');
+  const allMargins = ['all', 'custom'].includes(params.get('margin'));
+  const margins = params.get('margin') === 'custom' ? BUNDLE_MARGIN_VALUES : allMargins ? MARGIN_VALUES : [normalizeMargin(params.get('margin'), 0)];
+  const { widthMm, heightMm } = project.format;
   const pageStyle = document.createElement('style');
-  pageStyle.textContent = `@page{size:${widthMm}mm ${heightMm}mm;margin:0}@media print{html,body{width:${widthMm}mm;height:${heightMm}mm}}`;
+  pageStyle.textContent = `@page{size:${widthMm}mm ${heightMm}mm;margin:0}@media print{html,body{width:${widthMm}mm;height:${allMargins || pages.length > 1 ? 'auto' : `${heightMm}mm`}}}`;
   document.head.append(pageStyle);
+  for (const page of pages) {
+  for (const marginMm of margins) {
   const sheet = document.createElement('article');
   sheet.className = 'sheet';
-  sheet.dataset.margin = margin;
+  sheet.dataset.margin = marginMm > 0 ? 'print' : 'none';
+  sheet.dataset.marginMm = String(marginMm);
   sheet.setAttribute('aria-label', `${project.title} — ${page.name}`);
   sheet.style.setProperty('--page-width',`${widthMm}mm`);
   sheet.style.setProperty('--page-height',`${heightMm}mm`);
   sheet.style.setProperty('--print-margin',`${marginMm}mm`);
   // New Mayo variation inherits the original Maskot appearance without
   // affecting any existing design class or other page.
-  const extraClass = pageId === 'maskot-mayo' ? ' design-maskot' : '';
-  sheet.innerHTML = `<div class="artwork design-${esc(pageId)}${extraClass}">${renderPage(projectId,pageId)}</div>`;
+  const extraClass = page.id === 'maskot-mayo' ? ' design-maskot' : '';
+  sheet.innerHTML = `<div class="artwork design-${esc(page.id)}${extraClass}">${renderPage(projectId,page.id)}</div>`;
   document.getElementById('poster').append(sheet);
-  document.title = `${page.name} — ${project.title} — Sweet Times`;
+  }
+  }
+  document.title = `${pages.length > 1 ? 'All pages' : pages[0].name} — ${project.title} — Sweet Times`;
   await document.fonts.ready;
   await Promise.all([...document.images].map(image=>image.decode()));
   // Font/display settlement is explicit so previews and exports use the same layout.
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   window.__POSTER_READY__ = true;
-  window.parent?.postMessage({type:'sweet-times-poster-ready',page:pageId,margin},location.origin==='null'?'*':location.origin);
+  window.parent?.postMessage({type:'sweet-times-poster-ready',page:pageId,margin:margins[0]},location.origin==='null'?'*':location.origin);
 } catch (error) {
   window.__POSTER_ERROR__ = error.message;
   document.getElementById('poster').innerHTML=`<div class="poster-error">${esc(error.message)}</div>`;

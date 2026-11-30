@@ -1,7 +1,7 @@
-import { cp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ROOT, DIST, exists } from './export-contract.mjs';
+import { ROOT, DIST, exists, sourceFingerprint } from './export-contract.mjs';
 import { vendorLibraries } from './vendor.mjs';
 import { validateStaticAssets } from './validate-static.mjs';
 
@@ -28,6 +28,22 @@ for (const entry of await readdir(ROOT, { withFileTypes: true })) {
 }
 await mkdir(path.join(DIST, 'data'), { recursive: true });
 await writeFile(path.join(DIST, '.nojekyll'), '');
+// Cache-bust the complete local module graph, not just the entry script. A
+// returning visitor must never combine old viewer code with new export paths.
+const revision = (await sourceFingerprint()).slice(0, 16);
+async function stampReferences(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (['vendor', 'assets', 'exports', 'thumbnails', 'previews', 'docs'].includes(entry.name)) continue;
+    const target = path.join(directory, entry.name);
+    if (entry.isDirectory()) { await stampReferences(target); continue; }
+    if (!/\.(?:mjs|html)$/.test(entry.name)) continue;
+    const original = await readFile(target, 'utf8');
+    const versioned = original.replace(/(['"])((?:\.{0,2}\/)?(?:[\w.-]+\/)*[\w.-]+\.(?:mjs|css|js))\1/g,
+      (match, quote, relative) => `${quote}${relative}?v=${revision}${quote}`);
+    await writeFile(target, versioned);
+  }
+}
+await stampReferences(DIST);
 for (const required of ['index.html', 'poster.html', 'posters/registry.mjs']) {
   if (!await exists(path.join(DIST, required))) throw new Error(`Required site source is missing: ${required}`);
 }

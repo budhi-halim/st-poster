@@ -20,8 +20,16 @@ export async function vendorLibraries() {
   for (const [source, target] of copies) {
     await cp(path.join(ROOT, 'node_modules', source), path.join(out, target));
   }
+  await mkdir(path.join(out, 'pdfjs'), { recursive: true });
+  for (const name of ['pdf.mjs', 'pdf.worker.mjs']) {
+    await cp(path.join(ROOT, 'node_modules/pdfjs-dist/legacy/build', name), path.join(out, 'pdfjs', name));
+  }
+  for (const name of ['cmaps', 'standard_fonts', 'wasm']) {
+    await cp(path.join(ROOT, 'node_modules/pdfjs-dist', name), path.join(out, 'pdfjs', name), { recursive: true });
+  }
+  await cp(path.join(ROOT, 'node_modules/pdfjs-dist/LICENSE'), path.join(out, 'licenses/pdfjs.txt'));
   const versions = {};
-  for (const name of ['pdf-lib', 'fflate', '@pdf-lib/standard-fonts', '@pdf-lib/upng', 'pako', 'tslib']) {
+  for (const name of ['pdf-lib', 'fflate', '@pdf-lib/standard-fonts', '@pdf-lib/upng', 'pako', 'tslib', 'pdfjs-dist']) {
     const metadata = JSON.parse(await readFile(path.join(ROOT, 'node_modules', name, 'package.json'), 'utf8'));
     versions[name] = { version: metadata.version, license: metadata.license };
   }

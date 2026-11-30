@@ -23,6 +23,7 @@ The build copies these libraries and their license notices into the generated si
 | --- | --- | --- | --- | --- |
 | pdf-lib | 1.17.1 | MIT | Combining selected PDF pages while retaining page content | [Hopding/pdf-lib](https://github.com/Hopding/pdf-lib) |
 | fflate | 0.8.3 | MIT | Packaging selected original files as ZIP downloads | [101arrowz/fflate](https://github.com/101arrowz/fflate) |
+| PDF.js | 6.5.438 | Apache License 2.0 | Rendering exact print PDFs as full-resolution PNG downloads; loaded only when needed | [mozilla/pdf.js](https://github.com/mozilla/pdf.js) |
 
 The pdf-lib distribution also includes the following dependencies. Their corresponding notices are copied to `vendor/licenses/` in the build:
 
@@ -41,6 +42,7 @@ These tools run locally or in GitHub Actions. Their licenses apply to the tools 
 | --- | --- | --- | --- | --- |
 | Playwright | 1.62.1 | Apache License 2.0 | Chromium rendering and export checks | [microsoft/playwright](https://github.com/microsoft/playwright) |
 | sharp | 0.35.5 | Apache License 2.0 | PNG metadata, dimensions, and thumbnail processing | [lovell/sharp](https://github.com/lovell/sharp) |
+| Happy DOM | 21.0.4 | MIT | Viewer navigation and state regression tests | [capricorn86/happy-dom](https://github.com/capricorn86/happy-dom) |
 
 Chromium, sharp's native libraries, Node.js, npm packages, and GitHub Actions have their own applicable notices. They are not relicensed as Sweet Times materials. This table names the project's direct build dependencies; the installed packages contain their complete dependency notices.
 

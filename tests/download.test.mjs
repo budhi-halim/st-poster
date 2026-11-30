@@ -1,0 +1,111 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import sharp from 'sharp';
+import { PDFDocument, PDFName, PDFNumber } from 'pdf-lib';
+import { BUNDLE_MARGIN_VALUES } from '../posters/margins.mjs';
+import {
+  assetUrl, pageFilename, orderedSelection, marginBundlePageIndex,
+  marginBundleUrl, extractMarginPdf, pngWithResolution, crc32,
+} from '../app/download.mjs';
+
+const project = {
+  id: 'bazaar-dec-2026', title: 'Bazaar Dec 2026',
+  pages: [{ id: 'maskot', name: 'Maskot' }, { id: 'maskot-mayo', name: 'Maskot — Mayo' }],
+};
+
+test('download names identify the actual margin and preserve gallery order', () => {
+  const selection = new Set(['maskot-mayo', 'maskot']);
+  assert.deepEqual(orderedSelection(project, selection).map(page => page.id), ['maskot', 'maskot-mayo']);
+  assert.equal(pageFilename(project, project.pages[0], 0, 'png'), 'Bazaar-Dec-2026_01_Maskot_no-margin.png');
+  assert.equal(pageFilename(project, { ...project.pages[1] }, 'print', 'pdf'), 'Bazaar-Dec-2026_02_Maskot-Mayo_4mm-margin.pdf');
+  assert.equal(pageFilename(project, project.pages[0], 10, 'pdf'), 'Bazaar-Dec-2026_01_Maskot_10mm-margin.pdf');
+});
+
+test('default exports retain their paths; custom margins use explicit PDF bundles', () => {
+  assert.equal(assetUrl(project.id, 'maskot', 'none', 'png'), 'exports/bazaar-dec-2026/none/maskot.png');
+  assert.equal(assetUrl(project.id, 'maskot', 4, 'pdf'), 'exports/bazaar-dec-2026/print/maskot.pdf');
+  assert.equal(assetUrl(project.id, 'maskot', 'm6', 'pdf'), 'exports/bazaar-dec-2026/margins/maskot.pdf');
+  assert.equal(marginBundleUrl('project name', 'page name'), 'exports/project%20name/margins/page%20name.pdf');
+  assert.throws(() => assetUrl(project.id, 'maskot', 6, 'png'), /getPageBytes/);
+  assert.throws(() => assetUrl(project.id, 'maskot', 4, 'webp'), /PDF or PNG/);
+  for (const [index, mm] of BUNDLE_MARGIN_VALUES.entries()) assert.equal(marginBundlePageIndex(mm), index);
+  assert.throws(() => marginBundlePageIndex('print'), /direct files/);
+  assert.throws(() => marginBundlePageIndex('none'), /direct files/);
+  assert.equal(marginBundlePageIndex('m10'), 8);
+});
+
+test('custom PDF extraction chooses exactly the requested A4 page for every margin', async () => {
+  const source = await PDFDocument.create();
+  const a4 = [210 / 25.4 * 72, 297 / 25.4 * 72];
+  for (const mm of BUNDLE_MARGIN_VALUES) {
+    const page = source.addPage(a4);
+    page.node.set(PDFName.of('TestMarginMm'), PDFNumber.of(mm));
+    page.drawRectangle({ x: mm, y: mm, width: 20, height: 20 });
+  }
+  const bytes = await source.save();
+  for (const mm of BUNDLE_MARGIN_VALUES) {
+    const result = await extractMarginPdf(bytes, mm, { PDFDocument });
+    const extracted = await PDFDocument.load(result);
+    assert.equal(extracted.getPageCount(), 1);
+    const page = extracted.getPage(0);
+    assert.equal(page.node.get(PDFName.of('TestMarginMm')).asNumber(), mm);
+    assert(Math.abs(page.getWidth() - a4[0]) < 0.0001);
+    assert(Math.abs(page.getHeight() - a4[1]) < 0.0001);
+    assert.equal(extracted.getSubject(), `${mm} mm margin per side`);
+  }
+});
+
+test('incomplete PDF bundles and cancelled requests fail instead of exporting a wrong page', async () => {
+  const source = await PDFDocument.create();
+  source.addPage();
+  const bytes = await source.save();
+  await assert.rejects(extractMarginPdf(bytes, 8, { PDFDocument }), /incomplete/);
+  const abort = new AbortController();
+  abort.abort();
+  await assert.rejects(extractMarginPdf(bytes, 8, { PDFDocument, signal: abort.signal }), { name: 'AbortError' });
+});
+
+function pngChunks(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const chunks = [];
+  for (let offset = 8; offset < bytes.length;) {
+    const length = view.getUint32(offset);
+    const type = String.fromCharCode(...bytes.subarray(offset + 4, offset + 8));
+    chunks.push({ type, data: bytes.subarray(offset + 8, offset + 8 + length), crc: view.getUint32(offset + 8 + length) });
+    offset += length + 12;
+  }
+  return chunks;
+}
+
+test('PNG metadata records 300 DPI without changing print dimensions or image pixels', async () => {
+  // Canvas PNGs have no EXIF metadata. Exercise the native PNG resolution field,
+  // not EXIF density (which image libraries may prefer over pHYs).
+  const input = await sharp({ create: { width: 2480, height: 3508, channels: 3, background: '#fffaf0' } }).png().toBuffer();
+  const result = pngWithResolution(input, 300);
+  const metadata = await sharp(result).metadata();
+  assert.equal(metadata.width, 2480);
+  assert.equal(metadata.height, 3508);
+  assert.equal(metadata.density, 300);
+  const chunks = pngChunks(result);
+  const physical = chunks.filter(chunk => chunk.type === 'pHYs');
+  assert.equal(physical.length, 1);
+  const data = new DataView(physical[0].data.buffer, physical[0].data.byteOffset, 9);
+  assert.equal(data.getUint32(0), 11811);
+  assert.equal(data.getUint32(4), 11811);
+  assert.equal(physical[0].data[8], 1);
+  const originalPixels = pngChunks(input).filter(chunk => chunk.type === 'IDAT').map(chunk => Buffer.from(chunk.data));
+  const outputPixels = chunks.filter(chunk => chunk.type === 'IDAT').map(chunk => Buffer.from(chunk.data));
+  assert.deepEqual(outputPixels, originalPixels);
+  assert.deepEqual(pngWithResolution(result, 300), result, 'setting the same DPI is idempotent');
+  assert.deepEqual(pngWithResolution(pngWithResolution(input, 96), 300), result, 'existing pHYs is replaced rather than duplicated');
+  assert.equal(crc32(new TextEncoder().encode('123456789')), 0xcbf43926, 'standard CRC-32 check vector');
+});
+
+test('PNG metadata writer rejects corrupt and truncated files', async () => {
+  const input = await sharp({ create: { width: 2, height: 2, channels: 3, background: '#ffffff' } }).png().toBuffer();
+  const corrupt = Uint8Array.from(input);
+  corrupt[20] ^= 1;
+  assert.throws(() => pngWithResolution(corrupt), /checksum/);
+  assert.throws(() => pngWithResolution(input.subarray(0, input.length - 3)), /Truncated/);
+  assert.throws(() => pngWithResolution(new Uint8Array(20)), /signature/);
+});

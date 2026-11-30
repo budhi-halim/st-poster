@@ -22,7 +22,7 @@ Register projects in `posters/registry.mjs`. The registry has two coordinated ex
     name: "A4",
     widthMm: 210,
     heightMm: 297,
-    marginMm: 8,
+    marginMm: 4,
     dpi: 300
   },
   contentNote: "Revised Maskot at pages 1–2; eleven existing posters shifted to pages 3–13 unchanged.",
@@ -64,7 +64,7 @@ The existing `hasPhoto` property is a compatibility field that identifies a page
    ```
 
 4. Load any new poster stylesheet from `poster.html`. Scope design selectors so that pages in different projects do not accidentally share styling. The shared print renderer creates `.sheet` and `.artwork`; a design returns its inner content, normally inside `.poster-content`.
-5. Add the assets and their provenance, then run the full build. Every registered page receives exports and previews in both margin modes. Adding a page requires no hand-written download URLs or new dialog controls.
+5. Add the assets and their provenance, then run the full build. Every registered page receives previews and vector PDF pages for every integer margin from 0 through 10 mm per side. Adding a page requires no hand-written download URLs or new dialog controls.
 
 The snippets show the existing project's registration pattern. Extend the current exports rather than replacing them or dropping the existing `getProject()` and `renderPage()` functions. The landing page sorts projects by their `created` date, newest first, and features the newest project. Page order controls navigation, combined PDFs, and numbered download filenames.
 
@@ -77,24 +77,25 @@ poster.html?project=bazaar-dec-2026&page=maskot&margin=print
 
 ## Physical page and margin rules
 
-The exported sheet is always **210 × 297 mm** for the A4 project. Other projects use their declared `format.widthMm` and `format.heightMm`. The universal margin control selects one of two authored states; for the current A4 format these are:
+The exported sheet is always **210 × 297 mm** for the A4 project. Other projects use their declared `format.widthMm` and `format.heightMm`. The universal margin control selects 0–10 mm per side, in 1 mm steps. The default is 4 mm on each side; the fixed A4 sheet never grows. Stable URL keys are:
 
 | Margin mode | Sheet | Content area | Intended use |
 | --- | --- | --- | --- |
 | `none` | 210 × 297 mm | 210 × 297 mm | Design reaching the page edges |
-| `print` | 210 × 297 mm | 194 × 281 mm, inset 8 mm on each side | A version with clear print margins |
+| `print` | 210 × 297 mm | 202 × 289 mm, inset 4 mm on each side | Default print margin |
+| `m1`–`m10` except `m4` | 210 × 297 mm | (210 − 2m) × (297 − 2m) mm | Custom margin of m mm per side |
 
-The margin is inside the page. Never add 16 mm to the A4 sheet dimensions. For any format, the print content area is `widthMm - 2 × marginMm` by `heightMm - 2 × marginMm`; `none` uses the full page. Choose a positive equal margin smaller than half the shorter page dimension. Keep A4's agreed margin at 8 mm unless the user changes it. Never simulate the print margin by zooming a full-page screenshot down into a frame. The design must lay out its content in the available fixed-size area: column widths, line wrapping, spacing, decoration, and image bounds must respond to the selected margin state. Adjust the composition explicitly when needed to keep both versions balanced.
+The margin is inside the page. A 4 mm margin subtracts 8 mm from each axis; a 10 mm margin leaves a 190 × 277 mm design area. For any format, the print content area is `widthMm - 2 × marginMm` by `heightMm - 2 × marginMm`; `none` uses the full page. Choose a positive equal margin smaller than half the shorter page dimension. Keep A4's default at 4 mm; `posters/margins.mjs` owns the supported range and URL mapping. Never simulate the print margin by zooming a full-page screenshot down into a frame. The design must lay out its content in the available fixed-size area: column widths, line wrapping, spacing, decoration, and image bounds must respond to the selected margin state. Adjust the composition explicitly when needed to keep the entire supported range balanced.
 
 The gallery can scale the completed artboard to fit a phone, a desktop, or a zoom setting. That scaling must not change the composition. Do not use viewport units, viewport-based media queries, screen breakpoints, browser zoom, or device-pixel ratio to choose poster typography or layout. Responsive rules belong to the gallery interface. Poster rules depend only on the project format, content, and selected margin mode.
 
 For each new design:
 
 1. Establish a fixed physical artboard and explicit usable bounds.
-2. Make its content container fill those bounds in both margin modes.
+2. Make its content container fill those bounds at every supported margin.
 3. Use grid or flex layout for menu structure, with predictable type sizes and line heights.
 4. Keep all meaningful text and images inside the selected content area.
-5. Check the two versions independently at full size before accepting their previews.
+5. Check 0, 4 and 10 mm visually and validate every integer margin for clipping and collisions.
 
 Decorative art may be intentionally clipped at the artwork boundary. In print-margin mode, nothing may spill into the white margin. Text, logos, prices, food images, and QR codes must never be clipped to solve a spacing problem. If content does not fit, revise spacing or structure; do not silently hide it.
 
@@ -114,7 +115,7 @@ The shared menu supplied on **29 November 2026** for **HUT Paroki Kosambi Baru**
 | Tempe Chips | Rp18.000 / Rp35.000 / Rp50.000 | 1 pack / 2 pack / 3 pack, respectively |
 | Tempe Higienis | Rp12.500 / Rp14.000 | Reguler / GMO Free, respectively |
 
-Maskot pages 1–4 list **Original, BBQ, Cheese, Rendang, Kaffir Lime Leaves and Balado** for Tempe Chips; Album is unchanged. In revised pages **1–2 only**, the Parade Tempe options read **Lada hitam** and **Kecombrang**, Tempe Katsu includes **3 pcs ready to eat** beneath its title, the mascot is upright, the white title glow is subtler, and the price-unit footer and its container are removed. Design 2 alone adds **Saus mayo**, aligned next to **Saus mentai** in the same first topping row. Pages 3–13 retain their prior content.
+Maskot pages 1–4 list **Original, BBQ, Cheese, Rendang, Kaffir Lime Leaves and Balado** for Tempe Chips; Album is unchanged. In revised pages **1–2 only**, the Parade Tempe options read **Lada hitam** and **Kecombrang**, Tempe Katsu includes **3 pc ready to eat** beneath its title, the mascot is upright, the white title glow is subtler, and the price-unit footer and its container are removed. Every quantity on pages 1–2 uses **pc**; preserved pages retain **pcs**. Design 2 alone adds **Saus mayo**, aligned next to **Saus mentai** in the same first topping row. Pages 3–13 retain their prior content.
 
 ### Preserved earlier-price menu — pages 6–13
 
@@ -227,7 +228,7 @@ Judge text on the physical sheet, not at a comfortable screen zoom. The followin
 
 These are project design limits, not a claim that every typeface at the same point size is equally readable. Check letter shape, weight, line spacing and contrast against the actual background. Cormorant Garamond needs larger item names than Outfit because its lowercase letters appear smaller. The original raster logo and mascot remain unchanged.
 
-Keep supporting text at the same readable size in both margin states and keep all text at or above its minimum. Reallocate heading space, artwork, padding and columns when the 8 mm margin reduces the available area. Do not shrink supporting information, put text over busy imagery, or hide it to preserve a layout. Contact details may use two rows. Each flavour, portion and bundle qualifier must remain present.
+Keep supporting text at the same readable size in both margin states and keep all text at or above its minimum. Reallocate heading space, artwork, padding and columns as the chosen margin reduces the available area. Do not shrink supporting information, put text over busy imagery, or hide it to preserve a layout. Contact details may use two rows. Each flavour, portion and bundle qualifier must remain present.
 
 The export step checks physical type sizes alongside clipping, price collisions, page dimensions and viewport independence. Every affected design still requires a visual review of both margin versions; passing a minimum-size check alone does not establish legibility.
 
@@ -241,21 +242,21 @@ Self-host production fonts in `assets/fonts/` and retain their license files. A 
 
 ## Export contract
 
-The build generates both margin variants from the original HTML/CSS artboards. Each A4 variant at 300 DPI has:
+The build validates all eleven integer margins from 0 to 10 mm per side from the original HTML/CSS artboards. Every A4 margin variant provides:
 
-- A full-resolution **2480 × 3508 px PNG**, corresponding to A4 at 300 DPI after whole-pixel rounding.
 - A **210 × 297 mm PDF** rendered directly from HTML/CSS, preserving text and vector shapes where the browser supports them. Included decorative art, food images and raster logos retain their source resolution.
-- A smaller preview used only for browsing.
+- A **2480 × 3508 px PNG at 300 DPI**. For final designs 1–2, the 0 and 4 mm PNG files are prebuilt. Other PNG downloads are rendered at that fixed pixel size from their full-quality vector PDF page in the browser. They are never enlarged gallery previews.
+- A 1400 px WebP viewer preview and 600 px thumbnail, used only for browsing.
 
-For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. The total number of page variants is twice the sum of registered pages: the current thirteen-page collection produces twenty-six variants. Every project also receives one all-page PDF per margin mode. Assets may be shared between projects when their provenance and permissions allow it; neither asset count nor page count is fixed by the interface.
+The thirteen-page collection produces **143 margin variants**. The 0 and 4 mm PDFs retain their direct file URLs. A separate nine-page PDF bundle for each design stores the custom margins in ascending order: **1, 2, 3, 5, 6, 7, 8, 9, 10 mm**. Use `BUNDLE_MARGIN_VALUES` and `bundlePageIndex()`; the PDF page index is not the margin value. The download module extracts the requested page, preserving exact physical dimensions and vector content. Printing all margins in one browser operation shares embedded fonts and images, keeping the site within its hosting budget without reducing artwork quality. The `none` and `print` per-page PDFs, final-design PNGs, and all-page PDFs retain their stable URLs.
 
-Downloads must use the full-resolution exports. Never export from the gallery thumbnail, the displayed preview, a scaled iframe, or a canvas sized from the user's screen. Combining selected PDF pages must preserve their physical dimensions and existing content. ZIP downloads must contain the original page files, not recompressed preview images.
+For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. The export manifest version 2 records direct files, preview files, bundle paths, and custom page indices. Downloaded PNGs carry their DPI in a PNG `pHYs` chunk. Downloads and ZIP archives always use the print resources, never the displayed preview, a scaled iframe, or a canvas sized from the user's screen.
 
 A changed poster, font, asset, menu value, or margin rule requires regenerating its exports before publication. Keep the shipped gallery, export metadata, and actual files from the same build. Do not manually edit generated output to hide a source problem.
 
 ## Review before publishing
 
-Review all affected designs in both margin modes. Check the menu against the shared source, then inspect the full-resolution PNGs and rendered PDFs for clipping, unintended line breaks, inconsistent prices, image distortion, missing fonts, and unreadable contrast. Confirm the PDF page size and the PNG dimensions.
+Review all affected designs at 0, 4 and 10 mm and run layout checks for every integer margin. Check the menu against the shared source, then inspect the full-resolution PNGs and rendered PDFs for clipping, unintended line breaks, inconsistent prices, image distortion, missing fonts, and unreadable contrast. Confirm the PDF page size and the PNG dimensions.
 
 Review copy on both the posters and the gallery against the functional-copy rule. Check that the landing page contains project cards only, that individual pages appear within projects, and that generated food imagery has accurate provenance.
 

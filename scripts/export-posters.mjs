@@ -6,7 +6,8 @@ import { spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { PDFDocument } from 'pdf-lib';
-import { DIST, ROOT, MODES, dimensions, exists, fileRecord, loadProjects, sourceFingerprint } from './export-contract.mjs';
+import { DIST, ROOT, MODES, DIRECT_MODES, dimensions, exists, fileRecord, loadProjects, sourceFingerprint } from './export-contract.mjs';
+import { MARGIN_VALUES, BUNDLE_MARGIN_VALUES, bundlePageIndex, hasPrebuiltPng, marginKey, normalizeMargin } from '../posters/margins.mjs';
 
 const projects = await loadProjects();
 assert(await exists(path.join(DIST, 'poster.html')), 'Run npm run build:preview before exporting');
@@ -14,7 +15,7 @@ const manifestPath = path.join(DIST, 'data/export-manifest.json');
 // A failed run must never leave a manifest advertising an incomplete export set.
 await rm(manifestPath, { force: true });
 const manifest = {
-  version: 1,
+  version: 2,
   generatedAt: new Date().toISOString(),
   sourceSha256: await sourceFingerprint(),
   projects: {},
@@ -133,56 +134,90 @@ async function inspect(page) {
   });
 }
 
+async function ready(page, url, label) {
+  await page.goto(url, { waitUntil: 'load' });
+  await page.waitForFunction(() => window.__POSTER_READY__ === true || window.__POSTER_ERROR__, null, { timeout: 45000 });
+  const renderError = await page.evaluate(() => window.__POSTER_ERROR__ || null);
+  assert(!renderError, `${label}: ${renderError}`);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map(image => image.decode()));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+}
+
+function normalizePdfPage(pdfPage, size, label) {
+  const original = pdfPage.getSize();
+  checkClose(original.width, size.pointsWidth, `${label} PDF width`, 1);
+  checkClose(original.height, size.pointsHeight, `${label} PDF height`, 1);
+  pdfPage.translateContent(0, size.pointsHeight - original.height);
+  pdfPage.setMediaBox(0, 0, size.pointsWidth, size.pointsHeight);
+  pdfPage.setCropBox(0, 0, size.pointsWidth, size.pointsHeight);
+}
+
 try {
   for (const project of projects) {
     const size = dimensions(project.format);
-    const result = { title: project.title, format: project.format, pageOrder: project.pages.map(p => p.id), modes: {} };
+    const result = { title: project.title, format: project.format, pageOrder: project.pages.map(p => p.id), marginValues: MARGIN_VALUES, bundleMarginValues: BUNDLE_MARGIN_VALUES, marginBundles: {}, modes: {} };
     manifest.projects[project.id] = result;
+    for (const mode of MODES) {
+      result.modes[mode] = { marginMm: normalizeMargin(mode), pages: {} };
+      for (const directory of ['thumbnails', 'previews', ...(DIRECT_MODES.includes(mode) ? ['exports'] : [])]) {
+        await mkdir(path.join(DIST, directory, project.id, mode), { recursive: true });
+      }
+    }
+    await mkdir(path.join(DIST, 'exports', project.id, 'margins'), { recursive: true });
     const context = await browser.newContext({
       viewport: { width: 1280, height: Math.max(1200, Math.ceil(size.cssHeight) + 32) },
       deviceScaleFactor: project.format.dpi / 96,
       colorScheme: 'light', reducedMotion: 'reduce', locale: 'id-ID', timezoneId: 'Asia/Jakarta',
       serviceWorkers: 'block',
     });
-    // Published poster inputs must be self-contained. External fonts or images
-    // cannot make a later build silently differ or fail for an offline visitor.
     await context.route(/^https?:\/\//, route => route.abort('blockedbyclient'));
     const page = await context.newPage();
     await page.emulateMedia({ media: 'print' });
     let pageErrors = [];
     page.on('pageerror', error => pageErrors.push(error.message));
     page.on('requestfailed', request => pageErrors.push(`${request.url()}: ${request.failure()?.errorText}`));
-    for (const mode of MODES) {
-      const base = `exports/${project.id}/${mode}`;
-      const thumbBase = `thumbnails/${project.id}/${mode}`;
-      await mkdir(path.join(DIST, base), { recursive: true });
-      await mkdir(path.join(DIST, thumbBase), { recursive: true });
-      const modeResult = { marginMm: mode === 'print' ? project.format.marginMm : 0, pages: {} };
-      result.modes[mode] = modeResult;
-      const combined = await PDFDocument.create();
-      combined.setTitle(`${project.title} - ${mode === 'print' ? 'With margins' : 'Without margins'}`);
-      combined.setAuthor('Sweet Times');
-      for (const design of project.pages) {
-        pageErrors = [];
+    for (const design of project.pages) {
+      // One Chromium print shares fonts and source artwork across all nine custom
+      // margins. Separate 11-page bundles avoid 143 duplicate image-heavy PDFs.
+      const url = pathToFileURL(path.join(DIST, 'poster.html'));
+      url.search = new URLSearchParams({ project: project.id, page: design.id, margin: 'custom' }).toString();
+      pageErrors = [];
+      await ready(page, url.href, `${project.id}/${design.id}/margins`);
+      assert.equal(pageErrors.length, 0, pageErrors.join('; '));
+      const rawPdf = await page.pdf({
+        width: `${project.format.widthMm}mm`, height: `${project.format.heightMm}mm`,
+        preferCSSPageSize: true, printBackground: true, tagged: true, scale: 1,
+        displayHeaderFooter: false, margin: { top: 0, right: 0, bottom: 0, left: 0 },
+      });
+      const bundle = await PDFDocument.load(rawPdf);
+      assert.equal(bundle.getPageCount(), BUNDLE_MARGIN_VALUES.length, `${design.id}: wrong margin bundle page count`);
+      bundle.getPages().forEach((pdfPage, index) => normalizePdfPage(pdfPage, size, `${design.id}/${BUNDLE_MARGIN_VALUES[index]}mm`));
+      bundle.setTitle(`${project.title} - ${design.name} - Custom print margins`);
+      bundle.setAuthor('Sweet Times');
+      bundle.setSubject(`Margins per side, in page order: ${BUNDLE_MARGIN_VALUES.join(', ')} mm.`);
+      bundle.setProducer('Sweet Times Poster - HTML/CSS print pipeline');
+      const bundlePath = `exports/${project.id}/margins/${design.id}.pdf`;
+      await writeFile(path.join(DIST, bundlePath), await bundle.save());
+      result.marginBundles[design.id] = await fileRecord(DIST, bundlePath, { pageCount: BUNDLE_MARGIN_VALUES.length, marginValues: BUNDLE_MARGIN_VALUES });
+      console.log(`Bundled ${project.id}/${design.id}: ${(result.marginBundles[design.id].bytes / 1000000).toFixed(1)} MB, 9 vector pages`);
+
+      for (const marginMm of MARGIN_VALUES) {
+        const mode = marginKey(marginMm);
         const label = `${project.id}/${mode}/${design.id}`;
-        const url = pathToFileURL(path.join(DIST, 'poster.html'));
+        const modeResult = result.modes[mode];
         url.search = new URLSearchParams({ project: project.id, page: design.id, margin: mode }).toString();
-        await page.goto(url.href, { waitUntil: 'load' });
-        await page.waitForFunction(() => window.__POSTER_READY__ === true || window.__POSTER_ERROR__, null, { timeout: 45000 });
-        const renderError = await page.evaluate(() => window.__POSTER_ERROR__ || null);
-        assert(!renderError, `${label}: ${renderError}`);
-        await page.evaluate(async () => {
-          await document.fonts.ready;
-          await Promise.all([...document.images].map(image => image.decode()));
-          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        });
+        pageErrors = [];
+        await ready(page, url.href, label);
         assert.equal(pageErrors.length, 0, `${label}: browser errors: ${pageErrors.join('; ')}`);
         const wide = await inspect(page);
         checkClose(wide.sheet.width, size.cssWidth, `${label} sheet width`);
         checkClose(wide.sheet.height, size.cssHeight, `${label} sheet height`);
         assert.equal(wide.sheet.transform, 'none', `${label}: .sheet must not be scaled`);
         assert.equal(wide.artwork.transform, 'none', `${label}: margins must reflow the design, not scale it`);
-        const inset = (mode === 'print' ? project.format.marginMm : 0) * 96 / 25.4;
+        const inset = marginMm * 96 / 25.4;
         for (const [side, value] of Object.entries(wide.insets)) checkClose(value, inset, `${label} ${side} margin`);
         assert.equal(wide.brokenImages.length, 0, `${label}: missing images: ${wide.brokenImages.join(', ')}`);
         assert.equal(wide.failedFonts.length, 0, `${label}: failed fonts: ${wide.failedFonts.join(', ')}`);
@@ -190,8 +225,6 @@ try {
         assert.equal(wide.collisions.length, 0, `${label}: menu collisions: ${wide.collisions.join(' | ')}`);
         assert.equal(wide.smallType.length, 0, `${label}: print text is too small: ${wide.smallType.join(' | ')}`);
 
-        // Only the gallery wrapper may react to the device. The print composition
-        // must retain every element's geometry and styling at a phone viewport.
         await page.setViewportSize({ width: 390, height: 844 });
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
         const narrow = await inspect(page);
@@ -201,59 +234,66 @@ try {
         await page.setViewportSize({ width: 1280, height: Math.max(1200, Math.ceil(size.cssHeight) + 32) });
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
 
-        const pdfPath = `${base}/${design.id}.pdf`;
-        const pngPath = `${base}/${design.id}.png`;
-        const thumbnailPath = `${thumbBase}/${design.id}.webp`;
-        const rawPdf = await page.pdf({
-          width: `${project.format.widthMm}mm`, height: `${project.format.heightMm}mm`,
-          preferCSSPageSize: true, printBackground: true, tagged: true, scale: 1,
-          displayHeaderFooter: false, margin: { top: 0, right: 0, bottom: 0, left: 0 },
-        });
-        const pdf = await PDFDocument.load(rawPdf);
-        assert.equal(pdf.getPageCount(), 1, `${label}: export is not exactly one page`);
-        const pdfPage = pdf.getPage(0);
-        const original = pdfPage.getSize();
-        checkClose(original.width, size.pointsWidth, `${label} PDF width`, 1);
-        checkClose(original.height, size.pointsHeight, `${label} PDF height`, 1);
-        // Chromium quantizes paper edges to device units. Normalize the media box
-        // to the exact physical size, without scaling any text or artwork.
-        pdfPage.translateContent(0, size.pointsHeight - original.height);
-        pdfPage.setMediaBox(0, 0, size.pointsWidth, size.pointsHeight);
-        pdfPage.setCropBox(0, 0, size.pointsWidth, size.pointsHeight);
-        pdf.setTitle(`${project.title} - ${design.name}`);
-        pdf.setAuthor('Sweet Times');
-        pdf.setSubject(`${project.format.widthMm} x ${project.format.heightMm} mm; ${modeResult.marginMm} mm margins`);
-        pdf.setProducer('Sweet Times Poster - HTML/CSS print pipeline');
-        await writeFile(path.join(DIST, pdfPath), await pdf.save());
-        const copiedPages = await combined.copyPages(pdf, [0]);
-        combined.addPage(copiedPages[0]);
-
         const screenshot = await page.locator('.sheet').screenshot({ type: 'png', animations: 'disabled', scale: 'device' });
-        // The fixed device scale is independent of the viewer's screen/zoom.
-        // Normalize fractional CSS-pixel edge rounding to standard print pixels.
-        const raster = await sharp(screenshot)
-          .resize(size.width, size.height, { fit: 'fill', kernel: 'lanczos3' })
-          .withMetadata({ density: project.format.dpi })
-          .png({ compressionLevel: 9, palette: false }).toBuffer();
-        await writeFile(path.join(DIST, pngPath), raster);
-        const thumbnail = await sharp(raster).resize({ width: 600 }).webp({ quality: 88 }).toBuffer();
-        await writeFile(path.join(DIST, thumbnailPath), thumbnail);
-        const thumbInfo = await sharp(thumbnail).metadata();
-        modeResult.pages[design.id] = {
+        const previewPath = `previews/${project.id}/${mode}/${design.id}.webp`;
+        const thumbnailPath = `thumbnails/${project.id}/${mode}/${design.id}.webp`;
+        await writeFile(path.join(DIST, previewPath), await sharp(screenshot).resize({ width: 1400 }).webp({ quality: 90 }).toBuffer());
+        await writeFile(path.join(DIST, thumbnailPath), await sharp(screenshot).resize({ width: 600 }).webp({ quality: 88 }).toBuffer());
+        const previewInfo = await sharp(path.join(DIST, previewPath)).metadata();
+        const thumbInfo = await sharp(path.join(DIST, thumbnailPath)).metadata();
+        const records = {
           name: design.name,
-          pdf: await fileRecord(DIST, pdfPath, { pageCount: 1, widthMm: project.format.widthMm, heightMm: project.format.heightMm }),
-          png: await fileRecord(DIST, pngPath, { width: size.width, height: size.height, dpi: project.format.dpi }),
+          pdf: { bundlePath, pageIndex: bundlePageIndex(marginMm), pageCount: 1, widthMm: project.format.widthMm, heightMm: project.format.heightMm },
+          png: { derivedFrom: 'pdf', width: size.width, height: size.height, dpi: project.format.dpi },
+          preview: await fileRecord(DIST, previewPath, { width: previewInfo.width, height: previewInfo.height }),
           thumbnail: await fileRecord(DIST, thumbnailPath, { width: thumbInfo.width, height: thumbInfo.height }),
         };
-        console.log(`Rendered ${label}: ${size.width} x ${size.height} PNG + vector PDF`);
+        if (DIRECT_MODES.includes(mode)) {
+          const base = `exports/${project.id}/${mode}`;
+          const pdfPath = `${base}/${design.id}.pdf`;
+          const pngPath = `${base}/${design.id}.png`;
+          const rawSingle = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, scale: 1, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+          const pdf = await PDFDocument.load(rawSingle);
+          assert.equal(pdf.getPageCount(), 1, `${label}: direct PDF must have one page`);
+          normalizePdfPage(pdf.getPage(0), size, label);
+          pdf.setTitle(`${project.title} - ${design.name}`);
+          pdf.setAuthor('Sweet Times');
+          pdf.setSubject(`${project.format.widthMm} x ${project.format.heightMm} mm; ${marginMm} mm per side`);
+          pdf.setProducer('Sweet Times Poster - HTML/CSS print pipeline');
+          await writeFile(path.join(DIST, pdfPath), await pdf.save());
+          records.pdf = await fileRecord(DIST, pdfPath, { pageCount: 1, widthMm: project.format.widthMm, heightMm: project.format.heightMm });
+          if (hasPrebuiltPng(design.id)) {
+            const raster = await sharp(screenshot)
+              .resize(size.width, size.height, { fit: 'fill', kernel: 'lanczos3' })
+              .withMetadata({ density: project.format.dpi })
+              .png({ compressionLevel: 9, palette: false }).toBuffer();
+            await writeFile(path.join(DIST, pngPath), raster);
+            records.png = await fileRecord(DIST, pngPath, { width: size.width, height: size.height, dpi: project.format.dpi });
+          }
+        }
+        modeResult.pages[design.id] = records;
+        console.log(`Verified ${label}: ${marginMm} mm per side, 1400px preview, vector PDF${DIRECT_MODES.includes(mode) && hasPrebuiltPng(design.id) ? ' + 300-DPI PNG' : ' + on-demand PNG'}`);
       }
-      const combinedPath = `${base}/all.pdf`;
-      await writeFile(path.join(DIST, combinedPath), await combined.save());
-      modeResult.combinedPdf = await fileRecord(DIST, combinedPath, { pageCount: project.pages.length });
+    }
+    // Common all-page downloads are also printed in one pass, allowing
+    // Chromium to share the source imagery across the thirteen designs.
+    for (const mode of DIRECT_MODES) {
+      const url = pathToFileURL(path.join(DIST, 'poster.html'));
+      url.search = new URLSearchParams({ project: project.id, page: 'all', margin: mode }).toString();
+      await ready(page, url.href, `${project.id}/${mode}/all`);
+      const raw = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, scale: 1, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+      const pdf = await PDFDocument.load(raw);
+      assert.equal(pdf.getPageCount(), project.pages.length, `${project.id}/${mode}: wrong all-page count`);
+      pdf.getPages().forEach((pdfPage, index) => normalizePdfPage(pdfPage, size, `${project.id}/${mode}/all/${index}`));
+      pdf.setTitle(`${project.title} - ${normalizeMargin(mode)} mm margins per side`);
+      pdf.setAuthor('Sweet Times');
+      const combinedPath = `exports/${project.id}/${mode}/all.pdf`;
+      await writeFile(path.join(DIST, combinedPath), await pdf.save());
+      result.modes[mode].combinedPdf = await fileRecord(DIST, combinedPath, { pageCount: project.pages.length });
+      console.log(`Combined ${project.id}/${mode}: ${(result.modes[mode].combinedPdf.bytes / 1000000).toFixed(1)} MB`);
     }
     await context.close();
   }
-  // Inputs may not change halfway through a render (for example in a live edit).
   assert.equal(await sourceFingerprint(), manifest.sourceSha256, 'Site inputs changed during export. Rebuild after edits finish.');
   await mkdir(path.dirname(manifestPath), { recursive: true });
   await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');

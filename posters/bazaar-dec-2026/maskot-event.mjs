@@ -3,13 +3,17 @@ import { eventName, eventTitle, eventItems, chipOffers, freshOffers, eventDetail
 
 // The existing renderer's no-argument output stays unchanged for pages 3 and 4.
 // Revisions are isolated to page 1 and its new Mayo copy on page 2.
-const selectedEventItems = mayo => eventItems.map(item => {
+const singularPieces = value => value.replace(/\bpcs\b/g, 'pc');
+const selectedEventItems = mayo => eventItems.map(original => {
+  const item = { ...original };
+  if (item.choices) item.choices = item.choices.map(singularPieces);
+  if (item.portions) item.portions = item.portions.map(singularPieces);
   if (item.id === 'parade') return {
     ...item,
     choices: item.choices.map(choice => choice === 'Tempe lada hitam' ? 'Lada hitam' : choice === 'Tempe kecombrang' ? 'Kecombrang' : choice)
   };
   if (item.id === 'katsu') return {
-    ...item, portions: ['3 pcs ready to eat'],
+    ...item, portions: ['3 pc ready to eat'],
     choices: mayo ? [item.choices[0], 'Saus mayo', ...item.choices.slice(1)] : [...item.choices]
   };
   return item;

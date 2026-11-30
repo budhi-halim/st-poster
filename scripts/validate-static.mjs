@@ -14,7 +14,7 @@ export async function validateStaticAssets({ allowMissingExports = false } = {})
     let target = fileURLToPath(url);
     assert(target.startsWith(DIST + path.sep) || target === DIST, `${source}: asset leaves site output: ${reference}`);
     const relative = path.relative(DIST, target).split(path.sep).join('/');
-    if (allowMissingExports && /^(?:exports|thumbnails)\//.test(relative)) return;
+    if (allowMissingExports && /^(?:exports|thumbnails|previews)\//.test(relative)) return;
     assert(await exists(target), `Missing asset referenced by ${path.relative(DIST, source)}: ${reference}`);
     if ((await stat(target)).isDirectory()) target = path.join(target, 'index.html');
     assert(await exists(target), `Missing linked index: ${reference}`);
@@ -24,7 +24,7 @@ export async function validateStaticAssets({ allowMissingExports = false } = {})
     for (const item of await readdir(directory, { withFileTypes: true })) {
       const source = path.join(directory, item.name);
       if (item.isDirectory()) {
-        if (!['vendor', 'exports', 'thumbnails'].includes(item.name)) await visit(source);
+        if (!['vendor', 'exports', 'thumbnails', 'previews'].includes(item.name)) await visit(source);
         continue;
       }
       if (!/\.(?:html|css|mjs)$/.test(item.name)) continue;

@@ -16,7 +16,7 @@ jobs:
   build:
     name: Render and verify print files
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     permissions:
       contents: read
       pages: read
@@ -34,10 +34,12 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Install the print browser
         run: npx playwright install --with-deps chromium
-      - name: Check export contracts
+      - name: Check viewer and export contracts
         run: npm test
-      - name: Generate every poster and both margin versions
+      - name: Generate and verify every 0–10 mm margin
         run: npm run build
+      - name: Verify the published module graph
+        run: ST_TEST_BUILT_VIEWER=1 node --test tests/viewer.test.mjs
       - name: Retain Maskot layout screenshots for review
         uses: actions/upload-artifact@v7
         with:

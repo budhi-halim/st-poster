@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dimensions, safePath, validateProjects } from '../scripts/export-contract.mjs';
+import { DEFAULT_MARGIN_MM, MARGIN_VALUES, BUNDLE_MARGIN_VALUES, bundlePageIndex, marginKey, normalizeMargin } from '../posters/margins.mjs';
 
-const format = { widthMm: 210, heightMm: 297, marginMm: 8, dpi: 300 };
+const format = { widthMm: 210, heightMm: 297, marginMm: 4, dpi: 300 };
 const project = () => ({ id: 'bazaar-dec-2026', title: 'Bazaar Dec 2026', format, pages: [{ id: 'botanica', name: 'Botanica' }] });
 
 test('A4 export has a fixed 300-DPI raster and exact physical PDF dimensions', () => {
@@ -46,11 +47,12 @@ test('new Mayo copy is inserted as page 2 and all earlier designs retain stable 
   ]);
   const original = renderPage(project.id, 'maskot');
   const mayo = renderPage(project.id, 'maskot-mayo');
-  for (const value of ['Lada hitam', 'Kecombrang', '3 pcs ready to eat']) {
+  for (const value of ['Lada hitam', 'Kecombrang', '3 pc ready to eat', '4 pc ballen', '1 pc katsu', '10 pc ready to eat', '12 pc frozen']) {
     assert(original.includes(value));
     assert(mayo.includes(value));
   }
   for (const html of [original, mayo]) {
+    assert(!/\bpcs\b/.test(html));
     assert(!html.includes('Tempe lada hitam'));
     assert(!html.includes('Tempe kecombrang'));
     assert(!html.includes('Harga dalam ribuan rupiah'));
@@ -66,6 +68,26 @@ test('new Mayo copy is inserted as page 2 and all earlier designs retain stable 
   assert.equal(mayo.replace('<li>Saus mayo</li>', ''), original);
   const previousPage2 = renderPage(project.id, 'maskot-2');
   assert(previousPage2.includes('Tempe lada hitam'));
+  assert(previousPage2.includes('10 pcs ready to eat'));
   assert(previousPage2.includes('Harga dalam ribuan rupiah'));
   assert(!previousPage2.includes('Saus mayo'));
+});
+
+test('margins are explicit per-side presets and old links resolve to the new default', () => {
+  assert.equal(DEFAULT_MARGIN_MM, 4);
+  assert.equal(normalizeMargin('print'), 4);
+  assert.equal(normalizeMargin('none'), 0);
+  assert.equal(normalizeMargin(null), 4);
+  assert.equal(normalizeMargin('bad', 6), 6);
+  assert.equal(normalizeMargin(-5), 0);
+  assert.equal(normalizeMargin(20), 10);
+  assert.equal(normalizeMargin(4.7), 5);
+  for (const mm of MARGIN_VALUES) assert.equal(normalizeMargin(marginKey(mm)), mm);
+  assert.deepEqual(MARGIN_VALUES, [0,1,2,3,4,5,6,7,8,9,10]);
+  assert.deepEqual(BUNDLE_MARGIN_VALUES, [1,2,3,5,6,7,8,9,10]);
+  for (const mm of BUNDLE_MARGIN_VALUES) assert.equal(BUNDLE_MARGIN_VALUES[bundlePageIndex(mm)], mm);
+  assert.equal(bundlePageIndex(0), -1);
+  assert.equal(bundlePageIndex(4), -1);
+  assert.equal(format.widthMm - 2 * DEFAULT_MARGIN_MM, 202);
+  assert.equal(format.heightMm - 2 * DEFAULT_MARGIN_MM, 289);
 });

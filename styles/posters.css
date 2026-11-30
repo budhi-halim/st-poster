@@ -7,7 +7,7 @@ html,body{margin:0;padding:0;background:#fff}
 body{font-family:Outfit,Arial,sans-serif;color:#3b3027;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet{position:relative;width:var(--page-width,210mm);height:var(--page-height,297mm);background:#fff;overflow:hidden;isolation:isolate}
 .artwork{position:absolute;inset:var(--page-margin,0mm);overflow:hidden;container-type:inline-size;container-name:poster}
-.sheet[data-margin="print"]{--page-margin:var(--print-margin,8mm)}
+.sheet[data-margin="print"]{--page-margin:var(--print-margin,4mm)}
 .artwork h1,.artwork h2,.artwork h3,.artwork p{margin:0}
 .artwork h1,.artwork h2{font-family:Fraunces,Georgia,serif}
 .poster-content{position:relative;height:100%;z-index:1}

@@ -10,26 +10,30 @@ GitHub Pages is configured to deploy this repository through GitHub Actions. The
 
 ## Browse and download
 
-The landing page lists projects only. The latest project can have a larger card; every other card also represents a complete project. Individual pages appear after opening a project, not as a separate grid on the landing page. The viewer supports zoom, page navigation, and selection of individual pages or the entire project. Editing takes place in the repository; the published gallery is view-only.
+The landing page lists projects only. The latest project can have a larger card; every other card also represents a complete project. Individual pages appear after opening a project, not as a separate grid on the landing page. Editing takes place in the repository; the published gallery is view-only.
+
+The viewer keeps its thumbnail list in place while changing pages and remembers each page’s zoom and focal position for the session. Use the thumbnail rail, arrow keys, previous/next buttons, page-number field, or the all-pages overview. On touch screens, a horizontal swipe changes pages while the paper fits; zoomed gestures pan the paper. Two-finger pinch, Ctrl/Cmd-wheel, double-tap/double-click, the zoom slider, and the percentage field all zoom the canvas. Fit, Fit width, and 100% are explicit presets. Full screen, collapsible thumbnails, keyboard help, and a compact mobile print-settings dialog keep controls accessible without covering the artwork.
+
+Viewing uses separate, predecoded WebP previews. Once the active page is ready, a bounded two-request queue prepares the alternate margin state and nearby pages. Stale selections cannot replace the current preview. High-resolution print files are loaded only when needed for download or close inspection.
 
 | Selection | PNG | PDF |
 | --- | --- | --- |
 | One page | One full-resolution PNG | One PDF at the project's declared page size |
 | Multiple pages or all pages | A ZIP with one PNG per page | One combined PDF, or a ZIP with one PDF per page |
 
-Choose **no margin** or **print margin** before downloading. For A4, the print version has an 8 mm margin inside the same 210 × 297 mm sheet. The composition lays out within that smaller content area; the sheet size stays unchanged. Both margin versions are available for every design.
+Choose **0–10 mm per side**, in 1 mm steps, before downloading. The default is **4 mm per side**, leaving a **202 × 289 mm** design area inside the same **210 × 297 mm** A4 sheet. The switch turns margins off and restores the last nonzero value. Every integer value is rendered and checked for all thirteen designs. Margins reflow the composition; they do not stretch or crop a bitmap. The preview and download use the same selected value.
 
-For the current A4 collection, PNG downloads are **2480 × 3508 px at 300 DPI** and PDFs are **210 × 297 mm**. Future projects declare their own physical dimensions, margin, and export DPI in the registry. PDFs retain browser-rendered text and vector shapes; included illustrations, food images and raster brand assets retain their source detail. Gallery thumbnails are separate, smaller files and are never used as download sources. Screen size, display zoom, and device-pixel ratio do not affect exported dimensions.
+For the current A4 collection, PNG downloads are **2480 × 3508 px at 300 DPI** and PDFs are **210 × 297 mm**. PDFs retain browser-rendered text and vector shapes; included illustrations, food images and raster brand assets retain their source detail. The two final pages have prebuilt PNGs for the 0 and 4 mm defaults. Other PNGs are rendered from the exact selected print PDF at 300 DPI, with physical-resolution metadata added to the output. Custom PDFs are extracted from per-design bundles that share image/font resources to keep the static site within its hosting limit. Gallery previews are never used as download sources. Screen size, display zoom, and device-pixel ratio do not affect exported dimensions.
 
 ## Bazaar Dec 2026
 
-**Maskot (page 1)** is revised for HUT Paroki Kosambi Baru with a straightened mascot, shorter lauk names, 3 pcs ready to eat for Katsu, softened background gradient and no price-unit footer. **Maskot — Mayo (page 2)** duplicates that design exactly and adds Saus mayo beside Saus mentai in the same topping row. Eleven existing designs move, unchanged, to pages 3–13. These designs retain the original Sweet Times logo, mascot, Halal Indonesia mark and All About Tempe label. The four Maskot pages omit Instagram, WhatsApp and Shopee; the Album page remains untouched.
+**Maskot (page 1)** is revised for HUT Paroki Kosambi Baru with a straightened mascot, shorter lauk names, regular-weight **3 pc ready to eat** for Katsu, softened background gradient and no price-unit footer. All quantities on final pages 1–2 use **pc**. **Maskot — Mayo (page 2)** duplicates that design exactly and adds Saus mayo beside Saus mentai in the same topping row. Eleven existing designs move, unchanged, to pages 3–13. These designs retain the original Sweet Times logo, mascot, Halal Indonesia mark and All About Tempe label. The four Maskot pages omit Instagram, WhatsApp and Shopee; the Album page remains untouched.
 
 The page order is **Maskot, Maskot — Mayo, Maskot — Sorotan, Maskot — Kartu, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. The new page 2 is inserted rather than replacing any existing page. The original Sorotan and Kartu layouts move to pages 3–4, Album moves to page 5, and the other eight designs move to pages 6–13. The shared event menu in `posters/bazaar-dec-2026/event-menu.mjs` remains unchanged for those older pages. The corrections apply only to pages 1–2 through `maskot-event.mjs`.
 
 The corrected menu contains Paket Nasi Parade Tempe, Tempeballen with cheese dip, Tempe Katsu, Tempe Chips and Tempe Higienis. Multi-pack offers apply only to chips. The complete current and preserved menus are documented in the [authoring guide](docs/authoring.md#shared-menu-content).
 
-Ten designs contain no menu food imagery. **Album** illustrates the corrected event menu, including rice with two tempe preparations and the newly added Tempe Katsu. **Etalase** retains its earlier food imagery and menu. The seven PNGs in `assets/products/` are generated images; chips and plain tempe also use original Sweet Times appearance references. The original five assets remain available, and two separate event assets serve Album. One plain-tempe image represents both Reguler and GMO Free without implying a visible difference. Full provenance is in [generated-products.json](docs/generated-products.json); these assets are not documentary photographs of finished Sweet Times servings. Original photographs remain under `assets/photos/` as references.
+Eleven designs contain no menu food imagery. **Album** illustrates the corrected event menu, including rice with two tempe preparations and the newly added Tempe Katsu. **Etalase** retains its earlier food imagery and menu. The seven PNGs in `assets/products/` are generated images; chips and plain tempe also use original Sweet Times appearance references. The original five assets remain available, and two separate event assets serve Album. One plain-tempe image represents both Reguler and GMO Free without implying a visible difference. Full provenance is in [generated-products.json](docs/generated-products.json); these assets are not documentary photographs of finished Sweet Times servings. Original photographs remain under `assets/photos/` as references.
 
 The earlier menu's **28 September 2026** approval and the corrected event menu's **29 November 2026** source are recorded for maintainers. Source dates are not printed as caveats on the posters. No exact event dates or opening hours have been invented.
 
@@ -43,7 +47,7 @@ Do not add marketing filler, decorative slogans or commentary about the design p
 
 ## Run locally on Windows
 
-**Terminal:** Windows PowerShell. **Repository folder:** `C:\SweetTimes\st-poster`. Install Git and Node.js 22 or newer first; the workflow uses Node.js 24.
+**Terminal:** Windows PowerShell. **Repository folder:** `C:\SweetTimes\st-poster`. Install Git and Node.js 22.13 or newer first; the workflow uses Node.js 24.
 
 For a fresh local copy, run this block in PowerShell. It creates `C:\SweetTimes` and clones the repository into the exact folder above:
 
@@ -78,12 +82,12 @@ Run these commands from the repository root. In Windows PowerShell use `npm.cmd`
 
 | Command | Purpose |
 | --- | --- |
-| `npm run build` | Copy source, generate both margin versions, and validate the exports |
+| `npm run build` | Copy source, render and verify every 0–10 mm margin, and package print downloads |
 | `npm run build:preview` | Refresh the static preview without rendering exports; existing exports are preserved |
 | `npm run dev` | Serve `dist` locally at `127.0.0.1:4173` |
 | `npm run export` | Generate exports from the prepared static site |
 | `npm run validate` | Independently validate generated export files and metadata |
-| `npm test` | Run the export-contract tests |
+| `npm test` | Run viewer, gesture, cache, download and export regression tests |
 
 Use the full build before publication. The preview-only command can intentionally leave old export files in place while a design is being edited; it is not a publishing build.
 
@@ -96,7 +100,7 @@ Use the full build before publication. The preview-only command can intentionall
 | `styles/maskot-layouts.css` | Four Maskot pages with three layouts; new Mayo copy uses revised Maskot styling |
 | `posters/bazaar-dec-2026/event-menu.mjs` | Shared historical event menu; revised pages 1–2 add isolated corrections |
 | `posters/core.mjs` | Earlier menu data retained for the other eight designs, plus common helpers |
-| `app/` | Gallery navigation, selection, margin state, and original-file downloads |
+| `app/` | Persistent viewer, canvas gestures, bounded preview loading, margin controls and print downloads |
 | `poster.html` | Fixed-artboard view used for review and export |
 | `assets/brand/` | Original Sweet Times logos and mascots, plus the separate Halal Indonesia vector mark |
 | `assets/products/` | Seven generated food PNGs; two event assets serve Album, and the original five are preserved |
@@ -104,7 +108,7 @@ Use the full build before publication. The preview-only command can intentionall
 | `assets/photos/` | Unchanged original Sweet Times photographs retained as appearance references |
 | `assets/fonts/` | Self-hosted fonts and their licenses |
 | `scripts/` | Local server, build, export, and validation |
-| `tests/` | Export-contract checks |
+| `tests/` | Viewer behavior and print-export checks |
 | `.github/workflows/publish.yml` | Build and GitHub Pages publication |
 | `dist/` | Generated static site; do not hand-edit |
 
