@@ -58,7 +58,7 @@ test('only deliberate horizontal swipes navigate, and pinch or zoomed pan never 
 
 // A minimal geometry host exercises our event ownership without a browser or
 // a second implementation of the camera. Actual layout remains browser QA.
-function canvasHost() {
+function canvasHost({ viewportWidth = 400, viewportHeight = 600, scrollbarSize = 0 } = {}) {
   const win = new EventTarget();
   const owner = new EventTarget();
   owner.defaultView = win;
@@ -69,7 +69,7 @@ function canvasHost() {
   win.ResizeObserver = class { observe() {} disconnect() {} };
   const stage = new EventTarget();
   Object.assign(stage, {
-    ownerDocument: owner, clientWidth: 400, clientHeight: 600, clientLeft: 0, clientTop: 0,
+    ownerDocument: owner, clientLeft: 0, clientTop: 0,
     scrollLeft: 0, scrollTop: 0, dataset: {}, classList: { toggle() {}, remove() {} },
     style: { removeProperty() {} }, closest: () => null, contains: element => element === stage,
     focus: () => { owner.activeElement = stage; }, getBoundingClientRect: () => ({ left: 0, top: 0 }),
@@ -77,7 +77,20 @@ function canvasHost() {
   const paper = { parentElement: {}, style: {} };
   const paperWidth = () => parseFloat(paper.style.width) || 800;
   const paperHeight = () => parseFloat(paper.style.height) || 1120;
+  const clientSize = () => {
+    let width = viewportWidth, height = viewportHeight;
+    // Adding one scrollbar can require the other. This mirrors the actual
+    // client rectangle, which excludes both occupied scrollbar gutters.
+    for (let pass = 0; pass < 3; pass++) {
+      const nextWidth = viewportWidth - (paperHeight() + 48 > height ? scrollbarSize : 0);
+      const nextHeight = viewportHeight - (paperWidth() + 48 > width ? scrollbarSize : 0);
+      width = nextWidth; height = nextHeight;
+    }
+    return { width, height };
+  };
   Object.defineProperties(stage, {
+    clientWidth: { get: () => clientSize().width },
+    clientHeight: { get: () => clientSize().height },
     scrollWidth: { get: () => Math.max(stage.clientWidth, paperWidth() + 48) },
     scrollHeight: { get: () => Math.max(stage.clientHeight, paperHeight() + 48) },
   });
@@ -89,6 +102,40 @@ function canvasHost() {
   const send = (type, data) => { const event = new Event(type, { cancelable: true }); Object.assign(event, data); stage.dispatchEvent(event); return event; };
   return { stage, paper, send };
 }
+
+test('restoring a camera remains exact when its horizontal scrollbar reappears', () => {
+  const host = canvasHost({ viewportWidth: 939, viewportHeight: 710, scrollbarSize: 10 });
+  const camera = createCanvasController({ ...host, width: 210 * 96 / 25.4, height: 297 * 96 / 25.4 });
+  camera.setZoom(1.5);
+  host.stage.scrollLeft = 150; host.stage.scrollTop = 1023;
+  const saved = camera.getView();
+  assert.equal(host.stage.clientHeight, 700);
+  for (let cycle = 0; cycle < 3; cycle++) {
+    camera.setZoom(.8);
+    assert.equal(host.stage.clientHeight, 710);
+    camera.setView(saved);
+    assert.equal(host.stage.clientHeight, 700);
+    assert(Math.abs(host.stage.scrollLeft - 150) < 1e-8);
+    assert(Math.abs(host.stage.scrollTop - 1023) < 1e-8, 'restoration must not drift by half the scrollbar width');
+    assert(Math.abs(camera.getView().centerY - saved.centerY) < 1e-10);
+  }
+  camera.destroy();
+});
+
+test('centred zoom retains its focal point across scrollbar changes but pointer zoom stays under the pointer', () => {
+  const host = canvasHost({ viewportWidth: 939, viewportHeight: 710, scrollbarSize: 10 });
+  const camera = createCanvasController({ ...host, width: 210 * 96 / 25.4, height: 297 * 96 / 25.4 });
+  camera.setZoom(1.5); host.stage.scrollTop = 600;
+  const center = camera.getView().centerY;
+  camera.setZoom(.8);
+  assert(Math.abs(camera.getView().centerY - center) < 1e-10, 'implicit anchor must use the new viewport centre');
+  const before = host.paper.getBoundingClientRect();
+  const pointAtCursor = (300 - before.top) / before.height;
+  camera.setZoom(1.5, { clientX: 500, clientY: 300 });
+  const after = host.paper.getBoundingClientRect();
+  assert(Math.abs(after.top + pointAtCursor * after.height - 300) < 1e-8, 'explicit anchor remains a fixed screen coordinate');
+  camera.destroy();
+});
 
 test('vertical touchscreen pinch survives compatibility pointer cancellation without navigating', () => {
   const host = canvasHost(), navigations = [];

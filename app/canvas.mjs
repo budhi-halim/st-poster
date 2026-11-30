@@ -136,10 +136,15 @@ export function createCanvasController({ stage, paper, width, height, onChange =
     const r = paper.getBoundingClientRect();
     const contentX = r.left - v.left + stage.scrollLeft;
     const contentY = r.top - v.top + stage.scrollTop;
+    // Resizing can add/remove scrollbar gutters. Resolve implicit centre
+    // anchors from the new client rectangle; only pointer/pinch anchors stay
+    // at an absolute screen coordinate throughout the resize.
+    const anchorX = anchor ? anchor.clientX - v.left : v.width / 2;
+    const anchorY = anchor ? anchor.clientY - v.top : v.height / 2;
     stage.scrollLeft = anchoredOffset({ fraction: point.x, contentStart: contentX, contentSize: r.width,
-      viewportPoint: anchor.clientX - v.left, maxScroll: stage.scrollWidth - stage.clientWidth });
+      viewportPoint: anchorX, maxScroll: stage.scrollWidth - stage.clientWidth });
     stage.scrollTop = anchoredOffset({ fraction: point.y, contentStart: contentY, contentSize: r.height,
-      viewportPoint: anchor.clientY - v.top, maxScroll: stage.scrollHeight - stage.clientHeight });
+      viewportPoint: anchorY, maxScroll: stage.scrollHeight - stage.clientHeight });
     lastView = getView();
     updateInteraction();
     scheduleEmit();
@@ -149,14 +154,14 @@ export function createCanvasController({ stage, paper, width, height, onChange =
     if (destroyed) return;
     if (value === 'fit') {
       mode = 'fit';
-      place(fitScale(mode), { x: .5, y: .5 }, centerAnchor());
+      place(fitScale(mode), { x: .5, y: .5 });
     } else if (value === 'width') {
       const view = getView();
       mode = 'width';
-      place(fitScale(mode), { x: .5, y: view.centerY }, centerAnchor());
+      place(fitScale(mode), { x: .5, y: view.centerY });
     } else {
-      const target = anchor && Number.isFinite(anchor.clientX) && Number.isFinite(anchor.clientY) ? anchor : centerAnchor();
-      const point = paperPoint(target);
+      const target = anchor && Number.isFinite(anchor.clientX) && Number.isFinite(anchor.clientY) ? anchor : undefined;
+      const point = paperPoint(target || centerAnchor());
       mode = 'manual';
       place(value, point, target);
     }
@@ -168,7 +173,7 @@ export function createCanvasController({ stage, paper, width, height, onChange =
     const restoredScale = mode === 'manual' ? clampZoom(saved?.scale) : fitScale(mode);
     const x = Number.isFinite(saved?.centerX) ? clamp(saved.centerX, 0, 1) : .5;
     const y = Number.isFinite(saved?.centerY) ? clamp(saved.centerY, 0, 1) : .5;
-    place(restoredScale, mode === 'fit' ? { x: .5, y: .5 } : { x, y }, centerAnchor());
+    place(restoredScale, mode === 'fit' ? { x: .5, y: .5 } : { x, y });
   }
 
   function stopGesture() {
