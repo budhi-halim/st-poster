@@ -43,6 +43,7 @@
 .preview-error .button{display:inline-flex;margin:12px auto 0;color:#573b2b;font-size:12px;text-decoration:none;padding:8px 14px;min-height:40px;border:1px solid var(--line)}
 .preview-controls{height:62px;padding:0 14px;gap:12px;background:#f2eee5;border-top:1px solid #d4cbbd;z-index:1}
 .page-steppers,.zoom-controls{gap:5px}
+.zoom-controls{min-width:0}
 .preview-controls .control-divider{height:20px;width:1px;min-width:1px;flex:0 0 1px;background:#d5cbbb;margin:0 4px}
 .page-number{display:flex;align-items:center;gap:4px;font-size:12px;color:#796650;white-space:nowrap}
 .page-number input{width:34px;text-align:center;border:1px solid #ccbeab;background:#fffaf2;border-radius:5px;min-height:32px;padding:3px;font-size:12px;color:#473c2f}
@@ -124,5 +125,8 @@ input[type=range]{accent-color:#627952;cursor:pointer;height:32px;min-width:0}
   .download-settings .format-options strong,.download-settings legend{font-size:13px}.download-settings .selection-item{font-size:11px;min-height:44px}.download-footer .button{min-height:44px}.margin-control strong{font-size:13px}.dialog-close{min-width:40px;min-height:40px}
 }
 @media(max-width:380px){.project-toolbar h1{font-size:12px}.mobile-settings span{display:none}.mobile-settings{padding:8px}.viewer-open .site-header nav{font-size:11px}.zoom-controls{gap:3px}.zoom-controls select{width:77px}.zoom-controls>input[type=range]{min-width:44px}}
-@media(max-height:520px) and (max-width:1000px){.viewer-open .site-header{display:none}.project-toolbar{height:46px}.viewer-layout,.viewer:not(.pages-open) .viewer-layout{height:calc(100dvh - 46px)}.page-rail{display:none!important}.viewer-layout{grid-template-columns:minmax(0,1fr)}.preview-topline{height:32px}.preview-controls{height:52px;display:flex;gap:10px;padding:4px 12px}.page-steppers{width:auto}.page-steppers #toggle-pages{display:none}.zoom-controls{width:auto;flex:1;max-width:390px}.poster-stage-inner{padding:10px 18px}.preview-section:fullscreen .preview-controls,.preview-section.is-expanded .preview-controls{height:52px}}
+@media(max-height:520px) and (max-width:1000px){.viewer-open .site-header{display:none}.project-toolbar{height:46px}.viewer-layout,.viewer:not(.pages-open) .viewer-layout{height:calc(100dvh - 46px)}.page-rail{display:none!important}.viewer-layout{grid-template-columns:minmax(0,1fr)}.preview-topline{height:32px}.page-steppers #toggle-pages{display:none}.poster-stage-inner{padding:10px 18px}}
+/* A short viewport may also be a narrow phone with its keyboard open. Keep
+   its two control rows; only wider landscape views have room for one row. */
+@media(max-height:520px) and (min-width:600px) and (max-width:1000px){.preview-controls{height:52px;display:flex;gap:10px;padding:4px 12px}.page-steppers{width:auto}.zoom-controls{width:auto;flex:1;max-width:390px}.preview-section:fullscreen .preview-controls,.preview-section.is-expanded .preview-controls{height:52px}}
 @media(prefers-reduced-motion:reduce){.page-tile,.icon-button{transition:none}}
