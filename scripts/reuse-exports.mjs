@@ -21,10 +21,65 @@ export function exportRecords(project) {
   return [...records.values()];
 }
 
-async function fetchBytes(url) {
-  const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(120_000) });
-  assert(response.ok, `Could not read cached exports (${response.status}): ${url}`);
-  return Buffer.from(await response.arrayBuffer());
+const FETCH_ATTEMPTS = 5;
+const FETCH_TIMEOUT_MS = 60_000;
+const MAX_RETRY_DELAY_MS = 10_000;
+const TRANSIENT_NETWORK_CODES = new Set([
+  'ECONNRESET', 'ECONNREFUSED', 'EPIPE', 'ETIMEDOUT', 'EAI_AGAIN', 'ENETUNREACH', 'EHOSTUNREACH',
+  'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT', 'UND_ERR_SOCKET'
+]);
+
+function transientNetworkError(error, visited = new Set()) {
+  if (!error || typeof error !== 'object' || visited.has(error)) return false;
+  visited.add(error);
+  return error.name === 'TimeoutError' || TRANSIENT_NETWORK_CODES.has(error.code) ||
+    transientNetworkError(error.cause, visited) ||
+    (Array.isArray(error.errors) && error.errors.some(child => transientNetworkError(child, visited)));
+}
+
+function retryDelay(attempt, retryAfter, now) {
+  const exponential = 500 * 2 ** (attempt - 1);
+  let requested = 0;
+  if (retryAfter?.trim()) {
+    requested = /^\d+(?:\.\d+)?$/.test(retryAfter.trim())
+      ? Number(retryAfter) * 1000
+      : Date.parse(retryAfter) - now();
+  }
+  return Math.min(MAX_RETRY_DELAY_MS, Math.max(exponential, Number.isFinite(requested) ? requested : 0));
+}
+
+/** Retry only transient transport failures; integrity checks remain with the caller. */
+export async function fetchBytes(url, {
+  fetchImpl = fetch,
+  sleep = delay => new Promise(resolve => setTimeout(resolve, delay)),
+  now = Date.now,
+  warn = message => console.warn(message)
+} = {}) {
+  for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt++) {
+    let failure;
+    let retryAfter;
+    const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS);
+    try {
+      const response = await fetchImpl(url, { cache: 'no-store', signal });
+      if (response.ok) return Buffer.from(await response.arrayBuffer());
+      failure = new Error(`Could not read cached exports (${response.status}): ${url}`);
+      retryAfter = response.headers.get('retry-after');
+      // Release the failed response before opening another connection.
+      await response.body?.cancel().catch(() => {});
+      if (response.status !== 408 && response.status !== 429 && !(response.status >= 500 && response.status <= 599)) {
+        throw failure;
+      }
+    } catch (error) {
+      if (error === failure || (!transientNetworkError(error) && !(signal.aborted && signal.reason?.name === 'TimeoutError'))) throw error;
+      failure = error;
+    }
+    if (attempt === FETCH_ATTEMPTS) {
+      throw new Error(`Cached export download failed after ${FETCH_ATTEMPTS} attempts: ${failure.message}`, { cause: failure });
+    }
+    const delay = retryDelay(attempt, retryAfter, now);
+    warn(`Retrying cached export in ${delay} ms (attempt ${attempt + 1}/${FETCH_ATTEMPTS}): ${url}`);
+    await sleep(delay);
+  }
 }
 
 async function pinnedBaseline(revision, expectedSourceHash) {
