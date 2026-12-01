@@ -12,6 +12,12 @@ const project = {
   id: 'bazaar-dec-2026', title: 'Bazaar Dec 2026',
   pages: [{ id: 'maskot', name: 'Maskot' }, { id: 'maskot-mayo', name: 'Maskot — Mayo' }],
 };
+const tags = {
+  id: 'christmas-tag', title: 'Christmas Tag',
+  format: { widthMm: 50, heightMm: 70, dpi: 300, marginMm: 2 },
+  margins: { defaultMm: 2, maxMm: 3, validationMm: [0, 1, 3] },
+  prebuiltPngPages: 'all', pages: [{ id: 'tag-1', name: 'Christmas tag' }],
+};
 
 test('download names identify the actual margin and preserve gallery order', () => {
   const selection = new Set(['maskot-mayo', 'maskot']);
@@ -63,6 +69,30 @@ test('incomplete PDF bundles and cancelled requests fail instead of exporting a 
   const abort = new AbortController();
   abort.abort();
   await assert.rejects(extractMarginPdf(bytes, 8, { PDFDocument, signal: abort.signal }), { name: 'AbortError' });
+});
+
+test('small-format exports resolve the 2 mm default and their own two-page custom-margin bundle', async () => {
+  assert.equal(assetUrl(tags.id, 'tag-1', 'print', 'png', tags), 'exports/christmas-tag/print/tag-1.png');
+  assert.equal(assetUrl(tags.id, 'tag-1', 2, 'pdf', tags), 'exports/christmas-tag/print/tag-1.pdf');
+  assert.equal(assetUrl(tags.id, 'tag-1', 3, 'pdf', tags), 'exports/christmas-tag/margins/tag-1.pdf');
+  assert.equal(pageFilename(tags, tags.pages[0], 'print', 'pdf'), 'Christmas-Tag_01_Christmas-tag_2mm-margin.pdf');
+  assert.equal(marginBundlePageIndex(1, tags), 0);
+  assert.equal(marginBundlePageIndex(3, tags), 1);
+  assert.throws(() => marginBundlePageIndex(2, tags), /0 mm and 2 mm/);
+  const source = await PDFDocument.create();
+  for (const mm of [1, 3]) {
+    const page = source.addPage([50 / 25.4 * 72, 70 / 25.4 * 72]);
+    page.node.set(PDFName.of('TestMarginMm'), PDFNumber.of(mm));
+  }
+  const bytes = await source.save();
+  for (const mm of [1, 3]) {
+    const output = await PDFDocument.load(await extractMarginPdf(bytes, mm, { project: tags, PDFDocument }));
+    assert.equal(output.getPageCount(), 1);
+    const page = output.getPage(0);
+    assert.equal(page.node.get(PDFName.of('TestMarginMm')).asNumber(), mm);
+    assert(Math.abs(page.getWidth() / 72 * 25.4 - 50) < 1e-8);
+    assert(Math.abs(page.getHeight() / 72 * 25.4 - 70) < 1e-8);
+  }
 });
 
 function pngChunks(bytes) {

@@ -2,7 +2,7 @@
 
 The HTML/CSS source and view-only gallery for Sweet Times posters. All future Sweet Times poster projects belong here. Designs remain editable as code, and downloads are generated at fixed print dimensions independently of the viewer's screen or zoom.
 
-**Current collection:** Bazaar Dec 2026 · 13 A4 menu designs · 11 without menu food imagery, 2 with generated menu food imagery.
+**Projects:** Christmas Tag · 6 gift tags at 5 × 7 cm; Bazaar Dec 2026 · 13 A4 menu designs.
 
 [Gallery address](https://budhi-halim.github.io/st-poster/) · [Authoring guide](docs/authoring.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -21,9 +21,17 @@ Viewing uses separate, predecoded WebP previews. Once the active page is ready, 
 | One page | One full-resolution PNG | One PDF at the project's declared page size |
 | Multiple pages or all pages | A ZIP with one PNG per page | One combined PDF, or a ZIP with one PDF per page |
 
-Choose **0–10 mm per side**, in 1 mm steps, before downloading. The default is **4 mm per side**, leaving a **202 × 289 mm** design area inside the same **210 × 297 mm** A4 sheet. The switch turns margins off and restores the last nonzero value. Every integer value is rendered and checked for all thirteen designs. Margins reflow the composition; they do not stretch or crop a bitmap. The preview and download use the same selected value.
+Margins are chosen **per side**, in 1 mm steps, and remembered separately for each project. **Christmas Tag** supports **0–3 mm**, default **2 mm**, leaving a **46 × 66 mm** design area within a **50 × 70 mm** sheet. **Bazaar Dec 2026** retains **0–10 mm**, default **4 mm**, leaving **202 × 289 mm** inside A4. The switch turns margins off and restores that project's last nonzero value. Typography and layout respond to the available artwork area. The preview and download use the same selection.
 
 For the current A4 collection, PNG downloads are **2480 × 3508 px at 300 DPI** and PDFs are **210 × 297 mm**. PDFs retain browser-rendered text and vector shapes; included illustrations, food images and raster brand assets retain their source detail. The two final pages have prebuilt PNGs for the 0 and 4 mm defaults. Other PNGs are rendered from the exact selected print PDF at 300 DPI, with physical-resolution metadata added to the output. Custom PDFs are extracted from per-design bundles that share image/font resources to keep the static site within its hosting limit. Gallery previews are never used as download sources. Screen size, display zoom, and device-pixel ratio do not affect exported dimensions.
+
+## Christmas Tag
+
+The six designs are **Botanical Reference, Wreath Seal, Nordic Stars, Holly Arch, Ribbon Corner, and Midnight Star**. The first recreates the supplied reference's botanical frame, cream paper, green serif lettering, gold accents, and open upper area. The other five use distinct restrained Christmas compositions. All six preserve the same supplied wording and punctuation, including the italic closing **Enjoy your Sweet Times** without a final period.
+
+The tag PDFs are exactly **50 × 70 mm**. PNG downloads are **591 × 827 px at 300 DPI**. Every design has all four margin variants; layout and visual checks use **0, 1, and 3 mm** as requested by the owner. The **2 mm** default is exported without a separate layout check. Custom-margin PDF bundles contain **1 and 3 mm**, in that order. Each design has direct PNG and PDF downloads at 0 and 2 mm; the remaining PNGs are rendered from their selected PDF page.
+
+The editable text and vector storage symbols are separate from the six generated backgrounds. The reference recreation moves its lower text group gently upward as the margin grows, keeping the storage line clear of the berries. Source: `posters/christmas-tag/designs.mjs` and `styles/christmas-tag.css`. Artwork provenance: [generated-christmas-tag.json](docs/generated-christmas-tag.json).
 
 ## Bazaar Dec 2026
 
@@ -39,7 +47,7 @@ The earlier menu's **28 September 2026** approval and the corrected event menu's
 
 ### Copy rule for posters and gallery
 
-Use functional labels, project or product names, dates, menu descriptions, quantities, prices and contact details. The only standing exception for a slogan is the approved **Pilihan Cerdas Pecinta #Superfood**.
+Use functional labels, project or product names, dates, menu descriptions, quantities, prices and contact details. The approved Bazaar slogan is **Pilihan Cerdas Pecinta #Superfood**; Christmas Tag uses its explicitly supplied reference copy and closing.
 
 For the four Maskot pages and the unchanged Album poster, the owner's later instruction overrides that slogan permission: omit it, omit Instagram and WhatsApp, and use **All About Tempe** instead of **Daftar Menu**. All four Maskot pages omit Shopee, whereas the preserved Album retains it. These exceptions do not change the other eight designs.
 
@@ -82,7 +90,7 @@ Run these commands from the repository root. In Windows PowerShell use `npm.cmd`
 
 | Command | Purpose |
 | --- | --- |
-| `npm run build` | Copy source, render and verify every 0–10 mm margin, and package print downloads |
+| `npm run build` | Copy source, render all project margin variants, perform each project's requested layout checks, and package print downloads |
 | `npm run build:preview` | Refresh the static preview without rendering exports; existing exports are preserved |
 | `npm run dev` | Serve `dist` locally at `127.0.0.1:4173` |
 | `npm run export` | Generate exports from the prepared static site |
@@ -105,6 +113,7 @@ Use the full build before publication. The preview-only command can intentionall
 | `assets/brand/` | Original Sweet Times logos and mascots, plus the separate Halal Indonesia vector mark |
 | `assets/products/` | Seven generated food PNGs; two event assets serve Album, and the original five are preserved |
 | `assets/art/` | Generated themed artwork and textures used within HTML/CSS compositions |
+| `assets/christmas-tag/` | Six text-free Christmas illustrations; tag wording remains in editable code |
 | `assets/photos/` | Unchanged original Sweet Times photographs retained as appearance references |
 | `assets/fonts/` | Self-hosted fonts and their licenses |
 | `scripts/` | Local server, build, export, and validation |
@@ -112,7 +121,7 @@ Use the full build before publication. The preview-only command can intentionall
 | `.github/workflows/publish.yml` | Build and GitHub Pages publication |
 | `dist/` | Generated static site; do not hand-edit |
 
-The build writes full-size exports to `dist/exports/<project>/<mode>/`, previews to `dist/thumbnails/<project>/<mode>/`, and file metadata to `dist/data/export-manifest.json`. The manifest records paths, byte sizes, checksums, page order, and image dimensions. Selected downloads are assembled from these original files. A combined all-page PDF is generated for each margin mode.
+The build writes print exports to `dist/exports/<project>/<mode>/`, previews to `dist/previews/<project>/<mode>/`, thumbnails to `dist/thumbnails/<project>/<mode>/`, and file metadata to `dist/data/export-manifest.json`. The manifest records paths, byte sizes, checksums, page order, dimensions, and project-specific margin settings. Selected downloads are assembled from these original files. A combined all-page PDF is generated for `none` and `print`; custom margins are assembled from the per-design bundles.
 
 To add a project or change a layout, follow [Authoring Sweet Times posters](docs/authoring.md). Poster layout responds only to the declared page format and margin mode. Responsive gallery behavior must not cause a poster to reflow with the viewport.
 

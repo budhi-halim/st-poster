@@ -8,6 +8,8 @@ A project is a named collection; a page is one downloadable composition within i
 
 The current page order is **Maskot, Maskot — Mayo, Maskot — Sorotan, Maskot — Kartu, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. The new page uses a unique stable ID; existing page IDs remain untouched.
 
+**Christmas Tag** is a separate six-page project at **50 × 70 mm**. Its order is **Botanical Reference, Wreath Seal, Nordic Stars, Holly Arch, Ribbon Corner, Midnight Star**. Its margins are **0–3 mm per side**, with **2 mm** as the default nonzero margin. The owner's requested layout/visual checks are **0, 1, 3 mm**; generate 2 mm exports but omit a separate 2 mm layout check. This does not change the Bazaar project's thirteen designs or its A4 settings.
+
 The landing page must list projects only. It may feature the newest project, with other project cards below. Do not place individual page/design tiles, design filters, or a page gallery on the landing page. Individual pages belong inside their project viewer.
 
 Register projects in `posters/registry.mjs`. The registry has two coordinated exports: `projects` provides public metadata, while `collections` maps each project ID to that project's design definitions and render functions. `renderPage(projectId, pageId)` resolves both IDs and returns the markup for one page. Each project declares its physical format independently of the browser window:
@@ -63,8 +65,9 @@ The existing `hasPhoto` property is a compatibility field that identifies a page
    )
    ```
 
-4. Load any new poster stylesheet from `poster.html`. Scope design selectors so that pages in different projects do not accidentally share styling. The shared print renderer creates `.sheet` and `.artwork`; a design returns its inner content, normally inside `.poster-content`.
-5. Add the assets and their provenance, then run the full build. Every registered page receives previews and vector PDF pages for every integer margin from 0 through 10 mm per side. Adding a page requires no hand-written download URLs or new dialog controls.
+4. Declare the project's ordered `stylesheets` array in its registry entry. The print renderer loads those sheets after the shared `styles/posters.css`. Scope design selectors so that projects do not share styling accidentally. The renderer creates `.sheet` and `.artwork`; a design returns its inner content.
+5. Declare `margins: {defaultMm, maxMm, validationMm}` when the project differs from A4. The defaults remain 4 mm, maximum 10 mm, and checks at every integer value. `format.marginMm` must match `defaultMm`. `prebuiltPngPages: 'all'` provides direct PNGs for every design at zero/default margins; `minTypePt` sets an appropriate physical-size floor for that format.
+6. Add the assets and their provenance, then build. Every registered page receives previews and vector PDF pages for every supported integer margin. Layout checks use that project's `validationMm`; ordinary file integrity and physical-size checks still apply to every export. Adding pages requires no hand-written download URLs or new dialog controls.
 
 The snippets show the existing project's registration pattern. Extend the current exports rather than replacing them or dropping the existing `getProject()` and `renderPage()` functions. The landing page sorts projects by their `created` date, newest first, and features the newest project. Page order controls navigation, combined PDFs, and numbered download filenames.
 
@@ -77,7 +80,7 @@ poster.html?project=bazaar-dec-2026&page=maskot&margin=print
 
 ## Physical page and margin rules
 
-The exported sheet is always **210 × 297 mm** for the A4 project. Other projects use their declared `format.widthMm` and `format.heightMm`. The universal margin control selects 0–10 mm per side, in 1 mm steps. The default is 4 mm on each side; the fixed A4 sheet never grows. Stable URL keys are:
+The exported sheet is always **210 × 297 mm** for the A4 project. Other projects use their declared `format.widthMm` and `format.heightMm`. Margin controls use each project's maximum and default, in 1 mm steps. A4 retains 0–10 mm and a 4 mm default; its sheet never grows. Its stable URL keys are:
 
 | Margin mode | Sheet | Content area | Intended use |
 | --- | --- | --- | --- |
@@ -87,6 +90,8 @@ The exported sheet is always **210 × 297 mm** for the A4 project. Other project
 
 The margin is inside the page. A 4 mm margin subtracts 8 mm from each axis; a 10 mm margin leaves a 190 × 277 mm design area. For any format, the print content area is `widthMm - 2 × marginMm` by `heightMm - 2 × marginMm`; `none` uses the full page. Choose a positive equal margin smaller than half the shorter page dimension. Keep A4's default at 4 mm; `posters/margins.mjs` owns the supported range and URL mapping. Never simulate the print margin by zooming a full-page screenshot down into a frame. The design must lay out its content in the available fixed-size area: column widths, line wrapping, spacing, decoration, and image bounds must respond to the selected margin state. Adjust the composition explicitly when needed to keep the entire supported range balanced.
 
+For Christmas Tag, `none` is 0 mm, `print` is 2 mm, and custom keys are `m1` and `m3`. The 50 × 70 mm page has artwork areas of 50 × 70, 48 × 68, 46 × 66, and 44 × 64 mm at margins 0, 1, 2, and 3 mm. Always pass the project to `normalizeMargin`, `marginKey`, and `bundlePageIndex`; the same `print` key intentionally resolves to different millimetres across projects. Gallery preferences, previews, filenames, and downloads must use the selected project's settings.
+
 The gallery can scale the completed artboard to fit a phone, a desktop, or a zoom setting. That scaling must not change the composition. Do not use viewport units, viewport-based media queries, screen breakpoints, browser zoom, or device-pixel ratio to choose poster typography or layout. Responsive rules belong to the gallery interface. Poster rules depend only on the project format, content, and selected margin mode.
 
 For each new design:
@@ -95,9 +100,26 @@ For each new design:
 2. Make its content container fill those bounds at every supported margin.
 3. Use grid or flex layout for menu structure, with predictable type sizes and line heights.
 4. Keep all meaningful text and images inside the selected content area.
-5. Check 0, 4 and 10 mm visually and validate every integer margin for clipping and collisions.
+5. Apply the project's requested validation policy. For A4, review 0, 4 and 10 mm visually and validate all integer margins. For Christmas Tag, check 0, 1 and 3 mm and skip the separate 2 mm layout/visual check.
 
 Decorative art may be intentionally clipped at the artwork boundary. In print-margin mode, nothing may spill into the white margin. Text, logos, prices, food images, and QR codes must never be clipped to solve a spacing problem. If content does not fit, revise spacing or structure; do not silently hide it.
+
+## Christmas Tag copy and artwork
+
+Preserve this wording and punctuation in all six designs:
+
+> The Christmas wreath and stars are crafted from Sweet Times fresh tempeh.
+>
+> Keep refrigerated.
+> Best consumed within one week.
+>
+> Enjoy your Sweet Times
+
+The closing has no final period. Do not add a Christmas greeting, date, logo, menu information, or extra slogan. The first design follows the supplied reference closely; the other five vary framing, alignment, typography, and ornament while remaining uncluttered. The large open upper area of the reference is intentional.
+
+`posters/christmas-tag/designs.mjs` contains the shared copy and live typography. `styles/christmas-tag.css` scopes the six compositions. Text remains at 7.9–9.7 pt; the small-format validation floor is 7.5 pt. The serif is Cormorant Garamond, with a separately loaded real italic face for the closing. Nordic Stars uses Outfit for its main paragraph. Storage symbols are vector paths. Decorative backgrounds are separate 1000 × 1400 px illustrations, documented in `generated-christmas-tag.json`.
+
+Keep the reference's long storage line clear of the edge berries. Its lower text positions depend smoothly on the artwork's container width as the margin changes. No composition uses viewport units or viewer zoom to choose its layout.
 
 ## Shared menu content
 
@@ -242,7 +264,7 @@ Self-host production fonts in `assets/fonts/` and retain their license files. A 
 
 ## Export contract
 
-The build validates all eleven integer margins from 0 to 10 mm per side from the original HTML/CSS artboards. Every A4 margin variant provides:
+The build renders each project's supported margins from the original HTML/CSS artboards and applies its declared layout-check policy. For Bazaar, this means all eleven integer margins from 0 to 10 mm. Every A4 margin variant provides:
 
 - A **210 × 297 mm PDF** rendered directly from HTML/CSS, preserving text and vector shapes where the browser supports them. Included decorative art, food images and raster logos retain their source resolution.
 - A **2480 × 3508 px PNG at 300 DPI**. For final designs 1–2, the 0 and 4 mm PNG files are prebuilt. Other PNG downloads are rendered at that fixed pixel size from their full-quality vector PDF page in the browser. They are never enlarged gallery previews.
@@ -250,13 +272,15 @@ The build validates all eleven integer margins from 0 to 10 mm per side from the
 
 The thirteen-page collection produces **143 margin variants**. The 0 and 4 mm PDFs retain their direct file URLs. A separate nine-page PDF bundle for each design stores the custom margins in ascending order: **1, 2, 3, 5, 6, 7, 8, 9, 10 mm**. Use `BUNDLE_MARGIN_VALUES` and `bundlePageIndex()`; the PDF page index is not the margin value. The download module extracts the requested page, preserving exact physical dimensions and vector content. Printing all margins in one browser operation shares embedded fonts and images, keeping the site within its hosting budget without reducing artwork quality. The `none` and `print` per-page PDFs, final-design PNGs, and all-page PDFs retain their stable URLs.
 
-For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. The export manifest version 2 records direct files, preview files, bundle paths, and custom page indices. Downloaded PNGs carry their DPI in a PNG `pHYs` chunk. Downloads and ZIP archives always use the print resources, never the displayed preview, a scaled iframe, or a canvas sized from the user's screen.
+For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. Christmas Tag provides 24 variants: six designs × four margins, exact 50 × 70 mm PDFs, and 591 × 827 px PNGs at 300 DPI. Its custom bundles contain only 1 and 3 mm. Use `getMarginConfig(project).bundleValues` and `bundlePageIndex(value, project)` for project-specific extraction.
+
+Export manifest version 3 records direct files, preview files, bundle paths, custom page indices, validated margin values, and project input/render fingerprints. Downloaded PNGs carry their DPI in a PNG `pHYs` chunk. Downloads and ZIP archives always use the print resources, never the displayed preview, a scaled iframe, or a canvas sized from the user's screen.
 
 A changed poster, font, asset, menu value, or margin rule requires regenerating its exports before publication. Keep the shipped gallery, export metadata, and actual files from the same build. Do not manually edit generated output to hide a source problem.
 
 ## Review before publishing
 
-Review all affected designs at 0, 4 and 10 mm and run layout checks for every integer margin. Check the menu against the shared source, then inspect the full-resolution PNGs and rendered PDFs for clipping, unintended line breaks, inconsistent prices, image distortion, missing fonts, and unreadable contrast. Confirm the PDF page size and the PNG dimensions.
+Review affected designs using their project's validation policy. Check menu or tag wording against its shared source, then inspect full-resolution previews and rendered PDFs for clipping, unintended line breaks, inaccurate copy, image distortion, missing fonts, and unreadable contrast. Confirm PDF page size and PNG dimensions. Automated text bounds do not detect decorative foliage behind letters; visual review is still required.
 
 Review copy on both the posters and the gallery against the functional-copy rule. Check that the landing page contains project cards only, that individual pages appear within projects, and that generated food imagery has accurate provenance.
 

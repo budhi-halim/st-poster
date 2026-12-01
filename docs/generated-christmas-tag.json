@@ -1,0 +1,101 @@
+{
+  "project": "Christmas Tag",
+  "generatedOn": "2026-12-01",
+  "generator": "OpenAI built-in image_gen tool",
+  "useCase": "ads-marketing",
+  "purpose": "Text-free background illustrations; all typography and storage symbols are separately typeset as vector content in the poster renderer.",
+  "reference": {
+    "fileName": "Christmas Tag Reference.webp",
+    "source": "User-provided reference photograph",
+    "appliedTo": [
+      "reference-botanical"
+    ],
+    "notes": "Visual botanical composition reference only. No screenshot text, screen texture, perspective, or surrounding interface is retained.",
+    "sha256": "2ded38940ce6dac3ce66d07a8c77b3a890763d90b73fdbd5f668b0566c50b687"
+  },
+  "optimization": {
+    "operation": "Proportional downsample and JPEG encoding only; no creative image edits.",
+    "targetPixels": [
+      1000,
+      1400
+    ],
+    "quality": 94,
+    "chromaSubsampling": "4:4:4",
+    "encoder": "Sharp / mozjpeg",
+    "minimumEffectiveDpiAt50By70Mm": 508
+  },
+  "assets": [
+    {
+      "id": "reference-botanical",
+      "file": "assets/christmas-tag/reference-botanical.jpg",
+      "originalGeneratedFile": "exec-abbd5bee-a223-4a72-92ae-ec3f705caad7.png",
+      "prompt": "Use case: ads-marketing. Asset type: TEXT-FREE background illustration for a small 50 x 70 mm portrait Christmas food gift tag, exact 5:7 aspect ratio. Reconstruct the supplied reference as a clean flat print illustration: warm ivory paper, delicate natural evergreen pine branches and muted red berries entering the two top corners, fuller dark green holly with red berries in both lower corners, short pine sprigs along the lower edge, just a few small muted gold four-point stars near the edges. Preserve the reference's restrained botanical watercolor/printed illustration style and sparse composition. The entire middle and upper middle remain empty ivory: especially x=10%-90%, y=23%-88% must be clear for later text. Top foliage stays mostly in the outermost 10% width and first 20% height; bottom holly remains in lower corners and last 10% height. Background ivory approximately #F6F2E6, forest greens, burgundy berries, muted ochre gold. INPUT IMAGE is only the visual reference; remove absolutely ALL its lettering, all text, the horizontal divider, snowflake/fridge symbols, screen moire, camera perspective, interface and surrounding photograph. No letters, words, numbers, typography, logo, watermark, refrigeration icons, holes, ribbon, 3D scene, drop shadow, rounded card mockup or surface around the card. The artwork itself fills the image edge to edge, 5:7 portrait, crisp fine botanical detail, subtle quiet paper texture, opaque background.",
+      "referenceUsed": true,
+      "width": 1000,
+      "height": 1400,
+      "bytes": 275106,
+      "sha256": "a49490b82b1f13563afb71f82b6fac95b594f3b801d2c7bd06e7ac2126355429",
+      "centerBackgroundColor": "#eee5d2"
+    },
+    {
+      "id": "wreath-seal",
+      "file": "assets/christmas-tag/wreath-seal.jpg",
+      "originalGeneratedFile": "exec-857008d5-fbb1-42fc-922b-f39beaed23ae.png",
+      "prompt": "Use case: ads-marketing. Asset type: TEXT-FREE print background, 50 x 70 mm Christmas gift tag, exact 5:7 portrait aspect ratio. Elegant minimal botanical stationery: a single delicate circular evergreen wreath centered near the top. Wreath outer diameter about 30% of the image width, centered at x=50%, y=22%, with fine pine needles, small muted burgundy berries and very restrained holly details. Its bottom must end above 35% of image height. Warm ivory paper approximately #F6F2E6 with barely perceptible fine paper grain. Natural dark forest green, muted red and occasional warm gold. The entire area from y=38% through95% remains clean open ivory for later typography. No border, no other corner foliage, no decorative objects in the central/lower field. Flat refined botanical watercolor/engraving, fine crisp detail suitable for high quality print at small size. Absolutely NO text, lettering, words, numbers, logo, watermark, icons, tag hole, string, 3D card mockup or cast shadow. The artwork background fills the image edge to edge; create a single opaque 5:7 portrait background.",
+      "referenceUsed": false,
+      "width": 1000,
+      "height": 1400,
+      "bytes": 199976,
+      "sha256": "542ee0748bc11e79138813af22b0f892008830efe98482cc36004cdffe07ec04",
+      "centerBackgroundColor": "#f2ead9"
+    },
+    {
+      "id": "nordic-stars",
+      "file": "assets/christmas-tag/nordic-stars.jpg",
+      "originalGeneratedFile": "exec-cfa0f9db-356d-47c5-81ae-3bde01f24bd2.png",
+      "prompt": "Use case: ads-marketing. Asset type: TEXT-FREE minimal Scandinavian Christmas stationery background, exact 5:7 portrait for a 50 x 70 mm gift tag. Warm ivory paper around #F6F2E6 with extremely subtle paper texture. Three small elegant gold stars suspended on hairline muted gold vertical strings from the top edge at uneven heights: left at x20%, y11%; middle x43%, y20%; right x72%, y13%. Each star modest in size, only4-6% of card width, with simple refined geometric points; sparse and restrained. One tiny dark green pine sprig confined to the lower right corner, ending within x84%-100%, y90%-100%. Everything else is empty, particularly x10%-90%, y28%-88%, for later left aligned text. Thin crisp linework and subtle botanical ink detail, contemporary premium gift stationery. No border, no wreath, no holly frame, no red ribbon, no extra ornaments. Absolutely NO text, letters, words, numbers, logo, watermark, fridge/snow icons, tag hole, string tied through card, photograph, physical card mockup, perspective or shadows. Full-bleed flat opaque 5:7 background.",
+      "referenceUsed": false,
+      "width": 1000,
+      "height": 1400,
+      "bytes": 192938,
+      "sha256": "73ab2144d00501fa406a12de6eed61a2e49b1f7f754407ba4cd9dd008650a96a",
+      "centerBackgroundColor": "#f6eddc"
+    },
+    {
+      "id": "holly-arch",
+      "file": "assets/christmas-tag/holly-arch.jpg",
+      "originalGeneratedFile": "exec-2ddfecc0-0e27-4301-a5b7-62de292ea405.png",
+      "prompt": "Use case: ads-marketing. Asset type: TEXT-FREE refined Christmas gift tag background for print, exact 5:7 portrait aspect ratio, full flat 50 x70 mm card artwork. Warm ivory paper approximately #F6F2E6 with very faint paper grain. A single extremely fine muted antique-gold arch outline inset about6% from the side edges and6% from the top, with a gently rounded arched top and straight vertical sides continuing down to90% of height. Open at the bottom; no second border, no large outlined panel or thick frame. Small natural dark forest green holly sprigs with just2-3 muted burgundy berries at each of the two lower endpoints, staying below85%height and mostlynear theedges. Understated premium stationery, crisp botanical watercolor and delicate linework. Entire central area x14%-86%, y24%-85% must be unmarked empty ivory for later text. No stars, ribbons, wreaths or extra ornament. Absolutely NO text, lettering, words, numbers, logo, watermark, storage icons, tag hole, photo scene, card mockup, perspective or cast shadow. The opaque5:7 artwork fills all image edges.",
+      "referenceUsed": false,
+      "width": 1000,
+      "height": 1400,
+      "bytes": 219183,
+      "sha256": "e07cba19f39b0e56d59f5b56fe72b0fd98272f7165328ed62907ff83c2e6f730",
+      "centerBackgroundColor": "#f6ecd9"
+    },
+    {
+      "id": "ribbon-corner",
+      "file": "assets/christmas-tag/ribbon-corner.jpg",
+      "originalGeneratedFile": "exec-f620cbe7-b6c5-47df-b2f8-ce81f4e0da8d.png",
+      "prompt": "Use case: ads-marketing. Asset type: TEXT-FREE minimal Christmas gift tag print background, exact5:7 portrait,50x70mm. Warm cream ivory paper near #F6F2E6, very subtle paper fiber. One slim muted burgundy satin ribbon near the upper left, about3% of cardwidth, entering from the top edge at x10%, finishing with a small tasteful tied bow around x12%, y13%; short ribbon tails stop by24%height. Refined flat stationery illustration with restrained tonal detail, not a 3Dmockup or photograph. The ribbon should be slim andquiet, not a broadred band. One tiny muted gold four-point star near x84%,y94%. No border, no botanical foliage, no wreath. Lots of clean open ivory paper, especially x17%-90%, y28%-89%, for later left aligned type. Absolutely NO words, text, letters, numbers, logo, watermark, fridge/snowflake icons, gift tag hole, otherobjects, perspective or cast shadow. Single opaque full-bleed5:7 background.",
+      "referenceUsed": false,
+      "width": 1000,
+      "height": 1400,
+      "bytes": 222786,
+      "sha256": "70ff34f6e83f2fa115b66afe0701aff811afa435529badab8aa2fde150ad68a5",
+      "centerBackgroundColor": "#f6eddb"
+    },
+    {
+      "id": "midnight-star",
+      "file": "assets/christmas-tag/midnight-star.jpg",
+      "originalGeneratedFile": "exec-74fe3524-bbdb-409d-ac3c-c73e33ad6c67.png",
+      "prompt": "Use case: ads-marketing. Asset type: TEXT-FREE Christmas gift tag background for fine print,exact5:7 portrait,50x70mm. A beautifully restrained deep pine green paper field, uniform dark forest tone close to #183B31, with extremely subtle fine paper grain. One small elegant muted-gold eight-pointed star centered horizontally in the upper quarter, center x50%,y21%, star width about12% of thecard. Fine clean elongated points, tasteful understated engraved foil appearance with no dramatic shine. The entire middle and lower area remains empty deep pinegreen for later ivory typography. No other ornaments, no foliage, no border, no frame, no extra stars, no glow or gradient vignette. Absolutely NO text, lettering, words, numbers, logo, watermark, icons, tag hole, ribbon, photographs, physicalcard mockup, perspective, cast shadow or surface around thetag. Opaque artwork fillsimage edge toedge asone flat5:7 background.",
+      "referenceUsed": false,
+      "width": 1000,
+      "height": 1400,
+      "bytes": 154141,
+      "sha256": "2f68a09d802179727de7f5d03760b40d25db4087b4f5762e54c965727c7d9360",
+      "centerBackgroundColor": "#0d3c29"
+    }
+  ]
+}

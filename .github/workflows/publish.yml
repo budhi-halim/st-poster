@@ -4,6 +4,12 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+    inputs:
+      full_rebuild:
+        description: Rebuild every print file without using published exports
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -25,6 +31,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
@@ -36,11 +44,15 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Check viewer and export contracts
         run: npm test
-      - name: Generate and verify every 0–10 mm margin
+      - name: Reuse unchanged posters and build new print files
+        if: ${{ !inputs.full_rebuild }}
+        run: npm run build -- --reuse-url=https://budhi-halim.github.io/st-poster/ --reuse-baseline=357693eff55a6177891d269520c6f665b84044c8
+      - name: Rebuild every print file
+        if: ${{ inputs.full_rebuild }}
         run: npm run build
       - name: Verify the published module graph
         run: ST_TEST_BUILT_VIEWER=1 node --test tests/viewer.test.mjs
-      - name: Retain Maskot layout screenshots for review
+      - name: Retain requested layout previews for review
         uses: actions/upload-artifact@v7
         with:
           name: maskot-review-screenshots
@@ -53,6 +65,9 @@ jobs:
             dist/thumbnails/bazaar-dec-2026/print/maskot-mayo.webp
             dist/thumbnails/bazaar-dec-2026/print/maskot-2.webp
             dist/thumbnails/bazaar-dec-2026/print/maskot-3.webp
+            dist/previews/christmas-tag/none/*.webp
+            dist/previews/christmas-tag/m1/*.webp
+            dist/previews/christmas-tag/m3/*.webp
           if-no-files-found: error
           retention-days: 30
       - name: Keep the complete site and print downloads

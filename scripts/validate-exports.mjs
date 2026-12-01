@@ -3,15 +3,18 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { PDFDocument } from 'pdf-lib';
 import sharp from 'sharp';
-import { DIST, MODES, DIRECT_MODES, dimensions, hash, loadProjects, safePath, sourceFingerprint } from './export-contract.mjs';
-import { MARGIN_VALUES, BUNDLE_MARGIN_VALUES, bundlePageIndex, hasPrebuiltPng, normalizeMargin } from '../posters/margins.mjs';
+import { DIST, ROOT, DIRECT_MODES, dimensions, hash, loadProjects, selectProjects, safePath, sourceFingerprint } from './export-contract.mjs';
+import { getMarginConfig, marginKey, bundlePageIndex, hasPrebuiltPng, normalizeMargin } from '../posters/margins.mjs';
+import { projectInputFingerprint, projectRenderFingerprint } from './project-fingerprint.mjs';
+import { renderPage } from '../posters/registry.mjs';
 import { validateStaticAssets } from './validate-static.mjs';
 
 const manifest = JSON.parse(await readFile(path.join(DIST, 'data/export-manifest.json'), 'utf8'));
-assert.equal(manifest.version, 2, 'Unsupported export manifest');
+assert.equal(manifest.version, 3, 'Unsupported export manifest');
 assert.equal(await sourceFingerprint(), manifest.sourceSha256, 'Exports are stale: rebuild after changing site inputs');
 const projects = await loadProjects();
-const staticReferences = await validateStaticAssets();
+const selectedProjects = selectProjects(projects, process.argv.slice(2));
+const staticReferences = await validateStaticAssets({ allowMissingExports: selectedProjects.length !== projects.length });
 let variants = 0;
 
 async function bytesFor(record) {
@@ -32,28 +35,34 @@ async function checkPdf(record, size, pageCount) {
   }
 }
 
-for (const project of projects) {
+for (const project of selectedProjects) {
+  const config = getMarginConfig(project);
+  const modes = config.values.map(value => marginKey(value, project));
   const output = manifest.projects[project.id];
   const size = dimensions(project.format);
   assert(output, `${project.id}: project has no exports`);
   assert.deepEqual(output.pageOrder, project.pages.map(page => page.id), `${project.id}: wrong export order`);
-  assert.deepEqual(output.marginValues, MARGIN_VALUES);
+  assert.deepEqual(output.marginValues, config.values);
+  assert.deepEqual(output.validatedMargins, config.validationMm);
+  const inputSha256 = await projectInputFingerprint(project, ROOT, renderPage);
+  assert.equal(output.inputSha256, inputSha256, `${project.id}: poster inputs changed`);
+  assert.equal(output.renderSha256, await projectRenderFingerprint(inputSha256, ROOT), `${project.id}: renderer changed`);
   for (const page of project.pages) {
     const record = output.marginBundles[page.id];
-    assert.deepEqual(record.marginValues, BUNDLE_MARGIN_VALUES);
-    await checkPdf(record, size, BUNDLE_MARGIN_VALUES.length);
+    assert.deepEqual(record.marginValues, config.bundleValues);
+    await checkPdf(record, size, config.bundleValues.length);
   }
-  for (const mode of MODES) {
+  for (const mode of modes) {
     const modeOutput = output.modes[mode];
     assert(modeOutput, `${project.id}: missing margin mode ${mode}`);
-    assert.equal(modeOutput.marginMm, normalizeMargin(mode));
+    assert.equal(modeOutput.marginMm, normalizeMargin(mode, undefined, project));
     assert.deepEqual(Object.keys(modeOutput.pages), output.pageOrder, `${project.id}/${mode}: missing or extra pages`);
     for (const page of project.pages) {
       const records = modeOutput.pages[page.id];
       if (DIRECT_MODES.includes(mode)) {
         await checkPdf(records.pdf, size, 1);
       }
-      if (DIRECT_MODES.includes(mode) && hasPrebuiltPng(page.id)) {
+      if (DIRECT_MODES.includes(mode) && hasPrebuiltPng(page.id, project)) {
         const png = await sharp(await bytesFor(records.png)).metadata();
         assert.equal(png.format, 'png');
         assert.equal(png.width, size.width, `${records.png.path}: wrong raster width`);
@@ -62,7 +71,7 @@ for (const project of projects) {
       } else {
         if (!DIRECT_MODES.includes(mode)) {
           assert.equal(records.pdf.bundlePath, output.marginBundles[page.id].path);
-          assert.equal(records.pdf.pageIndex, bundlePageIndex(mode));
+          assert.equal(records.pdf.pageIndex, bundlePageIndex(mode, project));
         }
         assert.equal(records.png.derivedFrom, 'pdf');
         assert.equal(records.png.width, size.width);
@@ -82,7 +91,7 @@ for (const project of projects) {
     if (DIRECT_MODES.includes(mode)) await checkPdf(modeOutput.combinedPdf, size, project.pages.length);
   }
 }
-assert.deepEqual(Object.keys(manifest.projects), projects.map(project => project.id), 'Manifest contains stale projects');
+if (selectedProjects.length === projects.length) assert.deepEqual(Object.keys(manifest.projects), projects.map(project => project.id), 'Manifest contains missing or stale projects');
 async function directoryBytes(directory) {
   let total = 0;
   for (const item of await readdir(directory, { withFileTypes: true })) {

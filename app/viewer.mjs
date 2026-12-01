@@ -1,10 +1,11 @@
 import { esc } from '../posters/core.mjs';
-import { marginKey, normalizeMargin, hasPrebuiltPng } from '../posters/margins.mjs';
+import { getMarginConfig, marginKey, normalizeMargin, hasPrebuiltPng } from '../posters/margins.mjs';
 import { marginControls, bindMarginControls, updateMarginControls } from './margin-controls.mjs';
 import { createCanvasController } from './canvas.mjs';
 import { ImageCache } from './image-cache.mjs';
 import { assetUrl } from './download.mjs';
 import { versioned } from './version.mjs';
+import { formatName, physicalSize, pixelDimensions } from './project-settings.mjs';
 
 const svg = body => `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${body}</svg>`;
 const icon = {
@@ -26,12 +27,13 @@ try {
   for (const [key, view] of JSON.parse(sessionStorage.getItem('sweet-times-cameras') || '[]')) views.set(key, view);
 } catch {}
 const keyFor = (project, page) => `${project.id}/${page.id}`;
-const thumb = (project, page, mm) => versioned(`thumbnails/${project.id}/${marginKey(mm)}/${page.id}.webp`);
-const preview = (project, page, mm) => versioned(`previews/${project.id}/${marginKey(mm)}/${page.id}.webp`);
+const thumb = (project, page, mm) => versioned(`thumbnails/${project.id}/${marginKey(mm, project)}/${page.id}.webp`);
+const preview = (project, page, mm) => versioned(`previews/${project.id}/${marginKey(mm, project)}/${page.id}.webp`);
 
 export function createViewer({ main, project, page: initialPage, margin: initialMargin, onNavigate, onMargin, onNotice, getPreviousMargin }) {
   let page = initialPage;
-  let mm = normalizeMargin(initialMargin);
+  const marginConfig = getMarginConfig(project);
+  let mm = normalizeMargin(initialMargin, marginConfig.defaultMm, project);
   let token = 0;
   let loadingTimer;
   let qualityTimer;
@@ -43,8 +45,9 @@ export function createViewer({ main, project, page: initialPage, margin: initial
   const listen = (target, event, callback, options = {}) => target.addEventListener(event, callback, { ...options, signal: abort.signal });
   const count = project.pages.length;
   const dimensions = () => `${project.format.widthMm - mm * 2} × ${project.format.heightMm - mm * 2} mm`;
-  const format = project.format.name || 'A4';
-  const tile = (p, i, grid = false) => `<button class="page-tile ${p.id === page.id ? 'selected' : ''}" ${grid ? 'data-grid-page' : 'data-page-button'}="${p.id}" aria-label="View page ${i + 1}: ${esc(p.name)}" ${p.id === page.id ? 'aria-current="page"' : ''}><span class="rail-thumb"><img src="${thumb(project, p, mm)}" width="210" height="297" alt="" loading="lazy" decoding="async" data-viewer-thumb="${p.id}"></span><span class="rail-label"><small>${String(i + 1).padStart(2, '0')}</small><span>${esc(p.name)}</span></span></button>`;
+  const format = formatName(project);
+  const pixels = pixelDimensions(project);
+  const tile = (p, i, grid = false) => `<button class="page-tile ${p.id === page.id ? 'selected' : ''}" ${grid ? 'data-grid-page' : 'data-page-button'}="${p.id}" aria-label="View page ${i + 1}: ${esc(p.name)}" ${p.id === page.id ? 'aria-current="page"' : ''}><span class="rail-thumb"><img src="${thumb(project, p, mm)}" width="${project.format.widthMm}" height="${project.format.heightMm}" style="aspect-ratio:${project.format.widthMm}/${project.format.heightMm}" alt="" loading="lazy" decoding="async" data-viewer-thumb="${p.id}"></span><span class="rail-label"><small>${String(i + 1).padStart(2, '0')}</small><span>${esc(p.name)}</span></span></button>`;
   main.innerHTML = `<div class="viewer pages-open">
     <div class="project-toolbar"><a href="./" class="back-projects" data-home aria-label="All projects">${icon.back}<span>All projects</span></a><span class="toolbar-divider"></span><h1>${esc(project.title)}</h1><span class="toolbar-format">${format} · ${count} pages</span><button class="button subtle mobile-settings" id="open-print-settings" title="Print settings">${icon.settings}<span>Print</span></button><button class="button primary toolbar-download" data-download-project="${project.id}" data-current-page="${page.id}">${icon.download}<span>Download</span></button></div>
     <div class="viewer-layout">
@@ -55,10 +58,10 @@ export function createViewer({ main, project, page: initialPage, margin: initial
         <div class="preview-controls"><div class="page-steppers"><button class="icon-button" id="toggle-pages" aria-label="Hide page thumbnails" aria-expanded="true" aria-controls="page-rail" title="Show or hide pages">${icon.pages}</button><span class="control-divider"></span><button class="icon-button" id="previous-page" aria-label="Previous page" title="Previous page (←)">${icon.back}</button><label class="page-number"><span class="sr-only">Go to page</span><input id="page-number" type="number" min="1" max="${count}" step="1" inputmode="numeric"><span> / ${count}</span></label><button class="icon-button" id="next-page" aria-label="Next page" title="Next page (→)">${icon.next}</button></div>
           <div class="zoom-controls"><button class="icon-button" id="zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button><input id="zoom-slider" type="range" min="10" max="300" step="1" aria-label="Canvas zoom"><button class="icon-button" id="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button><label class="zoom-percent"><input id="zoom-percent" type="number" min="10" max="300" step="1" inputmode="numeric" aria-label="Zoom percentage"><span>%</span></label><select id="zoom-preset" aria-label="Zoom preset"><option value="fit">Fit</option><option value="width">Fit width</option><option value="1">100%</option><option value="manual" hidden>Custom</option></select></div></div>
       </section>
-      <aside class="design-details"><div class="detail-eyebrow" id="detail-page-number"></div><h2 id="detail-page-name"></h2><p class="design-description" id="detail-description"></p><div class="details-rule"></div><section aria-labelledby="print-settings-title"><h3 id="print-settings-title">Print settings</h3>${marginControls('viewer-margin', mm)}<dl class="dimensions"><div><dt>Paper size</dt><dd>${project.format.widthMm} × ${project.format.heightMm} mm</dd></div><div><dt>Design area</dt><dd data-design-area>${dimensions()}</dd></div></dl></section><div class="details-rule"></div><section class="export-details"><h3>Files</h3><dl><div><dt>PDF</dt><dd>A4 · vector text</dd></div><div><dt>PNG</dt><dd>2480 × 3508 px<br>300 DPI</dd></div></dl></section><button class="button primary detail-download" data-download-project="${project.id}" data-current-page="${page.id}">${icon.download} Download page</button><button class="text-button" data-download-project="${project.id}">Download multiple pages</button></aside>
+      <aside class="design-details"><div class="detail-eyebrow" id="detail-page-number"></div><h2 id="detail-page-name"></h2><p class="design-description" id="detail-description"></p><div class="details-rule"></div><section aria-labelledby="print-settings-title"><h3 id="print-settings-title">Print settings</h3>${marginControls('viewer-margin', mm, { project })}<dl class="dimensions"><div><dt>Paper size</dt><dd>${physicalSize(project)}</dd></div><div><dt>Design area</dt><dd data-design-area>${dimensions()}</dd></div></dl></section><div class="details-rule"></div><section class="export-details"><h3>Files</h3><dl><div><dt>PDF</dt><dd>${esc(format)} · vector text</dd></div><div><dt>PNG</dt><dd>${pixels.width} × ${pixels.height} px<br>${pixels.dpi} DPI</dd></div></dl></section><button class="button primary detail-download" data-download-project="${project.id}" data-current-page="${page.id}">${icon.download} Download page</button><button class="text-button" data-download-project="${project.id}">Download multiple pages</button></aside>
     </div><div class="sr-only" id="page-announcement" aria-live="polite" aria-atomic="true"></div>
     <dialog class="page-grid-dialog" id="pages-dialog" aria-labelledby="pages-title"><div class="dialog-heading"><div><span class="eyebrow">${esc(project.title)}</span><h2 id="pages-title">All pages</h2></div><button class="icon-button dialog-close" data-close-dialog aria-label="Close all pages">×</button></div><div class="overview-grid">${project.pages.map((p, i) => tile(p, i, true)).join('')}</div></dialog>
-    <dialog id="print-dialog" class="print-dialog" aria-labelledby="mobile-print-title"><div class="dialog-heading"><h2 id="mobile-print-title">Print settings</h2><button class="icon-button dialog-close" data-close-dialog aria-label="Close print settings">×</button></div><div class="settings-dialog-body">${marginControls('mobile-margin', mm)}<dl class="dimensions"><div><dt>Paper size</dt><dd>210 × 297 mm</dd></div><div><dt>Design area</dt><dd data-design-area>${dimensions()}</dd></div></dl><p class="settings-note">Your preview and downloads use the same margin.</p><button class="button primary" data-close-dialog>Done</button></div></dialog>
+    <dialog id="print-dialog" class="print-dialog" aria-labelledby="mobile-print-title"><div class="dialog-heading"><h2 id="mobile-print-title">Print settings</h2><button class="icon-button dialog-close" data-close-dialog aria-label="Close print settings">×</button></div><div class="settings-dialog-body">${marginControls('mobile-margin', mm, { project })}<dl class="dimensions"><div><dt>Paper size</dt><dd>${physicalSize(project)}</dd></div><div><dt>Design area</dt><dd data-design-area>${dimensions()}</dd></div></dl><p class="settings-note">Your preview and downloads use the same margin.</p><button class="button primary" data-close-dialog>Done</button></div></dialog>
     <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">Viewer controls</h2><button class="icon-button dialog-close" data-close-dialog aria-label="Close viewer controls">×</button></div><div class="help-body"><h3>Mouse & keyboard</h3><dl><div><dt>Zoom the poster</dt><dd>Ctrl / ⌘ + scroll</dd></div><div><dt>Pan when zoomed</dt><dd>Drag, or scroll</dd></div><div><dt>Change page</dt><dd>← / →</dd></div><div><dt>Zoom in / out</dt><dd>+ / −</dd></div><div><dt>Fit the page</dt><dd>0</dd></div><div><dt>Actual size</dt><dd>1</dd></div><div><dt>Full screen</dt><dd>F</dd></div></dl><h3>Touch</h3><p>Swipe horizontally to change pages when the poster fits. Pinch with two fingers to zoom, then drag to explore details. Double-tap to switch between Fit and detail.</p><p>Your zoom and position are remembered for each page.</p></div></dialog>
   </div>`;
   document.body.classList.add('viewer-open');
@@ -104,7 +107,9 @@ export function createViewer({ main, project, page: initialPage, margin: initial
     $('#preview-page-label').textContent = `${String(index + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')} · ${page.name}`;
     $('#detail-page-number').textContent = `PAGE ${String(index + 1).padStart(2, '0')}`;
     $('#detail-page-name').textContent = page.name;
-    $('#detail-description').textContent = index < 2 ? (index === 0 ? 'Final design · original toppings' : 'Final design · includes Saus mayo') : (page.hasPhoto ? 'Product images' : 'No product images');
+    $('#detail-description').textContent = project.id === 'bazaar-dec-2026'
+      ? (index < 2 ? (index === 0 ? 'Final design · original toppings' : 'Final design · includes Saus mayo') : (page.hasPhoto ? 'Product images' : 'No product images'))
+      : (page.description || project.description || 'Print design');
     $('#page-number').value = index + 1;
     $('#previous-page').disabled = index === 0;
     $('#next-page').disabled = index === count - 1;
@@ -118,7 +123,7 @@ export function createViewer({ main, project, page: initialPage, margin: initial
   }
   function workingSet() {
     const index = project.pages.indexOf(page);
-    const alternate = mm ? 0 : getPreviousMargin() || 4;
+    const alternate = mm ? 0 : normalizeMargin(getPreviousMargin?.(), marginConfig.defaultMm, project) || marginConfig.defaultMm;
     const neighbors = [page, project.pages[index + 1], project.pages[index - 1], project.pages[index + 2]].filter(Boolean);
     return [...new Set([preview(project, page, mm), preview(project, page, alternate), ...neighbors.slice(1).map(p => preview(project, p, mm)), ...(project.pages[index + 1] ? [preview(project, project.pages[index + 1], alternate)] : [])])].slice(0, previews.maxImages);
   }
@@ -159,8 +164,10 @@ export function createViewer({ main, project, page: initialPage, margin: initial
   }
   async function improveResolution() {
     // Keep the print-size image out of the working set until it is useful.
-    if (destroyed || controller.getView().scale <= 1.2 || (mm !== 0 && mm !== 4) || !hasPrebuiltPng(page.id)) return;
-    const url = versioned(assetUrl(project.id, page.id, mm, 'png'));
+    if (destroyed || controller.getView().scale <= 1.2 || (mm !== 0 && mm !== marginConfig.defaultMm) || !hasPrebuiltPng(page.id, project)) return;
+    const displayed = $('#poster-preview');
+    if (!displayed?.dataset.quality || pixels.width <= displayed.naturalWidth) return;
+    const url = versioned(assetUrl(project.id, page.id, mm, 'png', project));
     if (highResolutionKey === url) return;
     highResolutionKey = url;
     const request = token;
@@ -179,10 +186,10 @@ export function createViewer({ main, project, page: initialPage, margin: initial
     if (source !== 'thumbnail') revealTile();
   }
   function setMargin(value) {
-    const next = normalizeMargin(value);
+    const next = normalizeMargin(value, marginConfig.defaultMm, project);
     if (next === mm) return;
     mm = next;
-    updateMarginControls(mm, main);
+    updateMarginControls(mm, main, project);
     main.querySelectorAll('[data-design-area]').forEach(node => { node.textContent = dimensions(); });
     main.querySelectorAll('[data-viewer-thumb]').forEach(image => { const p = project.pages.find(p => p.id === image.dataset.viewerThumb); image.src = thumb(project, p, mm); });
     updatePreview();
@@ -194,7 +201,7 @@ export function createViewer({ main, project, page: initialPage, margin: initial
       else if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); }
     });
   });
-  bindMarginControls(main, onMargin, getPreviousMargin);
+  bindMarginControls(main, onMargin, getPreviousMargin, project);
   main.querySelectorAll('[data-page-button]').forEach(button => listen(button, 'click', () => onNavigate(project.pages.find(p => p.id === button.dataset.pageButton), { source: 'thumbnail' })));
   main.querySelectorAll('[data-grid-page]').forEach(button => listen(button, 'click', () => { $('#pages-dialog').close(); onNavigate(project.pages.find(p => p.id === button.dataset.gridPage), { source: 'grid' }); }));
   listen($('#open-page-grid'), 'click', () => openDialog('#pages-dialog'));

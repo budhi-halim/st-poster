@@ -1,4 +1,4 @@
-import { DEFAULT_MARGIN_MM, BUNDLE_MARGIN_VALUES, bundlePageIndex, hasPrebuiltPng, normalizeMargin, marginKey } from '../posters/margins.mjs';
+import { getMarginConfig, bundlePageIndex, hasPrebuiltPng, normalizeMargin, marginKey } from '../posters/margins.mjs';
 import { versioned } from './version.mjs';
 
 // Downloads come from the print artboards, never from a reduced-size preview.
@@ -20,31 +20,31 @@ export function marginBundleUrl(projectId, pageId) {
   return `exports/${encodeURIComponent(projectId)}/margins/${encodeURIComponent(pageId)}.pdf`;
 }
 
-export function marginBundlePageIndex(margin) {
-  const index = bundlePageIndex(margin);
-  if (index < 0) throw new Error('The 0 mm and 4 mm PDFs are direct files, not bundle pages.');
+export function marginBundlePageIndex(margin, project) {
+  const index = bundlePageIndex(margin, project);
+  if (index < 0) throw new Error(`The 0 mm and ${getMarginConfig(project).defaultMm} mm PDFs are direct files, not bundle pages.`);
   return index;
 }
 
 /** Raw export URL. Custom PDF URLs are source bundles, not single pages. */
-export function assetUrl(projectId, pageId, margin, extension) {
+export function assetUrl(projectId, pageId, margin, extension, project) {
   if (!['pdf', 'png'].includes(extension)) throw new TypeError('Choose PDF or PNG.');
-  const mm = normalizeMargin(margin);
-  if (mm !== 0 && mm !== DEFAULT_MARGIN_MM) {
+  const mm = normalizeMargin(margin, undefined, project);
+  if (mm !== 0 && mm !== getMarginConfig(project).defaultMm) {
     if (extension === 'png') throw new Error('Custom-margin PNGs must be rendered with getPageBytes().');
     return marginBundleUrl(projectId, pageId);
   }
-  return `exports/${encodeURIComponent(projectId)}/${marginKey(mm)}/${encodeURIComponent(pageId)}.${extension}`;
+  return `exports/${encodeURIComponent(projectId)}/${marginKey(mm, project)}/${encodeURIComponent(pageId)}.${extension}`;
 }
 
-const marginSuffix = margin => {
-  const mm = normalizeMargin(margin);
+const marginSuffix = (margin, project) => {
+  const mm = normalizeMargin(margin, undefined, project);
   return mm ? `${mm}mm-margin` : 'no-margin';
 };
 
 export function pageFilename(project, page, margin, extension) {
   const index = String(project.pages.findIndex(candidate => candidate.id === page.id) + 1).padStart(2, '0');
-  return `${safeFilename(project.title)}_${index}_${safeFilename(page.name)}_${marginSuffix(margin)}.${extension}`;
+  return `${safeFilename(project.title)}_${index}_${safeFilename(page.name)}_${marginSuffix(margin, project)}.${extension}`;
 }
 
 async function fetchBytes(url, signal) {
@@ -75,11 +75,11 @@ function pdfDocumentClass() {
   return PDFDocument;
 }
 
-export async function extractMarginPdf(bytes, margin, { PDFDocument = pdfDocumentClass(), signal } = {}) {
+export async function extractMarginPdf(bytes, margin, { PDFDocument = pdfDocumentClass(), signal, project } = {}) {
   checkAbort(signal);
-  const index = marginBundlePageIndex(margin);
+  const index = marginBundlePageIndex(margin, project);
   const source = await PDFDocument.load(bytes);
-  if (source.getPageCount() !== BUNDLE_MARGIN_VALUES.length) {
+  if (source.getPageCount() !== getMarginConfig(project).bundleValues.length) {
     throw new Error('This margin file is incomplete. Please reload after publishing finishes.');
   }
   checkAbort(signal);
@@ -87,7 +87,7 @@ export async function extractMarginPdf(bytes, margin, { PDFDocument = pdfDocumen
   const [page] = await output.copyPages(source, [index]);
   output.addPage(page);
   output.setAuthor('Sweet Times');
-  output.setSubject(`${normalizeMargin(margin)} mm margin per side`);
+  output.setSubject(`${normalizeMargin(margin, undefined, project)} mm margin per side`);
   const result = await output.save();
   checkAbort(signal);
   return result;
@@ -222,15 +222,15 @@ export async function renderPdfToPng(bytes, format, { signal } = {}) {
 
 /** Exact selected print page, at the requested margin and original export quality. */
 export async function getPageBytes(project, page, margin, format, { signal, onProgress = () => {} } = {}) {
-  const mm = normalizeMargin(margin);
+  const mm = normalizeMargin(margin, undefined, project);
   if (!['pdf', 'png'].includes(format)) throw new TypeError('Choose PDF or PNG.');
-  const directMargin = mm === 0 || mm === DEFAULT_MARGIN_MM;
-  if (directMargin && (format === 'pdf' || hasPrebuiltPng(page.id))) {
-    return fetchBytes(assetUrl(project.id, page.id, mm, format), signal);
+  const directMargin = mm === 0 || mm === getMarginConfig(project).defaultMm;
+  if (directMargin && (format === 'pdf' || hasPrebuiltPng(page.id, project))) {
+    return fetchBytes(assetUrl(project.id, page.id, mm, format, project), signal);
   }
   const pdf = directMargin
-    ? await fetchBytes(assetUrl(project.id, page.id, mm, 'pdf'), signal)
-    : await extractMarginPdf(await fetchBundle(marginBundleUrl(project.id, page.id), signal), mm, { signal });
+    ? await fetchBytes(assetUrl(project.id, page.id, mm, 'pdf', project), signal)
+    : await extractMarginPdf(await fetchBundle(marginBundleUrl(project.id, page.id), signal), mm, { signal, project });
   if (format === 'pdf') return pdf;
   onProgress(`Rendering ${page.name} at ${project.format.dpi || 300} DPI…`);
   return renderPdfToPng(pdf, project.format, { signal });
@@ -265,8 +265,8 @@ export async function downloadSelection({ project, selected, format, packaging, 
   const pages = orderedSelection(project, selected);
   if (!pages.length) throw new Error('Select at least one page.');
   if (!['pdf', 'png'].includes(format)) throw new TypeError('Choose PDF or PNG.');
-  const mm = normalizeMargin(margin);
-  const stem = `${safeFilename(project.title)}_${marginSuffix(mm)}`;
+  const mm = normalizeMargin(margin, undefined, project);
+  const stem = `${safeFilename(project.title)}_${marginSuffix(mm, project)}`;
   checkAbort(signal);
   if (pages.length === 1) {
     onProgress(`Preparing ${pages[0].name}…`);
@@ -275,9 +275,9 @@ export async function downloadSelection({ project, selected, format, packaging, 
     saveBlob(new Blob([data], { type: format === 'pdf' ? 'application/pdf' : 'image/png' }), pageFilename(project, pages[0], mm, format));
     return;
   }
-  if (format === 'pdf' && packaging === 'combined' && pages.length === project.pages.length && (mm === 0 || mm === DEFAULT_MARGIN_MM)) {
+  if (format === 'pdf' && packaging === 'combined' && pages.length === project.pages.length && (mm === 0 || mm === getMarginConfig(project).defaultMm)) {
     onProgress(`Preparing one PDF with ${pages.length} pages…`);
-    const data = await fetchBytes(`exports/${encodeURIComponent(project.id)}/${marginKey(mm)}/all.pdf`, signal);
+    const data = await fetchBytes(`exports/${encodeURIComponent(project.id)}/${marginKey(mm, project)}/all.pdf`, signal);
     checkAbort(signal);
     saveBlob(new Blob([data], { type: 'application/pdf' }), `${stem}_all-pages.pdf`);
     return;

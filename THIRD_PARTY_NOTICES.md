@@ -10,7 +10,7 @@ Exact installed JavaScript versions are pinned in `package-lock.json`. Font lice
 | --- | --- | --- | --- |
 | Outfit | `assets/fonts/outfit.woff2` | SIL Open Font License 1.1 | [Google Fonts / Outfit](https://github.com/google/fonts/tree/main/ofl/outfit) |
 | Fraunces | `assets/fonts/fraunces.woff2` | SIL Open Font License 1.1 | [Google Fonts / Fraunces](https://github.com/google/fonts/tree/main/ofl/fraunces) |
-| Cormorant Garamond | `assets/fonts/cormorant-garamond.woff2` | SIL Open Font License 1.1 | [Google Fonts / Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond) |
+| Cormorant Garamond | `assets/fonts/cormorant-garamond.woff2`, `assets/fonts/cormorant-garamond-italic.woff2` | SIL Open Font License 1.1 | [Google Fonts / Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond) |
 | Barlow Condensed | `assets/fonts/barlow-condensed.woff2` | SIL Open Font License 1.1 | [Google Fonts / Barlow Condensed](https://github.com/google/fonts/tree/main/ofl/barlowcondensed) |
 
 The full licenses are stored beside the fonts as `outfit-OFL.txt`, `fraunces-OFL.txt`, `cormorant-garamond-OFL.txt`, and `barlow-condensed-OFL.txt`. The font licenses apply to the font software. They do not grant permission to reuse Sweet Times' poster layouts, logos, mascots, or photographs. Preserve the font copyright statements, license text, and any reserved-font-name conditions when changing the fonts.
@@ -78,6 +78,8 @@ The QR graphic in `assets/icons/contact-qr.svg` encodes `https://stsweettimes.gi
 ## Generated artwork and food visuals
 
 The six decorative PNGs in `assets/art/` were generated for this project with the built-in image-generation tool. Full prompts are in [generated-art.json](docs/generated-art.json).
+
+The six Christmas tag backgrounds in `assets/christmas-tag/` were generated as text-free illustrations. The first uses the user's Christmas tag photograph as its botanical composition reference. Prompts, reference details, encoding settings, and output hashes are recorded in [generated-christmas-tag.json](docs/generated-christmas-tag.json). All tag wording is separately typeset; the italic Cormorant Garamond font is a Latin WOFF2 subset of the upstream italic variable font under the accompanying SIL Open Font License.
 
 The seven food PNGs in `assets/products/` were generated under the user's instruction to create missing menu imagery. The Parade Tempe, Tempeballen and Tempe-Kwa visuals use the approved menu descriptions. Chips and plain tempe use the original Sweet Times photographs above as appearance references. They are generated illustrations in a photographic style, not documentary photographs of finished Sweet Times servings. The same plain-tempe image is used for Reguler and GMO Free, without inventing a visible distinction.
 

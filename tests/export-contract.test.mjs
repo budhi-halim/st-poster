@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dimensions, safePath, validateProjects } from '../scripts/export-contract.mjs';
-import { DEFAULT_MARGIN_MM, MARGIN_VALUES, BUNDLE_MARGIN_VALUES, bundlePageIndex, marginKey, normalizeMargin } from '../posters/margins.mjs';
+import { dimensions, safePath, selectProjects, validateProjects } from '../scripts/export-contract.mjs';
+import { DEFAULT_MARGIN_MM, MARGIN_VALUES, BUNDLE_MARGIN_VALUES, getMarginConfig, hasPrebuiltPng, bundlePageIndex, marginKey, normalizeMargin } from '../posters/margins.mjs';
 
 const format = { widthMm: 210, heightMm: 297, marginMm: 4, dpi: 300 };
 const project = () => ({ id: 'bazaar-dec-2026', title: 'Bazaar Dec 2026', format, pages: [{ id: 'botanica', name: 'Botanica' }] });
@@ -90,4 +90,22 @@ test('margins are explicit per-side presets and old links resolve to the new def
   assert.equal(bundlePageIndex(4), -1);
   assert.equal(format.widthMm - 2 * DEFAULT_MARGIN_MM, 202);
   assert.equal(format.heightMm - 2 * DEFAULT_MARGIN_MM, 289);
+});
+
+test('small-format margin settings do not change the A4 defaults', () => {
+  const tag = { ...project(), id:'christmas-tag', format:{widthMm:50,heightMm:70,marginMm:2,dpi:300},
+    margins:{defaultMm:2,maxMm:3,validationMm:[0,1,3]}, prebuiltPngPages:'all' };
+  validateProjects([project(), tag]);
+  assert.deepEqual(getMarginConfig(tag), {defaultMm:2,maxMm:3,values:[0,1,2,3],bundleValues:[1,3],validationMm:[0,1,3]});
+  assert.equal(normalizeMargin('print', undefined, tag), 2);
+  assert.equal(normalizeMargin(9, undefined, tag), 3);
+  assert.equal(normalizeMargin('print'), 4);
+  assert.equal(marginKey(2, tag), 'print');
+  assert.equal(bundlePageIndex(1, tag), 0);
+  assert.equal(bundlePageIndex(3, tag), 1);
+  assert(hasPrebuiltPng('new-tag', tag));
+  assert.equal(dimensions(tag.format).width, 591);
+  assert.equal(dimensions(tag.format).height, 827);
+  assert.deepEqual(selectProjects([project(), tag], ['--project=christmas-tag']), [tag]);
+  assert.throws(() => selectProjects([project(), tag], ['--project=missing']), /Unknown project/);
 });

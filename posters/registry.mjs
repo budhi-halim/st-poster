@@ -1,6 +1,7 @@
 import { designsA } from './bazaar-dec-2026/designs-a.mjs';
 import { designsB } from './bazaar-dec-2026/designs-b.mjs';
 import { renderMaskotEvent, renderMaskotRevised, renderMaskotMayo } from './bazaar-dec-2026/maskot-event.mjs';
+import { christmasDesigns } from './christmas-tag/designs.mjs';
 
 const maskotVariants = [
   { id:'maskot-2', name:'Maskot — Sorotan', hasPhoto:false,
@@ -23,14 +24,29 @@ export const designs = [
   ...allDesigns.filter(design => !selectedIds.includes(design.id))
 ];
 // Page IDs are scoped to their project, so another collection can reuse a name.
-export const collections = new Map([['bazaar-dec-2026', designs]]);
+export const collections = new Map([['bazaar-dec-2026', designs], ['christmas-tag', christmasDesigns]]);
 export const projects = [{
+  id: 'christmas-tag',
+  title: 'Christmas Tag',
+  description: 'Enam desain tag Natal Sweet Times: satu rekreasi referensi dan lima pilihan baru.',
+  summary: 'Christmas gift tags · 5 × 7 cm · 6 desain',
+  created: '2026-12-01',
+  format: {name:'Gift tag', widthMm:50, heightMm:70, marginMm:2, dpi:300},
+  margins: {defaultMm:2, maxMm:3, validationMm:[0,1,3]},
+  prebuiltPngPages: 'all',
+  minTypePt: 7.5,
+  stylesheets: ['styles/christmas-tag.css'],
+  contentNote: 'Teks mengikuti referensi. Desain 1 merekreasikan referensi; desain 2–6 menawarkan komposisi Natal baru.',
+  assetNote: 'Ilustrasi dekoratif dibuat dengan AI. Tipografi dan simbol penyimpanan dirender terpisah agar tetap tajam saat dicetak.',
+  pages: christmasDesigns.map(({id,name,description,hasPhoto})=>({id,name,description,hasPhoto}))
+}, {
   id: 'bazaar-dec-2026',
   title: 'Bazaar Dec 2026',
   description: 'Menu Sweet Times untuk Bazaar Desember 2026.',
   summary: 'Menu Sweet Times · A4 · 13 desain',
   created: '2026-11-28',
   format: {widthMm:210, heightMm:297, marginMm:4, dpi:300},
+  stylesheets: ['styles/designs-a.css','styles/designs-b.css','styles/maskot-event.css','styles/maskot-layouts.css','styles/album-event.css'],
   contentNote: 'Halaman 1 adalah Maskot revisi. Halaman 2 adalah salinannya dengan tambahan Saus mayo. Sebelas desain lainnya digeser ke halaman 3–13 tanpa perubahan.',
   assetNote: 'Logo dan maskot asli Sweet Times. Ilustrasi dekoratif dibuat dengan AI. Visual makanan dibuat dengan AI dari deskripsi menu; keripik dan tempe menggunakan foto Sweet Times sebagai referensi.',
   pages: designs.map(({id, name, description, hasPhoto})=>({id,name,description,hasPhoto}))

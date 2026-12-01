@@ -6,20 +6,42 @@ import { spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { PDFDocument } from 'pdf-lib';
-import { DIST, ROOT, MODES, DIRECT_MODES, dimensions, exists, fileRecord, loadProjects, sourceFingerprint } from './export-contract.mjs';
-import { MARGIN_VALUES, BUNDLE_MARGIN_VALUES, bundlePageIndex, hasPrebuiltPng, marginKey, normalizeMargin } from '../posters/margins.mjs';
+import { DIST, ROOT, DIRECT_MODES, dimensions, exists, fileRecord, loadProjects, selectProjects, sourceFingerprint } from './export-contract.mjs';
+import { getMarginConfig, bundlePageIndex, hasPrebuiltPng, marginKey, normalizeMargin } from '../posters/margins.mjs';
+import { projectInputFingerprint, projectRenderFingerprint } from './project-fingerprint.mjs';
+import { renderPage } from '../posters/registry.mjs';
 
 const projects = await loadProjects();
+const args = process.argv.slice(2);
+const incremental = args.includes('--incremental');
+let selectedProjects = selectProjects(projects, args.filter(arg => arg !== '--incremental'));
 assert(await exists(path.join(DIST, 'poster.html')), 'Run npm run build:preview before exporting');
 const manifestPath = path.join(DIST, 'data/export-manifest.json');
+let previousManifest;
+if ((incremental || selectedProjects.length < projects.length) && await exists(manifestPath)) {
+  previousManifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+}
+const fingerprints = new Map();
+for (const project of projects) {
+  const inputSha256 = await projectInputFingerprint(project, ROOT, renderPage);
+  fingerprints.set(project.id, { inputSha256, renderSha256: await projectRenderFingerprint(inputSha256, ROOT) });
+}
+if (incremental) selectedProjects = selectedProjects.filter(project => previousManifest?.projects?.[project.id]?.renderSha256 !== fingerprints.get(project.id).renderSha256);
 // A failed run must never leave a manifest advertising an incomplete export set.
 await rm(manifestPath, { force: true });
 const manifest = {
-  version: 2,
+  version: 3,
   generatedAt: new Date().toISOString(),
   sourceSha256: await sourceFingerprint(),
   projects: {},
 };
+for (const project of projects.filter(project => !selectedProjects.includes(project))) {
+  const previous = previousManifest?.projects?.[project.id];
+  if (!previous) continue; // Project-targeted local QA may intentionally be partial.
+  assert.equal(previous.renderSha256, fingerprints.get(project.id).renderSha256, `${project.id}: print inputs changed; include this project in the rebuild`);
+  manifest.projects[project.id] = previous;
+  console.log(`Retained verified exports for ${project.id}; print inputs are unchanged.`);
+}
 
 let executablePath = process.env.POSTER_CHROMIUM_EXECUTABLE;
 if (!executablePath) {
@@ -29,19 +51,19 @@ if (!executablePath) {
     if (probe.status === 0) { executablePath = candidate; break; }
   }
 }
-if (!executablePath) throw new Error('Chromium is missing. Run: npx playwright install chromium');
-const browser = await chromium.launch({
+if (selectedProjects.length && !executablePath) throw new Error('Chromium is missing. Run: npx playwright install chromium');
+const browser = selectedProjects.length ? await chromium.launch({
   executablePath, headless: true,
   args: ['--allow-file-access-from-files', '--force-color-profile=srgb', '--no-sandbox'],
-});
-manifest.generator = { engine: 'Chromium', version: browser.version(), rasterDpi: 300 };
+}) : null;
+manifest.generator = browser ? { engine: 'Chromium', version: browser.version(), rasterDpi: 300 } : previousManifest?.generator;
 
 function checkClose(actual, expected, label, tolerance = 0.15) {
   assert(Math.abs(actual - expected) <= tolerance, `${label}: expected ${expected.toFixed(3)}, got ${actual.toFixed(3)}`);
 }
 
-async function inspect(page) {
-  return page.evaluate(() => {
+async function inspect(page, baseMinimumPt = 9.5) {
+  return page.evaluate(baseMinimumPt => {
     const sheet = document.querySelector('.sheet');
     const artwork = document.querySelector('.artwork');
     if (!sheet || !artwork) throw new Error('Poster requires .sheet and .artwork');
@@ -68,7 +90,7 @@ async function inspect(page) {
     while ((node = walker.nextNode())) {
       if (!node.textContent.trim() || !visible(node.parentElement) || ignored(node.parentElement)) continue;
       const style = getComputedStyle(node.parentElement);
-      let minimumPt = 9.5;
+      let minimumPt = baseMinimumPt;
       for (const [selector, floor] of typeFloors) {
         if (node.parentElement.closest(selector)) minimumPt = Math.max(minimumPt, floor);
       }
@@ -131,7 +153,7 @@ async function inspect(page) {
       failedFonts: [...document.fonts].filter(f => f.status === 'error').map(f => f.family),
       signature,
     };
-  });
+  }, baseMinimumPt);
 }
 
 async function ready(page, url, label) {
@@ -156,12 +178,21 @@ function normalizePdfPage(pdfPage, size, label) {
 }
 
 try {
-  for (const project of projects) {
+  for (const project of selectedProjects) {
     const size = dimensions(project.format);
-    const result = { title: project.title, format: project.format, pageOrder: project.pages.map(p => p.id), marginValues: MARGIN_VALUES, bundleMarginValues: BUNDLE_MARGIN_VALUES, marginBundles: {}, modes: {} };
+    const config = getMarginConfig(project);
+    for (const directory of ['exports', 'thumbnails', 'previews']) {
+      await rm(path.join(DIST, directory, project.id), { recursive: true, force: true });
+    }
+    const modes = config.values.map(value => marginKey(value, project));
+    const { inputSha256, renderSha256 } = fingerprints.get(project.id);
+    const result = { title: project.title, format: project.format, pageOrder: project.pages.map(p => p.id),
+      inputSha256, renderSha256,
+      marginValues: config.values, bundleMarginValues: config.bundleValues,
+      validatedMargins: config.validationMm, marginBundles: {}, modes: {} };
     manifest.projects[project.id] = result;
-    for (const mode of MODES) {
-      result.modes[mode] = { marginMm: normalizeMargin(mode), pages: {} };
+    for (const mode of modes) {
+      result.modes[mode] = { marginMm: normalizeMargin(mode, undefined, project), pages: {} };
       for (const directory of ['thumbnails', 'previews', ...(DIRECT_MODES.includes(mode) ? ['exports'] : [])]) {
         await mkdir(path.join(DIST, directory, project.id, mode), { recursive: true });
       }
@@ -169,7 +200,7 @@ try {
     await mkdir(path.join(DIST, 'exports', project.id, 'margins'), { recursive: true });
     const context = await browser.newContext({
       viewport: { width: 1280, height: Math.max(1200, Math.ceil(size.cssHeight) + 32) },
-      deviceScaleFactor: project.format.dpi / 96,
+      deviceScaleFactor: Math.max(project.format.dpi / 96, 1400 / size.cssWidth),
       colorScheme: 'light', reducedMotion: 'reduce', locale: 'id-ID', timezoneId: 'Asia/Jakarta',
       serviceWorkers: 'block',
     });
@@ -180,8 +211,8 @@ try {
     page.on('pageerror', error => pageErrors.push(error.message));
     page.on('requestfailed', request => pageErrors.push(`${request.url()}: ${request.failure()?.errorText}`));
     for (const design of project.pages) {
-      // One Chromium print shares fonts and source artwork across all nine custom
-      // margins. Separate 11-page bundles avoid 143 duplicate image-heavy PDFs.
+      // One Chromium print shares fonts and source artwork across the project's
+      // custom margins instead of duplicating image-heavy standalone PDFs.
       const url = pathToFileURL(path.join(DIST, 'poster.html'));
       url.search = new URLSearchParams({ project: project.id, page: design.id, margin: 'custom' }).toString();
       pageErrors = [];
@@ -193,26 +224,28 @@ try {
         displayHeaderFooter: false, margin: { top: 0, right: 0, bottom: 0, left: 0 },
       });
       const bundle = await PDFDocument.load(rawPdf);
-      assert.equal(bundle.getPageCount(), BUNDLE_MARGIN_VALUES.length, `${design.id}: wrong margin bundle page count`);
-      bundle.getPages().forEach((pdfPage, index) => normalizePdfPage(pdfPage, size, `${design.id}/${BUNDLE_MARGIN_VALUES[index]}mm`));
+      assert.equal(bundle.getPageCount(), config.bundleValues.length, `${design.id}: wrong margin bundle page count`);
+      bundle.getPages().forEach((pdfPage, index) => normalizePdfPage(pdfPage, size, `${design.id}/${config.bundleValues[index]}mm`));
       bundle.setTitle(`${project.title} - ${design.name} - Custom print margins`);
       bundle.setAuthor('Sweet Times');
-      bundle.setSubject(`Margins per side, in page order: ${BUNDLE_MARGIN_VALUES.join(', ')} mm.`);
+      bundle.setSubject(`Margins per side, in page order: ${config.bundleValues.join(', ')} mm.`);
       bundle.setProducer('Sweet Times Poster - HTML/CSS print pipeline');
       const bundlePath = `exports/${project.id}/margins/${design.id}.pdf`;
       await writeFile(path.join(DIST, bundlePath), await bundle.save());
-      result.marginBundles[design.id] = await fileRecord(DIST, bundlePath, { pageCount: BUNDLE_MARGIN_VALUES.length, marginValues: BUNDLE_MARGIN_VALUES });
-      console.log(`Bundled ${project.id}/${design.id}: ${(result.marginBundles[design.id].bytes / 1000000).toFixed(1)} MB, 9 vector pages`);
+      result.marginBundles[design.id] = await fileRecord(DIST, bundlePath, { pageCount: config.bundleValues.length, marginValues: config.bundleValues });
+      console.log(`Bundled ${project.id}/${design.id}: ${(result.marginBundles[design.id].bytes / 1000000).toFixed(1)} MB, ${config.bundleValues.length} vector pages`);
 
-      for (const marginMm of MARGIN_VALUES) {
-        const mode = marginKey(marginMm);
+      for (const marginMm of config.values) {
+        const mode = marginKey(marginMm, project);
         const label = `${project.id}/${mode}/${design.id}`;
         const modeResult = result.modes[mode];
         url.search = new URLSearchParams({ project: project.id, page: design.id, margin: mode }).toString();
         pageErrors = [];
         await ready(page, url.href, label);
         assert.equal(pageErrors.length, 0, `${label}: browser errors: ${pageErrors.join('; ')}`);
-        const wide = await inspect(page);
+        const shouldValidate = config.validationMm.includes(marginMm);
+        if (shouldValidate) {
+        const wide = await inspect(page, project.minTypePt ?? 9.5);
         checkClose(wide.sheet.width, size.cssWidth, `${label} sheet width`);
         checkClose(wide.sheet.height, size.cssHeight, `${label} sheet height`);
         assert.equal(wide.sheet.transform, 'none', `${label}: .sheet must not be scaled`);
@@ -227,13 +260,14 @@ try {
 
         await page.setViewportSize({ width: 390, height: 844 });
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
-        const narrow = await inspect(page);
+        const narrow = await inspect(page, project.minTypePt ?? 9.5);
         assert.deepEqual(narrow.signature, wide.signature, `${label}: layout changes with viewport width`);
         checkClose(narrow.sheet.width, wide.sheet.width, `${label} phone sheet width`, 0.02);
         checkClose(narrow.sheet.height, wide.sheet.height, `${label} phone sheet height`, 0.02);
         await page.setViewportSize({ width: 1280, height: Math.max(1200, Math.ceil(size.cssHeight) + 32) });
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
 
+        }
         const screenshot = await page.locator('.sheet').screenshot({ type: 'png', animations: 'disabled', scale: 'device' });
         const previewPath = `previews/${project.id}/${mode}/${design.id}.webp`;
         const thumbnailPath = `thumbnails/${project.id}/${mode}/${design.id}.webp`;
@@ -243,7 +277,7 @@ try {
         const thumbInfo = await sharp(path.join(DIST, thumbnailPath)).metadata();
         const records = {
           name: design.name,
-          pdf: { bundlePath, pageIndex: bundlePageIndex(marginMm), pageCount: 1, widthMm: project.format.widthMm, heightMm: project.format.heightMm },
+          pdf: { bundlePath, pageIndex: bundlePageIndex(marginMm, project), pageCount: 1, widthMm: project.format.widthMm, heightMm: project.format.heightMm },
           png: { derivedFrom: 'pdf', width: size.width, height: size.height, dpi: project.format.dpi },
           preview: await fileRecord(DIST, previewPath, { width: previewInfo.width, height: previewInfo.height }),
           thumbnail: await fileRecord(DIST, thumbnailPath, { width: thumbInfo.width, height: thumbInfo.height }),
@@ -262,7 +296,7 @@ try {
           pdf.setProducer('Sweet Times Poster - HTML/CSS print pipeline');
           await writeFile(path.join(DIST, pdfPath), await pdf.save());
           records.pdf = await fileRecord(DIST, pdfPath, { pageCount: 1, widthMm: project.format.widthMm, heightMm: project.format.heightMm });
-          if (hasPrebuiltPng(design.id)) {
+          if (hasPrebuiltPng(design.id, project)) {
             const raster = await sharp(screenshot)
               .resize(size.width, size.height, { fit: 'fill', kernel: 'lanczos3' })
               .withMetadata({ density: project.format.dpi })
@@ -272,7 +306,7 @@ try {
           }
         }
         modeResult.pages[design.id] = records;
-        console.log(`Verified ${label}: ${marginMm} mm per side, 1400px preview, vector PDF${DIRECT_MODES.includes(mode) && hasPrebuiltPng(design.id) ? ' + 300-DPI PNG' : ' + on-demand PNG'}`);
+        console.log(`${shouldValidate ? 'Verified' : 'Exported (layout checks skipped)'} ${label}: ${marginMm} mm per side, 1400px preview, vector PDF${DIRECT_MODES.includes(mode) && hasPrebuiltPng(design.id, project) ? ' + 300-DPI PNG' : ' + on-demand PNG'}`);
       }
     }
     // Common all-page downloads are also printed in one pass, allowing
@@ -285,7 +319,7 @@ try {
       const pdf = await PDFDocument.load(raw);
       assert.equal(pdf.getPageCount(), project.pages.length, `${project.id}/${mode}: wrong all-page count`);
       pdf.getPages().forEach((pdfPage, index) => normalizePdfPage(pdfPage, size, `${project.id}/${mode}/all/${index}`));
-      pdf.setTitle(`${project.title} - ${normalizeMargin(mode)} mm margins per side`);
+      pdf.setTitle(`${project.title} - ${normalizeMargin(mode, undefined, project)} mm margins per side`);
       pdf.setAuthor('Sweet Times');
       const combinedPath = `exports/${project.id}/${mode}/all.pdf`;
       await writeFile(path.join(DIST, combinedPath), await pdf.save());
@@ -295,9 +329,12 @@ try {
     await context.close();
   }
   assert.equal(await sourceFingerprint(), manifest.sourceSha256, 'Site inputs changed during export. Rebuild after edits finish.');
+  // Registry order governs the manifest, including projects retained from cache.
+  manifest.projects = Object.fromEntries(projects.filter(project => manifest.projects[project.id]).map(project => [project.id, manifest.projects[project.id]]));
+  manifest.partial = Object.keys(manifest.projects).length !== projects.length;
   await mkdir(path.dirname(manifestPath), { recursive: true });
   await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
-  console.log(`Saved export manifest for ${projects.length} project(s).`);
+  console.log(`Saved export manifest for ${Object.keys(manifest.projects).length} project(s)${manifest.partial ? ' (partial local build)' : ''}.`);
 } finally {
-  await browser.close();
+  await browser?.close();
 }

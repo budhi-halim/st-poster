@@ -1,21 +1,36 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ROOT, DIST, exists, sourceFingerprint } from './export-contract.mjs';
+import { ROOT, DIST, exists, loadProjects, sourceFingerprint } from './export-contract.mjs';
 import { vendorLibraries } from './vendor.mjs';
 import { validateStaticAssets } from './validate-static.mjs';
+import { hydrateExports } from './reuse-exports.mjs';
+import { renderPage } from '../posters/registry.mjs';
 
-const preview = process.argv.includes('--preview');
-const allowedArguments = new Set(['--preview']);
-for (const argument of process.argv.slice(2)) {
-  if (!allowedArguments.has(argument)) throw new Error(`Unknown argument: ${argument}`);
+const args = process.argv.slice(2);
+const preview = args.includes('--preview');
+const projectArgs = args.filter(arg => arg.startsWith('--project='));
+const reuseUrl = args.find(arg => arg.startsWith('--reuse-url='))?.slice('--reuse-url='.length);
+const reuseBaseline = args.find(arg => arg.startsWith('--reuse-baseline='))?.slice('--reuse-baseline='.length);
+for (const argument of args) {
+  if (argument !== '--preview' && !/^--(?:project|reuse-url|reuse-baseline)=.+/.test(argument)) throw new Error(`Unknown argument: ${argument}`);
 }
+if (preview && reuseUrl) throw new Error('Use --preview for a local source copy, or --reuse-url for a complete cached build');
 
 await vendorLibraries();
 // Preview builds retain completed exports. A production build starts clean so it
 // cannot silently publish obsolete files after a page is renamed or removed.
-if (!preview) await rm(DIST, { recursive: true, force: true });
+if (!preview && !reuseUrl && !projectArgs.length) await rm(DIST, { recursive: true, force: true });
 await mkdir(DIST, { recursive: true });
+// Keep generated downloads for targeted/cached builds, but remove stale source.
+if (!preview && (reuseUrl || projectArgs.length)) {
+  for (const entry of await readdir(DIST, { withFileTypes: true })) {
+    if (['exports', 'thumbnails', 'previews'].includes(entry.name)) continue;
+    if (entry.name === 'data') {
+      for (const item of await readdir(path.join(DIST, 'data'))) if (item !== 'export-manifest.json') await rm(path.join(DIST, 'data', item), { recursive: true, force: true });
+    } else await rm(path.join(DIST, entry.name), { recursive: true, force: true });
+  }
+}
 
 const directories = new Set(['app', 'assets', 'styles', 'src', 'posters', 'data', 'vendor', 'docs']);
 const rootExtensions = /\.(?:html|css|m?js|svg|ico|webmanifest)$/i;
@@ -52,9 +67,12 @@ await validateStaticAssets({ allowMissingExports: true });
 if (preview) {
   console.log(`Static preview copied to ${DIST}. Existing exports were retained.`);
 } else {
+  if (reuseUrl) await hydrateExports({ url: reuseUrl, baseline: reuseBaseline, projects: await loadProjects(), renderPage });
   for (const script of ['export-posters.mjs', 'validate-exports.mjs']) {
-    const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts', script)], { stdio: 'inherit' });
+    const extra = script === 'export-posters.mjs' ? [...projectArgs, ...(reuseUrl ? ['--incremental'] : [])] : projectArgs;
+    const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts', script), ...extra], { stdio: 'inherit' });
     if (result.status !== 0) process.exit(result.status || 1);
   }
-  console.log(`Complete, validated site: ${DIST}`);
+  const manifest = JSON.parse(await readFile(path.join(DIST, 'data/export-manifest.json'), 'utf8'));
+  console.log(`${manifest.partial ? 'Validated selected projects (partial site)' : 'Complete, validated site'}: ${DIST}`);
 }

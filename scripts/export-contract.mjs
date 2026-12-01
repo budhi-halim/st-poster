@@ -3,11 +3,11 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { MARGIN_VALUES, marginKey } from '../posters/margins.mjs';
+import { MARGIN_VALUES, getMarginConfig, marginKey } from '../posters/margins.mjs';
 
 export const ROOT = fileURLToPath(new URL('../', import.meta.url));
 export const DIST = path.join(ROOT, 'dist');
-export const MODES = Object.freeze(MARGIN_VALUES.map(marginKey));
+export const MODES = Object.freeze(MARGIN_VALUES.map(value => marginKey(value)));
 export const DIRECT_MODES = Object.freeze(['none', 'print']);
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -36,6 +36,14 @@ export function validateProjects(projects) {
     ids.add(project.id);
     assert(typeof project.title === 'string' && project.title.trim(), 'Project title is required');
     dimensions(project.format);
+    const margins = getMarginConfig(project);
+    assert.equal(project.format.marginMm, margins.defaultMm, `${project.id}: format and default margin differ`);
+    assert(margins.maxMm * 2 < Math.min(project.format.widthMm, project.format.heightMm), `${project.id}: maximum margin consumes the page`);
+    assert(Array.isArray(project.margins?.validationMm ?? margins.values), `${project.id}: validationMm must be an array`);
+    assert(margins.validationMm.length && margins.validationMm.every(value => margins.values.includes(value)), `${project.id}: invalid validation margins`);
+    assert(new Set(margins.validationMm).size === margins.validationMm.length, `${project.id}: duplicate validation margins`);
+    if (project.minTypePt !== undefined) assert(Number.isFinite(project.minTypePt) && project.minTypePt > 0, `${project.id}: invalid minimum type size`);
+    if (project.stylesheets !== undefined) assert(Array.isArray(project.stylesheets) && project.stylesheets.every(value => typeof value === 'string' && /^styles\/[a-z0-9-]+\.css$/.test(value)), `${project.id}: invalid print stylesheets`);
     assert(Array.isArray(project.pages) && project.pages.length, `${project.id} needs pages`);
     const pages = new Set();
     for (const page of project.pages) {
@@ -46,6 +54,17 @@ export function validateProjects(projects) {
     }
   }
   return projects;
+}
+
+export function selectProjects(projects, args = []) {
+  const selected = new Set();
+  for (const argument of args) {
+    assert(argument.startsWith('--project='), `Unknown export argument: ${argument}`);
+    const id = argument.slice('--project='.length);
+    assert(projects.some(project => project.id === id), `Unknown project: ${id}`);
+    selected.add(id);
+  }
+  return selected.size ? projects.filter(project => selected.has(project.id)) : projects;
 }
 
 export async function loadProjects() {

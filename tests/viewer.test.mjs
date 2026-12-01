@@ -72,13 +72,13 @@ const { createViewer } = await import(process.env.ST_TEST_BUILT_VIEWER ? '../dis
 
 const projectFor = id => ({ id, title: 'Viewer regression', format: { name: 'A4', widthMm: 210, heightMm: 297, marginMm: 4, dpi: 300 },
   pages: [{ id: 'maskot', name: 'Maskot' }, { id: 'maskot-mayo', name: 'Maskot — Mayo' }, { id: 'album', name: 'Album' }] });
-function mount(id) {
+function mount(id, overrides = {}) {
   document.body.innerHTML = '<main id="main"></main>';
-  const main = document.querySelector('main'), project = projectFor(id);
+  const main = document.querySelector('main'), project = { ...projectFor(id), ...overrides };
   let viewer;
-  viewer = createViewer({ main, project, page: project.pages[0], margin: 4,
+  viewer = createViewer({ main, project, page: project.pages[0], margin: overrides.margins ? undefined : 4,
     onNavigate: (page, options) => viewer.setPage(page, options), onMargin: mm => viewer.setMargin(mm),
-    onNotice() {}, getPreviousMargin: () => 4 });
+    onNotice() {}, getPreviousMargin: () => project.margins?.defaultMm ?? 4 });
   return { viewer, project, main };
 }
 async function settle() {
@@ -153,6 +153,32 @@ test('an old preview resolving late cannot replace the newly selected page', asy
     pending.splice(0).forEach(item => item.finish()); await settle();
     assert(main.querySelector('#poster-preview').src.includes('/maskot-mayo.webp'));
     assert(main.querySelector('#poster-preview').alt.includes('Maskot — Mayo'));
+  } finally { await close(viewer); }
+});
+
+test('small-format projects use their own margins, dimensions, previews, and design descriptions', async () => {
+  const { viewer, main } = mount('test-christmas-tag', {
+    description: 'Christmas gift tags',
+    format: { widthMm: 50, heightMm: 70, marginMm: 2, dpi: 300 },
+    margins: { defaultMm: 2, maxMm: 3, validationMm: [0, 1, 3] },
+    prebuiltPngPages: 'all',
+  });
+  try {
+    await settle();
+    assert([...main.querySelectorAll('[data-margin-number]')].every(input => input.value === '2' && input.max === '3'));
+    assert.deepEqual([...main.querySelectorAll('[data-design-area]')].map(node => node.textContent), ['46 × 66 mm', '46 × 66 mm']);
+    assert(main.querySelector('#print-dialog').textContent.includes('50 × 70 mm'));
+    assert(main.querySelector('.export-details').textContent.includes('591 × 827 px'));
+    assert(!main.querySelector('.design-details').textContent.includes('A4'));
+    assert.equal(main.querySelector('#detail-description').textContent, 'Christmas gift tags');
+    assert(main.querySelector('#poster-preview').src.includes('/print/'));
+    const thumb = main.querySelector('[data-viewer-thumb]');
+    assert.equal(thumb.getAttribute('width'), '50');
+    assert.equal(thumb.getAttribute('height'), '70');
+    viewer.setMargin(10); await settle();
+    assert([...main.querySelectorAll('[data-margin-number]')].every(input => input.value === '3'));
+    assert.deepEqual([...main.querySelectorAll('[data-design-area]')].map(node => node.textContent), ['44 × 64 mm', '44 × 64 mm']);
+    assert(main.querySelector('#poster-preview').src.includes('/m3/'));
   } finally { await close(viewer); }
 });
 

@@ -35,7 +35,9 @@ export async function validateStaticAssets({ allowMissingExports = false } = {})
       } else if (item.name.endsWith('.css')) {
         references = [...text.matchAll(/url\(\s*["']?([^"')\s]+)["']?\s*\)/g)].map(match => match[1]);
       } else {
-        references = [...text.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)["']([^"']+)["']/g)].map(match => match[1]);
+        // `from` requires whitespace in an import declaration. Without it,
+        // poster copy such as 'are crafted from' is mistaken for a module URL.
+        references = [...text.matchAll(/(?:\bfrom\s+|\bimport\s*\(\s*|\bimport\s+)["']([^"'\r\n]+)["']/g)].map(match => match[1]);
       }
       for (const reference of references) await checkReference(source, reference);
     }
