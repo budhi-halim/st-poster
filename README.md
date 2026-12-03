@@ -2,7 +2,7 @@
 
 The HTML/CSS source and view-only gallery for Sweet Times posters. All future Sweet Times poster projects belong here. Designs remain editable as code, and downloads are generated at fixed print dimensions independently of the viewer's screen or zoom.
 
-**Projects:** Christmas Tag · 6 gift tags at 5 × 7 cm; Bazaar Dec 2026 · 13 A4 menu designs.
+**Projects:** Christmas Tag · 9 gift tags at 5 × 7 cm; Bazaar Dec 2026 · 13 A4 menu designs.
 
 [Gallery address](https://budhi-halim.github.io/st-poster/) · [Authoring guide](docs/authoring.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -27,7 +27,9 @@ For the current A4 collection, PNG downloads are **2480 × 3508 px at 300 DPI** 
 
 ## Christmas Tag
 
-The six designs are **Botanical Reference, Wreath Seal, Nordic Stars, Holly Arch, Ribbon Corner, and Midnight Star**. The first recreates the supplied reference's botanical frame, cream paper, green serif lettering, gold accents, and open upper area. The other five use distinct restrained Christmas compositions. All six preserve the same supplied wording and punctuation, including the italic closing **Enjoy your Sweet Times** without a final period.
+The page order is **Holly Arch — Logo A, Holly Arch — Logo B, Holly Arch — Logo C, Holly Arch — Logo D, Botanical Reference, Wreath Seal, Nordic Stars, Ribbon Corner, and Midnight Star**. The selected original design 4, Holly Arch, moves to page 1 with four logo options. Only the centered Sweet Times logo changes in size and vertical position; its existing artwork, text, and layout remain unchanged. The other five original designs remain unchanged on pages 5–9. All nine pages preserve the supplied wording and punctuation, including the italic closing **Enjoy your Sweet Times** without a final period.
+
+Logo A and B use visible logo widths of **20 mm** and **24 mm**, centered at **18.5%** of the artwork height. Logo C and D use those same widths at **21.5%**. Each uses the unchanged original `assets/brand/logo.png`; its CSS wrapper excludes transparent outer padding so the visible logo is centered horizontally.
 
 The tag PDFs are exactly **50 × 70 mm**. PNG downloads are **591 × 827 px at 300 DPI**. Every design has all four margin variants; layout and visual checks use **0, 1, and 3 mm** as requested by the owner. The **2 mm** default is exported without a separate layout check. Custom-margin PDF bundles contain **1 and 3 mm**, in that order. Each design has direct PNG and PDF downloads at 0 and 2 mm; the remaining PNGs are rendered from their selected PDF page.
 

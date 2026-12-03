@@ -8,7 +8,7 @@ A project is a named collection; a page is one downloadable composition within i
 
 The current page order is **Maskot, Maskot — Mayo, Maskot — Sorotan, Maskot — Kartu, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. The new page uses a unique stable ID; existing page IDs remain untouched.
 
-**Christmas Tag** is a separate six-page project at **50 × 70 mm**. Its order is **Botanical Reference, Wreath Seal, Nordic Stars, Holly Arch, Ribbon Corner, Midnight Star**. Its margins are **0–3 mm per side**, with **2 mm** as the default nonzero margin. The owner's requested layout/visual checks are **0, 1, 3 mm**; generate 2 mm exports but omit a separate 2 mm layout check. This does not change the Bazaar project's thirteen designs or its A4 settings.
+**Christmas Tag** is a separate nine-page project at **50 × 70 mm**. Its order is **Holly Arch — Logo A, Holly Arch — Logo B, Holly Arch — Logo C, Holly Arch — Logo D, Botanical Reference, Wreath Seal, Nordic Stars, Ribbon Corner, Midnight Star**. Original design 4, Holly Arch, moves to page 1 with three additional logo variants; the other five originals retain their content and relative order on pages 5–9. Its margins are **0–3 mm per side**, with **2 mm** as the default nonzero margin. The owner's requested layout/visual checks are **0, 1, 3 mm**; generate 2 mm exports but omit a separate 2 mm layout check. This does not change the Bazaar project's thirteen designs or its A4 settings.
 
 The landing page must list projects only. It may feature the newest project, with other project cards below. Do not place individual page/design tiles, design filters, or a page gallery on the landing page. Individual pages belong inside their project viewer.
 
@@ -106,7 +106,7 @@ Decorative art may be intentionally clipped at the artwork boundary. In print-ma
 
 ## Christmas Tag copy and artwork
 
-Preserve this wording and punctuation in all six designs:
+Preserve this wording and punctuation in all nine pages:
 
 > The Christmas wreath and stars are crafted from Sweet Times fresh tempeh.
 >
@@ -115,9 +115,18 @@ Preserve this wording and punctuation in all six designs:
 >
 > Enjoy your Sweet Times
 
-The closing has no final period. Do not add a Christmas greeting, date, logo, menu information, or extra slogan. The first design follows the supplied reference closely; the other five vary framing, alignment, typography, and ornament while remaining uncluttered. The large open upper area of the reference is intentional.
+The closing has no final period. Do not add a Christmas greeting, date, menu information, or extra slogan. The owner's later request authorizes adding the Sweet Times logo only to the selected Holly Arch design and its variants. Preserve every existing artwork, text, and layout position; only the added logo's size and vertical position vary. The other five original designs receive no logo or layout changes. Botanical Reference retains its close recreation of the supplied reference, including its intentional open upper area.
 
-`posters/christmas-tag/designs.mjs` contains the shared copy and live typography. `styles/christmas-tag.css` scopes the six compositions. Text remains at 7.9–9.7 pt; the small-format validation floor is 7.5 pt. The serif is Cormorant Garamond, with a separately loaded real italic face for the closing. Nordic Stars uses Outfit for its main paragraph. Storage symbols are vector paths. Decorative backgrounds are separate 1000 × 1400 px illustrations, documented in `generated-christmas-tag.json`.
+Holly Arch — Logo A keeps the stable page ID `holly-arch`; B, C, and D use `holly-arch-logo-b`, `holly-arch-logo-c`, and `holly-arch-logo-d`. All four reuse `assets/christmas-tag/holly-arch.jpg` and the unchanged `assets/brand/logo.png`. A CSS wrapper excludes only the logo's transparent outer padding, centers its visible artwork horizontally, and preserves its aspect ratio. The logo settings are:
+
+| Variant | Visible width | Vertical center within artwork |
+| --- | --- | --- |
+| Logo A | 20 mm | 18.5% |
+| Logo B | 24 mm | 18.5% |
+| Logo C | 20 mm | 21.5% |
+| Logo D | 24 mm | 21.5% |
+
+`posters/christmas-tag/designs.mjs` contains the shared copy, live typography, and logo variants. `styles/christmas-tag.css` scopes the six original compositions and the added Holly Arch logo. Text remains at 7.9–9.7 pt; the small-format validation floor is 7.5 pt. The serif is Cormorant Garamond, with a separately loaded real italic face for the closing. Nordic Stars uses Outfit for its main paragraph. Storage symbols are vector paths. The six unchanged decorative backgrounds are separate 1000 × 1400 px illustrations, documented in `generated-christmas-tag.json`.
 
 Keep the reference's long storage line clear of the edge berries. Its lower text positions depend smoothly on the artwork's container width as the margin changes. No composition uses viewport units or viewer zoom to choose its layout.
 
@@ -272,7 +281,7 @@ The build renders each project's supported margins from the original HTML/CSS ar
 
 The thirteen-page collection produces **143 margin variants**. The 0 and 4 mm PDFs retain their direct file URLs. A separate nine-page PDF bundle for each design stores the custom margins in ascending order: **1, 2, 3, 5, 6, 7, 8, 9, 10 mm**. Use `BUNDLE_MARGIN_VALUES` and `bundlePageIndex()`; the PDF page index is not the margin value. The download module extracts the requested page, preserving exact physical dimensions and vector content. Printing all margins in one browser operation shares embedded fonts and images, keeping the site within its hosting budget without reducing artwork quality. The `none` and `print` per-page PDFs, final-design PNGs, and all-page PDFs retain their stable URLs.
 
-For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. Christmas Tag provides 24 variants: six designs × four margins, exact 50 × 70 mm PDFs, and 591 × 827 px PNGs at 300 DPI. Its custom bundles contain only 1 and 3 mm. Use `getMarginConfig(project).bundleValues` and `bundlePageIndex(value, project)` for project-specific extraction.
+For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. Christmas Tag provides 36 variants: nine pages × four margins, exact 50 × 70 mm PDFs, and 591 × 827 px PNGs at 300 DPI. Its custom bundles contain only 1 and 3 mm. Use `getMarginConfig(project).bundleValues` and `bundlePageIndex(value, project)` for project-specific extraction.
 
 Export manifest version 3 records direct files, preview files, bundle paths, custom page indices, validated margin values, and project input/render fingerprints. Downloaded PNGs carry their DPI in a PNG `pHYs` chunk. Downloads and ZIP archives always use the print resources, never the displayed preview, a scaled iframe, or a canvas sized from the user's screen.
 

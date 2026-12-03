@@ -28,15 +28,15 @@ export const collections = new Map([['bazaar-dec-2026', designs], ['christmas-ta
 export const projects = [{
   id: 'christmas-tag',
   title: 'Christmas Tag',
-  description: 'Enam desain tag Natal Sweet Times: satu rekreasi referensi dan lima pilihan baru.',
-  summary: 'Christmas gift tags · 5 × 7 cm · 6 desain',
+  description: 'Empat variasi logo Holly Arch di awal, diikuti lima desain tag Natal lainnya.',
+  summary: 'Christmas gift tags · 5 × 7 cm · 9 halaman',
   created: '2026-12-01',
   format: {name:'Gift tag', widthMm:50, heightMm:70, marginMm:2, dpi:300},
   margins: {defaultMm:2, maxMm:3, validationMm:[0,1,3]},
   prebuiltPngPages: 'all',
   minTypePt: 7.5,
   stylesheets: ['styles/christmas-tag.css'],
-  contentNote: 'Teks mengikuti referensi. Desain 1 merekreasikan referensi; desain 2–6 menawarkan komposisi Natal baru.',
+  contentNote: 'Halaman 1–4 adalah Holly Arch (semula desain 4) dengan variasi ukuran dan posisi logo Sweet Times. Teks dan komposisi tetap. Lima desain lainnya berada di halaman 5–9 tanpa perubahan.',
   assetNote: 'Ilustrasi dekoratif dibuat dengan AI. Tipografi dan simbol penyimpanan dirender terpisah agar tetap tajam saat dicetak.',
   pages: christmasDesigns.map(({id,name,description,hasPhoto})=>({id,name,description,hasPhoto}))
 }, {

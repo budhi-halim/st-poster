@@ -114,3 +114,30 @@
 .ct-midnight-star .ct-divider { top: 59%; left: 27%; width: 46%; }
 .ct-midnight-star .ct-care { top: 68%; }
 .ct-midnight-star .ct-closing { top: 84%; color: #ead2a0; }
+
+/* Logo-only additions to the selected Holly Arch. The original composition
+   above is untouched. Width is the visible logo width, fixed in print mm;
+   its centre stays on the artwork's horizontal midpoint at every margin. */
+.ct-holly-arch .ct-logo {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: var(--ct-logo-y);
+  width: var(--ct-logo-width);
+  aspect-ratio: 1775 / 1111;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  pointer-events: none;
+}
+/* The original 2048 × 1228 PNG has visible bounds x=97..1872, y=65..1176.
+   Clip only its transparent padding so the logo itself, not the file canvas,
+   is centred. No pixels, colours, or proportions of the logo are altered. */
+.ct-holly-arch .ct-logo img {
+  position: absolute;
+  display: block;
+  left: calc(-97 / 1775 * 100%);
+  top: calc(-65 / 1111 * 100%);
+  width: calc(2048 / 1775 * 100%);
+  height: calc(1228 / 1111 * 100%);
+  max-width: none;
+}

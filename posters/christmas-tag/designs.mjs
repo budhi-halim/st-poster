@@ -1,4 +1,4 @@
-// The user's reference copy is deliberately unchanged across all six tags.
+// The user's reference copy is deliberately unchanged across every tag.
 export const christmasCopy = Object.freeze({
   main: 'The Christmas wreath and stars are crafted from Sweet Times fresh tempeh.',
   refrigeration: 'Keep refrigerated.',
@@ -46,6 +46,19 @@ function renderTag(id, lines = 'standard') {
 }
 
 export const christmasDesigns = [
+  // Original design 4 comes first. Each variation adds only an absolutely
+  // positioned logo to the identical Holly Arch markup and background.
+  ...[
+    { id: 'holly-arch', label: 'A', widthMm: 20, centerY: 18.5, position: 'atas' },
+    { id: 'holly-arch-logo-b', label: 'B', widthMm: 24, centerY: 18.5, position: 'atas' },
+    { id: 'holly-arch-logo-c', label: 'C', widthMm: 20, centerY: 21.5, position: 'bawah' },
+    { id: 'holly-arch-logo-d', label: 'D', widthMm: 24, centerY: 21.5, position: 'bawah' }
+  ].map(({ id, label, widthMm, centerY, position }) => ({
+    id, name: `Holly Arch — Logo ${label}`, hasPhoto: false,
+    description: `Logo Sweet Times ${widthMm} mm, posisi ${position}, rata tengah. Komposisi Holly Arch tetap.`,
+    render: () => renderTag('holly-arch').replace('</article>',
+      `<span class="ct-logo" style="--ct-logo-width:${widthMm}mm;--ct-logo-y:${centerY}%"><img src="assets/brand/logo.png" width="2048" height="1228" alt="Sweet Times" decoding="sync"></span></article>`)
+  })),
   {
     id: 'reference-botanical', name: 'Botanical Reference', hasPhoto: false,
     description: 'Rekreasi referensi: dedaunan di tepi, kertas krem, huruf hijau dan aksen emas.',
@@ -60,11 +73,6 @@ export const christmasDesigns = [
     id: 'nordic-stars', name: 'Nordic Stars', hasPhoto: false,
     description: 'Bintang gantung emas dengan teks rata kiri dan aksen pinus kecil.',
     render: () => renderTag('nordic-stars')
-  },
-  {
-    id: 'holly-arch', name: 'Holly Arch', hasPhoto: false,
-    description: 'Garis lengkung emas yang tipis, tipografi simetris, dan holly di kaki bingkai.',
-    render: () => renderTag('holly-arch')
   },
   {
     id: 'ribbon-corner', name: 'Ribbon Corner', hasPhoto: false,

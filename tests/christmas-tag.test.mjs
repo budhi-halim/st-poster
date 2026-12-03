@@ -5,11 +5,13 @@ import { getProject, renderPage } from '../posters/registry.mjs';
 import { getMarginConfig, marginKey, bundlePageIndex } from '../posters/margins.mjs';
 import { dimensions, validateProjects } from '../scripts/export-contract.mjs';
 
-test('Christmas Tag has six distinct designs and preserves the exact supplied wording', () => {
+test('Christmas Tag puts four Holly Arch logo variations first and preserves the exact supplied wording', () => {
   const project = getProject('christmas-tag');
   assert.equal(project.title, 'Christmas Tag');
-  assert.equal(project.pages.length, 6);
-  assert.equal(project.pages[0].id, 'reference-botanical');
+  assert.deepEqual(project.pages.map(page => page.id), [
+    'holly-arch', 'holly-arch-logo-b', 'holly-arch-logo-c', 'holly-arch-logo-d',
+    'reference-botanical', 'wreath-seal', 'nordic-stars', 'ribbon-corner', 'midnight-star'
+  ]);
   validateProjects([project]);
   const window = new Window();
   const artworkSources = new Set();
