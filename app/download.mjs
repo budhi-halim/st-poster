@@ -7,6 +7,11 @@ let pdfRenderer;
 const cancelled = () => new DOMException('Cancelled', 'AbortError');
 const checkAbort = signal => { if (signal?.aborted) throw cancelled(); };
 const yieldTask = () => new Promise(resolve => setTimeout(resolve, 0));
+const bundlesAllMargins = project => project?.pdfPackaging === 'all-margins';
+const storedMarginValues = project => {
+  const config = getMarginConfig(project);
+  return bundlesAllMargins(project) ? config.values : config.bundleValues;
+};
 
 export function safeFilename(text) {
   return String(text).normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');
@@ -21,17 +26,19 @@ export function marginBundleUrl(projectId, pageId) {
 }
 
 export function marginBundlePageIndex(margin, project) {
-  const index = bundlePageIndex(margin, project);
+  const index = bundlesAllMargins(project)
+    ? storedMarginValues(project).indexOf(normalizeMargin(margin, undefined, project))
+    : bundlePageIndex(margin, project);
   if (index < 0) throw new Error(`The 0 mm and ${getMarginConfig(project).defaultMm} mm PDFs are direct files, not bundle pages.`);
   return index;
 }
 
-/** Raw export URL. Custom PDF URLs are source bundles, not single pages. */
+/** Raw export URL. Bundled PDF URLs are source documents, not single pages. */
 export function assetUrl(projectId, pageId, margin, extension, project) {
   if (!['pdf', 'png'].includes(extension)) throw new TypeError('Choose PDF or PNG.');
   const mm = normalizeMargin(margin, undefined, project);
-  if (mm !== 0 && mm !== getMarginConfig(project).defaultMm) {
-    if (extension === 'png') throw new Error('Custom-margin PNGs must be rendered with getPageBytes().');
+  if (bundlesAllMargins(project) || (mm !== 0 && mm !== getMarginConfig(project).defaultMm)) {
+    if (extension === 'png') throw new Error('Bundled-margin PNGs must be rendered with getPageBytes().');
     return marginBundleUrl(projectId, pageId);
   }
   return `exports/${encodeURIComponent(projectId)}/${marginKey(mm, project)}/${encodeURIComponent(pageId)}.${extension}`;
@@ -79,7 +86,7 @@ export async function extractMarginPdf(bytes, margin, { PDFDocument = pdfDocumen
   checkAbort(signal);
   const index = marginBundlePageIndex(margin, project);
   const source = await PDFDocument.load(bytes);
-  if (source.getPageCount() !== getMarginConfig(project).bundleValues.length) {
+  if (source.getPageCount() !== storedMarginValues(project).length) {
     throw new Error('This margin file is incomplete. Please reload after publishing finishes.');
   }
   checkAbort(signal);
@@ -224,7 +231,7 @@ export async function renderPdfToPng(bytes, format, { signal } = {}) {
 export async function getPageBytes(project, page, margin, format, { signal, onProgress = () => {} } = {}) {
   const mm = normalizeMargin(margin, undefined, project);
   if (!['pdf', 'png'].includes(format)) throw new TypeError('Choose PDF or PNG.');
-  const directMargin = mm === 0 || mm === getMarginConfig(project).defaultMm;
+  const directMargin = !bundlesAllMargins(project) && (mm === 0 || mm === getMarginConfig(project).defaultMm);
   if (directMargin && (format === 'pdf' || hasPrebuiltPng(page.id, project))) {
     return fetchBytes(assetUrl(project.id, page.id, mm, format, project), signal);
   }
@@ -275,7 +282,7 @@ export async function downloadSelection({ project, selected, format, packaging, 
     saveBlob(new Blob([data], { type: format === 'pdf' ? 'application/pdf' : 'image/png' }), pageFilename(project, pages[0], mm, format));
     return;
   }
-  if (format === 'pdf' && packaging === 'combined' && pages.length === project.pages.length && (mm === 0 || mm === getMarginConfig(project).defaultMm)) {
+  if (format === 'pdf' && packaging === 'combined' && pages.length === project.pages.length && !bundlesAllMargins(project) && (mm === 0 || mm === getMarginConfig(project).defaultMm)) {
     onProgress(`Preparing one PDF with ${pages.length} pages…`);
     const data = await fetchBytes(`exports/${encodeURIComponent(project.id)}/${marginKey(mm, project)}/all.pdf`, signal);
     checkAbort(signal);

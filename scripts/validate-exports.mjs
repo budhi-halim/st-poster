@@ -37,6 +37,8 @@ async function checkPdf(record, size, pageCount) {
 
 for (const project of selectedProjects) {
   const config = getMarginConfig(project);
+  const allMarginsBundled = project.pdfPackaging === 'all-margins';
+  const storedMargins = allMarginsBundled ? config.values : config.bundleValues;
   const modes = config.values.map(value => marginKey(value, project));
   const output = manifest.projects[project.id];
   const size = dimensions(project.format);
@@ -44,13 +46,18 @@ for (const project of selectedProjects) {
   assert.deepEqual(output.pageOrder, project.pages.map(page => page.id), `${project.id}: wrong export order`);
   assert.deepEqual(output.marginValues, config.values);
   assert.deepEqual(output.validatedMargins, config.validationMm);
+  assert.deepEqual(output.bundleMarginValues, storedMargins);
+  if (allMarginsBundled) {
+    assert.equal(output.pdfPackaging, 'all-margins', `${project.id}: PDF packaging is incomplete`);
+    assert.deepEqual(project.prebuiltPngPages, [], `${project.id}: bundled downloads derive PNGs from their PDFs`);
+  }
   const inputSha256 = await projectInputFingerprint(project, ROOT, renderPage);
   assert.equal(output.inputSha256, inputSha256, `${project.id}: poster inputs changed`);
   assert.equal(output.renderSha256, await projectRenderFingerprint(inputSha256, ROOT), `${project.id}: renderer changed`);
   for (const page of project.pages) {
     const record = output.marginBundles[page.id];
-    assert.deepEqual(record.marginValues, config.bundleValues);
-    await checkPdf(record, size, config.bundleValues.length);
+    assert.deepEqual(record.marginValues, storedMargins);
+    await checkPdf(record, size, storedMargins.length);
   }
   for (const mode of modes) {
     const modeOutput = output.modes[mode];
@@ -59,19 +66,22 @@ for (const project of selectedProjects) {
     assert.deepEqual(Object.keys(modeOutput.pages), output.pageOrder, `${project.id}/${mode}: missing or extra pages`);
     for (const page of project.pages) {
       const records = modeOutput.pages[page.id];
-      if (DIRECT_MODES.includes(mode)) {
+      if (DIRECT_MODES.includes(mode) && !allMarginsBundled) {
         await checkPdf(records.pdf, size, 1);
       }
-      if (DIRECT_MODES.includes(mode) && hasPrebuiltPng(page.id, project)) {
+      if (DIRECT_MODES.includes(mode) && !allMarginsBundled && hasPrebuiltPng(page.id, project)) {
         const png = await sharp(await bytesFor(records.png)).metadata();
         assert.equal(png.format, 'png');
         assert.equal(png.width, size.width, `${records.png.path}: wrong raster width`);
         assert.equal(png.height, size.height, `${records.png.path}: wrong raster height`);
         assert.equal(png.density, project.format.dpi, `${records.png.path}: missing/wrong print DPI`);
       } else {
-        if (!DIRECT_MODES.includes(mode)) {
+        if (allMarginsBundled || !DIRECT_MODES.includes(mode)) {
           assert.equal(records.pdf.bundlePath, output.marginBundles[page.id].path);
-          assert.equal(records.pdf.pageIndex, bundlePageIndex(mode, project));
+          assert.equal(records.pdf.pageIndex, allMarginsBundled ? storedMargins.indexOf(modeOutput.marginMm) : bundlePageIndex(mode, project));
+          assert.equal(records.pdf.pageCount, 1);
+          assert.equal(records.pdf.widthMm, project.format.widthMm);
+          assert.equal(records.pdf.heightMm, project.format.heightMm);
         }
         assert.equal(records.png.derivedFrom, 'pdf');
         assert.equal(records.png.width, size.width);
@@ -88,7 +98,10 @@ for (const project of selectedProjects) {
       assert.equal(thumbnail.height, records.thumbnail.height);
       variants++;
     }
-    if (DIRECT_MODES.includes(mode)) await checkPdf(modeOutput.combinedPdf, size, project.pages.length);
+    if (DIRECT_MODES.includes(mode)) {
+      if (allMarginsBundled) assert.equal(modeOutput.combinedPdf, undefined, `${project.id}: combined downloads are assembled from the margin bundles`);
+      else await checkPdf(modeOutput.combinedPdf, size, project.pages.length);
+    }
   }
 }
 if (selectedProjects.length === projects.length) assert.deepEqual(Object.keys(manifest.projects), projects.map(project => project.id), 'Manifest contains missing or stale projects');

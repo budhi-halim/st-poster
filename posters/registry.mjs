@@ -35,6 +35,7 @@ export const projects = [{
   format: {name:'A4', widthMm:210, heightMm:297, marginMm:4, dpi:300},
   margins: {defaultMm:4, maxMm:10, validationMm:[0,1,5,10]},
   prebuiltPngPages: [],
+  pdfPackaging: 'all-margins',
   stylesheets: ['styles/halal-poster.css','styles/halal-nature.css','styles/halal-classic.css','styles/halal-modern.css'],
   contentNote: 'Ketiga desain menampilkan logo Sweet Times, logo Halal Indonesia, serta tiga kode QR dan nomor sertifikat yang diberikan pemilik.',
   assetNote: 'Logo Sweet Times dan vektor Halal Indonesia yang sudah ada. Tiga gambar QR asli dari pemilik; nomor sertifikat telah dicocokkan dengan isi QR. Ornamen berupa vektor dan CSS.',

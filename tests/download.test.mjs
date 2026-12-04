@@ -5,7 +5,7 @@ import { PDFDocument, PDFName, PDFNumber } from 'pdf-lib';
 import { BUNDLE_MARGIN_VALUES } from '../posters/margins.mjs';
 import {
   assetUrl, pageFilename, orderedSelection, marginBundlePageIndex,
-  marginBundleUrl, extractMarginPdf, pngWithResolution, crc32,
+  marginBundleUrl, extractMarginPdf, getPageBytes, pngWithResolution, crc32,
 } from '../app/download.mjs';
 
 const project = {
@@ -17,6 +17,13 @@ const tags = {
   format: { widthMm: 50, heightMm: 70, dpi: 300, marginMm: 2 },
   margins: { defaultMm: 2, maxMm: 3, validationMm: [0, 1, 3] },
   prebuiltPngPages: 'all', pages: [{ id: 'tag-1', name: 'Christmas tag' }],
+};
+const halal = {
+  id: 'halal-poster', title: 'Halal Poster',
+  format: { widthMm: 210, heightMm: 297, dpi: 300, marginMm: 4 },
+  margins: { defaultMm: 4, maxMm: 10, validationMm: [0, 1, 5, 10] },
+  pdfPackaging: 'all-margins', prebuiltPngPages: [],
+  pages: [{ id: 'nature', name: 'Nature' }],
 };
 
 test('download names identify the actual margin and preserve gallery order', () => {
@@ -93,6 +100,83 @@ test('small-format exports resolve the 2 mm default and their own two-page custo
     assert(Math.abs(page.getWidth() / 72 * 25.4 - 50) < 1e-8);
     assert(Math.abs(page.getHeight() / 72 * 25.4 - 70) < 1e-8);
   }
+});
+
+test('all-margin packaging maps every A4 margin to its bundle and never advertises a direct PNG', () => {
+  for (let mm = 0; mm <= 10; mm++) {
+    assert.equal(marginBundlePageIndex(mm, halal), mm);
+    assert.equal(assetUrl(halal.id, 'nature', mm, 'pdf', halal), 'exports/halal-poster/margins/nature.pdf');
+    assert.throws(() => assetUrl(halal.id, 'nature', mm, 'png', halal), /getPageBytes/);
+  }
+  assert.equal(marginBundlePageIndex('none', halal), 0);
+  assert.equal(marginBundlePageIndex('print', halal), 4);
+  assert.equal(marginBundlePageIndex('m10', halal), 10);
+  assert.equal(assetUrl(halal.id, 'nature', 'none', 'pdf', halal), 'exports/halal-poster/margins/nature.pdf');
+  assert.equal(assetUrl(halal.id, 'nature', 'print', 'pdf', halal), 'exports/halal-poster/margins/nature.pdf');
+});
+
+test('all-margin extraction returns the correct single A4 page for all eleven margins', async () => {
+  const source = await PDFDocument.create();
+  const a4 = [210 / 25.4 * 72, 297 / 25.4 * 72];
+  for (let mm = 0; mm <= 10; mm++) {
+    const page = source.addPage(a4);
+    page.node.set(PDFName.of('TestMarginMm'), PDFNumber.of(mm));
+    page.drawRectangle({ x: mm, y: mm, width: 20, height: 20 });
+  }
+  const bytes = await source.save();
+  for (let mm = 0; mm <= 10; mm++) {
+    const extracted = await PDFDocument.load(await extractMarginPdf(bytes, mm, { project: halal, PDFDocument }));
+    assert.equal(extracted.getPageCount(), 1);
+    const page = extracted.getPage(0);
+    assert.equal(page.node.get(PDFName.of('TestMarginMm')).asNumber(), mm);
+    assert(Math.abs(page.getWidth() - a4[0]) < 0.0001);
+    assert(Math.abs(page.getHeight() - a4[1]) < 0.0001);
+    assert.equal(extracted.getSubject(), `${mm} mm margin per side`);
+  }
+});
+
+test('all-margin extraction rejects a truncated ten-page bundle even when the requested page exists', async () => {
+  const source = await PDFDocument.create();
+  for (let mm = 0; mm < 10; mm++) source.addPage([210 / 25.4 * 72, 297 / 25.4 * 72]);
+  const bytes = await source.save();
+  for (const margin of ['none', 'print', 10]) {
+    await assert.rejects(extractMarginPdf(bytes, margin, { project: halal, PDFDocument }), /incomplete/);
+  }
+});
+
+test('PDF downloads extract both zero and default margins from one cached all-margin bundle', async t => {
+  const source = await PDFDocument.create();
+  const a4 = [210 / 25.4 * 72, 297 / 25.4 * 72];
+  for (let mm = 0; mm <= 10; mm++) {
+    const page = source.addPage(a4);
+    page.node.set(PDFName.of('TestMarginMm'), PDFNumber.of(mm));
+  }
+  const bundleBytes = await source.save();
+  const savedDocument = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  const savedPdfLib = Object.getOwnPropertyDescriptor(globalThis, 'PDFLib');
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: { baseURI: 'https://poster.example/gallery/' } });
+  Object.defineProperty(globalThis, 'PDFLib', { configurable: true, value: { PDFDocument } });
+  t.after(() => {
+    if (savedDocument) Object.defineProperty(globalThis, 'document', savedDocument);
+    else delete globalThis.document;
+    if (savedPdfLib) Object.defineProperty(globalThis, 'PDFLib', savedPdfLib);
+    else delete globalThis.PDFLib;
+  });
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async url => {
+    requests.push(new URL(url));
+    return new Response(bundleBytes, { status: 200, headers: { 'Content-Type': 'application/pdf' } });
+  });
+  for (const [margin, expected] of [['none', 0], ['print', 4]]) {
+    const output = await PDFDocument.load(await getPageBytes(halal, halal.pages[0], margin, 'pdf'));
+    assert.equal(output.getPageCount(), 1, 'the download must contain only the selected margin');
+    const page = output.getPage(0);
+    assert.equal(page.node.get(PDFName.of('TestMarginMm')).asNumber(), expected);
+    assert(Math.abs(page.getWidth() - a4[0]) < 0.0001);
+    assert(Math.abs(page.getHeight() - a4[1]) < 0.0001);
+  }
+  assert.equal(requests.length, 1, 'default and zero-margin downloads reuse the same source bundle');
+  assert.equal(requests[0].pathname, '/gallery/exports/halal-poster/margins/nature.pdf');
 });
 
 function pngChunks(bytes) {

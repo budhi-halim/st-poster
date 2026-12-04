@@ -85,7 +85,7 @@ if (preview) {
   console.log(`Static preview copied to ${DIST}. Existing exports were retained.`);
 } else {
   if (reuseUrl) await hydrateExports({ url: reuseUrl, baseline: reuseBaseline, projects: await loadProjects(), renderPage });
-  for (const script of ['export-posters.mjs', 'validate-exports.mjs']) {
+  for (const script of ['export-posters.mjs', 'package-pdf-bundles.mjs', 'validate-exports.mjs']) {
     const extra = script === 'export-posters.mjs' ? [...projectArgs, ...(reuseUrl ? ['--incremental'] : [])] : projectArgs;
     const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts', script), ...extra], { stdio: 'inherit' });
     if (result.status !== 0) process.exit(result.status || 1);

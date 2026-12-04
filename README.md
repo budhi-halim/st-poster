@@ -23,7 +23,7 @@ Viewing uses separate, predecoded WebP previews. Once the active page is ready, 
 
 Margins are chosen **per side**, in 1 mm steps, and remembered separately for each project. **Christmas Tag** supports **0–3 mm**, default **2 mm**, leaving a **46 × 66 mm** design area within a **50 × 70 mm** sheet. **Halal Poster** and **Bazaar Dec 2026** support **0–10 mm**, default **4 mm**, leaving **202 × 289 mm** inside A4. The switch turns margins off and restores that project's last nonzero value. Typography and layout respond to the available artwork area. The preview and download use the same selection.
 
-For the A4 projects, PNG downloads are **2480 × 3508 px at 300 DPI** and PDFs are **210 × 297 mm**. PDFs retain browser-rendered text and vector shapes; included illustrations, food images and raster brand assets retain their source detail. The two final Bazaar pages have prebuilt PNGs for the 0 and 4 mm defaults. Other PNGs are rendered from the exact selected print PDF at 300 DPI, with physical-resolution metadata added to the output. Custom PDFs are extracted from per-design bundles that share image/font resources to keep the static site within its hosting limit. Gallery previews are never used as download sources. Screen size, display zoom, and device-pixel ratio do not affect exported dimensions.
+For the A4 projects, PNG downloads are **2480 × 3508 px at 300 DPI** and PDFs are **210 × 297 mm**. PDFs retain browser-rendered text and vector shapes; included illustrations, food images and raster brand assets retain their source detail. The two final Bazaar pages have prebuilt PNGs for the 0 and 4 mm defaults. Other PNGs are rendered from the exact selected print PDF at 300 DPI, with physical-resolution metadata added to the output. Bundled PDFs are extracted from per-design documents that share image/font resources to keep the static site within its hosting limit. Gallery previews are never used as download sources. Screen size, display zoom, and device-pixel ratio do not affect exported dimensions.
 
 ## Halal Poster
 
@@ -37,7 +37,7 @@ The three A4 designs are **Alam** (`alam`, natural green with foliage), **Klasik
 
 The original `assets/brand/logo.png`, `assets/brand/halal-indonesia-black.svg`, and QR image files are preserved. Decorations use SVG and CSS. Each QR retains its complete square and quiet zone, and its certificate number remains editable text.
 
-Margins run from **0 to 10 mm per side**, with **4 mm** as the default. All **33 margin variants** are exported; layout and visual checks use only **0, 1, 5, and 10 mm** as requested. `prebuiltPngPages: []` keeps PNGs generated on demand from their selected print PDFs at the full **2480 × 3508 px, 300 DPI** resolution. Source: `posters/halal-poster/designs.mjs` and the four `styles/halal-*.css` files. The existing Christmas Tag and Bazaar designs remain unchanged.
+Margins run from **0 to 10 mm per side**, with **4 mm** as the default. All **33 margin variants** are exported; layout and visual checks use only **0, 1, 5, and 10 mm** as requested. `pdfPackaging: 'all-margins'` stores all eleven margins in one PDF per design, sharing identical embedded images without changing their pixels or the page artwork. Downloads extract exactly the selected page; multiple-page PDFs are assembled on demand. `prebuiltPngPages: []` keeps PNGs generated from those selected print pages at the full **2480 × 3508 px, 300 DPI** resolution. Source: `posters/halal-poster/designs.mjs` and the four `styles/halal-*.css` files. The existing Christmas Tag and Bazaar designs remain unchanged.
 
 ## Christmas Tag
 
@@ -138,7 +138,7 @@ Use the full build before publication. The preview-only command can intentionall
 | `.github/workflows/publish.yml` | Build and GitHub Pages publication |
 | `dist/` | Generated static site; do not hand-edit |
 
-The build writes print exports to `dist/exports/<project>/<mode>/`, previews to `dist/previews/<project>/<mode>/`, thumbnails to `dist/thumbnails/<project>/<mode>/`, and file metadata to `dist/data/export-manifest.json`. The manifest records paths, byte sizes, checksums, page order, dimensions, and project-specific margin settings. Selected downloads are assembled from these original files. A combined all-page PDF is generated for `none` and `print`; custom margins are assembled from the per-design bundles.
+The build writes print exports to `dist/exports/<project>/<mode>/`, previews to `dist/previews/<project>/<mode>/`, thumbnails to `dist/thumbnails/<project>/<mode>/`, and file metadata to `dist/data/export-manifest.json`. The manifest records paths, byte sizes, checksums, page order, dimensions, and project-specific margin settings. Selected downloads are assembled from these original files. Christmas Tag and Bazaar retain their direct `none` and `print` files and combined all-page PDFs. Halal Poster uses one losslessly deduplicated eleven-margin bundle per design, with single and combined downloads assembled from the requested pages.
 
 Deployment omits the nine unused source/reference assets listed in `scripts/build.mjs` to stay within the hosting budget. Their originals remain in the repository and local preview builds; all assets used by the current posters and all print downloads are retained.
 
