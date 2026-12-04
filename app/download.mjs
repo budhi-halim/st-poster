@@ -7,7 +7,8 @@ let pdfRenderer;
 const cancelled = () => new DOMException('Cancelled', 'AbortError');
 const checkAbort = signal => { if (signal?.aborted) throw cancelled(); };
 const yieldTask = () => new Promise(resolve => setTimeout(resolve, 0));
-const bundlesAllMargins = project => project?.pdfPackaging === 'all-margins';
+const usesProjectBundle = project => project?.pdfPackaging === 'project-margins';
+const bundlesAllMargins = project => project?.pdfPackaging === 'all-margins' || usesProjectBundle(project);
 const storedMarginValues = project => {
   const config = getMarginConfig(project);
   return bundlesAllMargins(project) ? config.values : config.bundleValues;
@@ -21,15 +22,22 @@ export function orderedSelection(project, selected) {
   return project.pages.filter(page => selected.has(page.id));
 }
 
-export function marginBundleUrl(projectId, pageId) {
+export function marginBundleUrl(projectId, pageId, project) {
+  if (usesProjectBundle(project)) return `exports/${encodeURIComponent(projectId)}/margins/all.pdf`;
   return `exports/${encodeURIComponent(projectId)}/margins/${encodeURIComponent(pageId)}.pdf`;
 }
 
-export function marginBundlePageIndex(margin, project) {
+export function marginBundlePageIndex(margin, project, page) {
   const index = bundlesAllMargins(project)
     ? storedMarginValues(project).indexOf(normalizeMargin(margin, undefined, project))
     : bundlePageIndex(margin, project);
   if (index < 0) throw new Error(`The 0 mm and ${getMarginConfig(project).defaultMm} mm PDFs are direct files, not bundle pages.`);
+  if (usesProjectBundle(project)) {
+    const id = typeof page === 'string' ? page : page?.id;
+    const designIndex = project.pages.findIndex(candidate => candidate.id === id);
+    if (designIndex < 0) throw new Error('Choose a page from this project before downloading.');
+    return designIndex * storedMarginValues(project).length + index;
+  }
   return index;
 }
 
@@ -39,7 +47,7 @@ export function assetUrl(projectId, pageId, margin, extension, project) {
   const mm = normalizeMargin(margin, undefined, project);
   if (bundlesAllMargins(project) || (mm !== 0 && mm !== getMarginConfig(project).defaultMm)) {
     if (extension === 'png') throw new Error('Bundled-margin PNGs must be rendered with getPageBytes().');
-    return marginBundleUrl(projectId, pageId);
+    return marginBundleUrl(projectId, pageId, project);
   }
   return `exports/${encodeURIComponent(projectId)}/${marginKey(mm, project)}/${encodeURIComponent(pageId)}.${extension}`;
 }
@@ -82,22 +90,29 @@ function pdfDocumentClass() {
   return PDFDocument;
 }
 
-export async function extractMarginPdf(bytes, margin, { PDFDocument = pdfDocumentClass(), signal, project } = {}) {
+async function extractBundledPages(bytes, indices, margin, { PDFDocument = pdfDocumentClass(), signal, project, title } = {}) {
   checkAbort(signal);
-  const index = marginBundlePageIndex(margin, project);
   const source = await PDFDocument.load(bytes);
-  if (source.getPageCount() !== storedMarginValues(project).length) {
+  const expectedPages = storedMarginValues(project).length * (usesProjectBundle(project) ? project.pages.length : 1);
+  if (source.getPageCount() !== expectedPages) {
     throw new Error('This margin file is incomplete. Please reload after publishing finishes.');
   }
   checkAbort(signal);
   const output = await PDFDocument.create();
-  const [page] = await output.copyPages(source, [index]);
-  output.addPage(page);
+  const pages = await output.copyPages(source, indices);
+  for (const page of pages) output.addPage(page);
+  if (title) output.setTitle(title);
   output.setAuthor('Sweet Times');
   output.setSubject(`${normalizeMargin(margin, undefined, project)} mm margin per side`);
   const result = await output.save();
   checkAbort(signal);
   return result;
+}
+
+export async function extractMarginPdf(bytes, margin, { PDFDocument = pdfDocumentClass(), signal, project, page } = {}) {
+  checkAbort(signal);
+  const index = marginBundlePageIndex(margin, project, page);
+  return extractBundledPages(bytes, [index], margin, { PDFDocument, signal, project });
 }
 
 const crcTable = new Uint32Array(256);
@@ -237,7 +252,7 @@ export async function getPageBytes(project, page, margin, format, { signal, onPr
   }
   const pdf = directMargin
     ? await fetchBytes(assetUrl(project.id, page.id, mm, 'pdf', project), signal)
-    : await extractMarginPdf(await fetchBundle(marginBundleUrl(project.id, page.id), signal), mm, { signal, project });
+    : await extractMarginPdf(await fetchBundle(marginBundleUrl(project.id, page.id, project), signal), mm, { signal, project, page });
   if (format === 'pdf') return pdf;
   onProgress(`Rendering ${page.name} at ${project.format.dpi || 300} DPI…`);
   return renderPdfToPng(pdf, project.format, { signal });
@@ -290,6 +305,17 @@ export async function downloadSelection({ project, selected, format, packaging, 
     return;
   }
   if (format === 'pdf' && packaging === 'combined') {
+    if (usesProjectBundle(project)) {
+      onProgress(`Preparing one PDF with ${pages.length} pages…`);
+      const bytes = await fetchBundle(marginBundleUrl(project.id, pages[0].id, project), signal);
+      const indices = pages.map(page => marginBundlePageIndex(mm, project, page));
+      const data = await extractBundledPages(bytes, indices, mm, {
+        project, signal, title: `${project.title} — selected designs`,
+      });
+      checkAbort(signal);
+      saveBlob(new Blob([data], { type: 'application/pdf' }), `${stem}_selected-pages.pdf`);
+      return;
+    }
     const PDFDocument = pdfDocumentClass();
     const combined = await PDFDocument.create();
     for (let i = 0; i < pages.length; i++) {

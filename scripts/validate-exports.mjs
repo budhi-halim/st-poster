@@ -37,7 +37,8 @@ async function checkPdf(record, size, pageCount) {
 
 for (const project of selectedProjects) {
   const config = getMarginConfig(project);
-  const allMarginsBundled = project.pdfPackaging === 'all-margins';
+  const projectMarginsBundled = project.pdfPackaging === 'project-margins';
+  const allMarginsBundled = project.pdfPackaging === 'all-margins' || projectMarginsBundled;
   const storedMargins = allMarginsBundled ? config.values : config.bundleValues;
   const modes = config.values.map(value => marginKey(value, project));
   const output = manifest.projects[project.id];
@@ -48,23 +49,32 @@ for (const project of selectedProjects) {
   assert.deepEqual(output.validatedMargins, config.validationMm);
   assert.deepEqual(output.bundleMarginValues, storedMargins);
   if (allMarginsBundled) {
-    assert.equal(output.pdfPackaging, 'all-margins', `${project.id}: PDF packaging is incomplete`);
+    assert.equal(output.pdfPackaging, project.pdfPackaging, `${project.id}: PDF packaging is incomplete`);
     assert.deepEqual(project.prebuiltPngPages, [], `${project.id}: bundled downloads derive PNGs from their PDFs`);
   }
   const inputSha256 = await projectInputFingerprint(project, ROOT, renderPage);
   assert.equal(output.inputSha256, inputSha256, `${project.id}: poster inputs changed`);
   assert.equal(output.renderSha256, await projectRenderFingerprint(inputSha256, ROOT), `${project.id}: renderer changed`);
-  for (const page of project.pages) {
-    const record = output.marginBundles[page.id];
-    assert.deepEqual(record.marginValues, storedMargins);
-    await checkPdf(record, size, storedMargins.length);
+  if (projectMarginsBundled) {
+    assert.deepEqual(output.marginBundles, {});
+    assert.equal(output.projectBundle.path, `exports/${project.id}/margins/all.pdf`);
+    assert.deepEqual(output.projectBundle.marginValues, storedMargins);
+    assert.deepEqual(output.projectBundle.pageOrder, output.pageOrder);
+    assert.equal(output.projectBundle.pageCount, project.pages.length * storedMargins.length);
+    await checkPdf(output.projectBundle, size, project.pages.length * storedMargins.length);
+  } else {
+    for (const page of project.pages) {
+      const record = output.marginBundles[page.id];
+      assert.deepEqual(record.marginValues, storedMargins);
+      await checkPdf(record, size, storedMargins.length);
+    }
   }
   for (const mode of modes) {
     const modeOutput = output.modes[mode];
     assert(modeOutput, `${project.id}: missing margin mode ${mode}`);
     assert.equal(modeOutput.marginMm, normalizeMargin(mode, undefined, project));
     assert.deepEqual(Object.keys(modeOutput.pages), output.pageOrder, `${project.id}/${mode}: missing or extra pages`);
-    for (const page of project.pages) {
+    for (const [pageIndex, page] of project.pages.entries()) {
       const records = modeOutput.pages[page.id];
       if (DIRECT_MODES.includes(mode) && !allMarginsBundled) {
         await checkPdf(records.pdf, size, 1);
@@ -77,8 +87,9 @@ for (const project of selectedProjects) {
         assert.equal(png.density, project.format.dpi, `${records.png.path}: missing/wrong print DPI`);
       } else {
         if (allMarginsBundled || !DIRECT_MODES.includes(mode)) {
-          assert.equal(records.pdf.bundlePath, output.marginBundles[page.id].path);
-          assert.equal(records.pdf.pageIndex, allMarginsBundled ? storedMargins.indexOf(modeOutput.marginMm) : bundlePageIndex(mode, project));
+          assert.equal(records.pdf.bundlePath, projectMarginsBundled ? output.projectBundle.path : output.marginBundles[page.id].path);
+          const storedIndex = allMarginsBundled ? storedMargins.indexOf(modeOutput.marginMm) : bundlePageIndex(mode, project);
+          assert.equal(records.pdf.pageIndex, projectMarginsBundled ? pageIndex * storedMargins.length + storedIndex : storedIndex);
           assert.equal(records.pdf.pageCount, 1);
           assert.equal(records.pdf.widthMm, project.format.widthMm);
           assert.equal(records.pdf.heightMm, project.format.heightMm);

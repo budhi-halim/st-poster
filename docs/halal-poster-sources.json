@@ -29,5 +29,14 @@
   "qr_policy": "All three user-provided 1600 × 1600 RGB WebP files are copied byte-for-byte, including their white quiet zones and center logos. Every design includes all three files and their full corresponding IDs. Do not crop, restyle, recolor, or regenerate a QR code.",
   "qr_check": "Original files and 40/42/44/46 mm digital raster equivalents at 300 DPI decoded to the corresponding supplied certificate IDs using libzbar. This is a digital decode check, not a physical-print scan or an independent check of certificate status.",
   "decorations": "New code-native vector botanical sprigs and CSS shapes; no Christmas elements or generated bitmap backgrounds.",
+  "page_order": ["klasik", "klasik-level-1", "klasik-level-2", "klasik-level-3", "alam", "persik-modern"],
+  "classic_logo_levels": [
+    {"page_id": "klasik", "level": "original", "sweet_times_visible_width_mm": 116, "halal_height_mm": 78},
+    {"page_id": "klasik-level-1", "level": 1, "sweet_times_visible_width_mm": 100, "halal_height_mm": 90},
+    {"page_id": "klasik-level-2", "level": 2, "sweet_times_visible_width_mm": 84, "halal_height_mm": 102},
+    {"page_id": "klasik-level-3", "level": 3, "sweet_times_visible_width_mm": 68, "halal_height_mm": 114}
+  ],
+  "qr_size_mm": 44,
+  "pdf_packaging": {"mode": "project-margins", "path": "exports/halal-poster/margins/all.pdf", "page_count": 66, "order": "Registry design order, then ascending margins 0–10 mm within each design.", "image_policy": "Deduplicate identical embedded image resources without recompressing image bytes or changing decoded pixels."},
   "format": {"width_mm": 210, "height_mm": 297, "dpi": 300, "default_margin_mm": 4, "maximum_margin_mm": 10, "layout_check_margins_mm": [0, 1, 5, 10]}
 }

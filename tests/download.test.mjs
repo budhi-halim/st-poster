@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import { PDFDocument, PDFName, PDFNumber } from 'pdf-lib';
+import { PDFDocument, PDFName, PDFNumber, PDFRawStream } from 'pdf-lib';
 import { BUNDLE_MARGIN_VALUES } from '../posters/margins.mjs';
 import {
   assetUrl, pageFilename, orderedSelection, marginBundlePageIndex,
-  marginBundleUrl, extractMarginPdf, getPageBytes, pngWithResolution, crc32,
+  marginBundleUrl, extractMarginPdf, getPageBytes, downloadSelection, pngWithResolution, crc32,
 } from '../app/download.mjs';
 
 const project = {
@@ -25,6 +25,38 @@ const halal = {
   pdfPackaging: 'all-margins', prebuiltPngPages: [],
   pages: [{ id: 'nature', name: 'Nature' }],
 };
+const sharedHalal = {
+  ...halal, pdfPackaging: 'project-margins',
+  pages: ['klasik', 'klasik-level-1', 'klasik-level-2', 'klasik-level-3', 'alam', 'persik-modern']
+    .map(id => ({ id, name: id })),
+};
+
+async function sharedHalalFixture({ image = false } = {}) {
+  const source = await PDFDocument.create();
+  const picture = image ? await source.embedPng(await sharp({ create: { width: 2, height: 2, channels: 3, background: '#8ba268' } }).png().toBuffer()) : null;
+  for (let design = 0; design < sharedHalal.pages.length; design++) {
+    for (let mm = 0; mm <= 10; mm++) {
+      const page = source.addPage([210 / 25.4 * 72, 297 / 25.4 * 72]);
+      page.node.set(PDFName.of('TestDesignIndex'), PDFNumber.of(design));
+      page.node.set(PDFName.of('TestMarginMm'), PDFNumber.of(mm));
+      page.drawRectangle({ x: mm, y: design, width: 20, height: 20 });
+      if (picture) page.drawImage(picture, { x: 10, y: 10, width: 30, height: 30 });
+    }
+  }
+  return source.save();
+}
+
+function mockDownloadGlobals(t, documentValue) {
+  const originals = new Map(['document', 'PDFLib'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: documentValue });
+  Object.defineProperty(globalThis, 'PDFLib', { configurable: true, value: { PDFDocument } });
+  t.after(() => {
+    for (const [key, descriptor] of originals) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+      else delete globalThis[key];
+    }
+  });
+}
 
 test('download names identify the actual margin and preserve gallery order', () => {
   const selection = new Set(['maskot-mayo', 'maskot']);
@@ -177,6 +209,110 @@ test('PDF downloads extract both zero and default margins from one cached all-ma
   }
   assert.equal(requests.length, 1, 'default and zero-margin downloads reuse the same source bundle');
   assert.equal(requests[0].pathname, '/gallery/exports/halal-poster/margins/nature.pdf');
+});
+
+test('project bundles map every design and margin to a unique page in the shared file', () => {
+  for (const [designIndex, page] of sharedHalal.pages.entries()) {
+    for (let mm = 0; mm <= 10; mm++) {
+      assert.equal(marginBundlePageIndex(mm, sharedHalal, page), designIndex * 11 + mm);
+      assert.equal(marginBundlePageIndex(mm, sharedHalal, page.id), designIndex * 11 + mm);
+      assert.equal(assetUrl(sharedHalal.id, page.id, mm, 'pdf', sharedHalal), 'exports/halal-poster/margins/all.pdf');
+      assert.throws(() => assetUrl(sharedHalal.id, page.id, mm, 'png', sharedHalal), /getPageBytes/);
+    }
+  }
+  assert.equal(marginBundlePageIndex('print', sharedHalal, sharedHalal.pages[5]), 59);
+  assert.equal(marginBundlePageIndex('none', sharedHalal, sharedHalal.pages[3]), 33);
+  assert.equal(marginBundleUrl('project name', 'unused page', sharedHalal), 'exports/project%20name/margins/all.pdf');
+  assert.throws(() => marginBundlePageIndex(0, sharedHalal), /Choose a page/);
+  assert.throws(() => marginBundlePageIndex(0, sharedHalal, 'missing'), /Choose a page/);
+});
+
+test('shared PDF extraction returns the requested design and margin, and rejects incomplete project bundles', async () => {
+  const bytes = await sharedHalalFixture();
+  for (const [designIndex, design] of sharedHalal.pages.entries()) {
+    for (const mm of [0, 1, 4, 5, 10]) {
+      const result = await extractMarginPdf(bytes, mm, { project: sharedHalal, page: design, PDFDocument });
+      const output = await PDFDocument.load(result);
+      assert.equal(output.getPageCount(), 1);
+      const page = output.getPage(0);
+      assert.equal(page.node.get(PDFName.of('TestDesignIndex')).asNumber(), designIndex);
+      assert.equal(page.node.get(PDFName.of('TestMarginMm')).asNumber(), mm);
+      assert(Math.abs(page.getWidth() / 72 * 25.4 - 210) < 1e-8);
+      assert(Math.abs(page.getHeight() / 72 * 25.4 - 297) < 1e-8);
+      assert.equal(output.getSubject(), `${mm} mm margin per side`);
+    }
+  }
+  const incomplete = await PDFDocument.load(bytes);
+  incomplete.removePage(65);
+  await assert.rejects(extractMarginPdf(await incomplete.save(), 0, {
+    project: sharedHalal, page: sharedHalal.pages[0], PDFDocument,
+  }), /incomplete/);
+  await assert.rejects(extractMarginPdf(bytes, 0, { project: sharedHalal, PDFDocument }), /Choose a page/);
+  const abort = new AbortController(); abort.abort();
+  await assert.rejects(extractMarginPdf(bytes, 0, {
+    project: sharedHalal, page: sharedHalal.pages[0], PDFDocument, signal: abort.signal,
+  }), { name: 'AbortError' });
+});
+
+test('downloads reuse one project bundle across different designs and zero, default, and maximum margins', async t => {
+  const current = { ...sharedHalal, id: 'shared-halal-download-test' };
+  const bytes = await sharedHalalFixture();
+  mockDownloadGlobals(t, { baseURI: 'https://poster.example/gallery/' });
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async url => {
+    requests.push(new URL(url));
+    return new Response(bytes, { status: 200, headers: { 'Content-Type': 'application/pdf' } });
+  });
+  for (const [designIndex, margin, expected] of [[0, 'none', 0], [3, 'print', 4], [5, 10, 10]]) {
+    const output = await PDFDocument.load(await getPageBytes(current, current.pages[designIndex], margin, 'pdf'));
+    assert.equal(output.getPageCount(), 1);
+    const page = output.getPage(0);
+    assert.equal(page.node.get(PDFName.of('TestDesignIndex')).asNumber(), designIndex);
+    assert.equal(page.node.get(PDFName.of('TestMarginMm')).asNumber(), expected);
+  }
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].pathname, '/gallery/exports/shared-halal-download-test/margins/all.pdf');
+});
+
+test('combined project downloads preserve selected design order and share embedded image resources', async t => {
+  const current = { ...sharedHalal, id: 'shared-halal-selection-test' };
+  const bytes = await sharedHalalFixture({ image: true });
+  const clicked = [];
+  let savedBlob;
+  mockDownloadGlobals(t, {
+    baseURI: 'https://poster.example/gallery/',
+    createElement: tag => {
+      assert.equal(tag, 'a');
+      return { click() { clicked.push(this.download); }, remove() {} };
+    },
+    body: { append() {} },
+  });
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async url => {
+    requests.push(new URL(url));
+    return new Response(bytes, { status: 200 });
+  });
+  t.mock.method(URL, 'createObjectURL', blob => { savedBlob = blob; return 'blob:test-combined'; });
+  t.mock.method(URL, 'revokeObjectURL', () => {});
+  const schedule = globalThis.setTimeout;
+  t.mock.method(globalThis, 'setTimeout', (callback, delay, ...args) => {
+    if (delay === 60_000) { callback(); return 0; }
+    return schedule(callback, delay, ...args);
+  });
+  await downloadSelection({
+    project: current, selected: new Set(['persik-modern', 'klasik-level-2', 'klasik']),
+    format: 'pdf', packaging: 'combined', margin: 5,
+  });
+  const output = await PDFDocument.load(await savedBlob.arrayBuffer());
+  assert.equal(output.getPageCount(), 3);
+  assert.deepEqual(output.getPages().map(page => page.node.get(PDFName.of('TestDesignIndex')).asNumber()), [0, 2, 5]);
+  assert.deepEqual(output.getPages().map(page => page.node.get(PDFName.of('TestMarginMm')).asNumber()), [5, 5, 5]);
+  const images = output.context.enumerateIndirectObjects().filter(([, object]) =>
+    object instanceof PDFRawStream && object.dict.get(PDFName.of('Subtype')) === PDFName.of('Image'));
+  assert.equal(images.length, 1, 'copying pages together keeps their common image shared');
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].pathname, '/gallery/exports/shared-halal-selection-test/margins/all.pdf');
+  assert.deepEqual(clicked, ['Halal-Poster_5mm-margin_selected-pages.pdf']);
 });
 
 function pngChunks(bytes) {

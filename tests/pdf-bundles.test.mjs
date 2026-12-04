@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { PDFDocument, PDFName, PDFString, PDFArray, PDFRawStream, decodePDFRawStream, StandardFonts } from 'pdf-lib';
-import { bundleMarginPdfs, deduplicatePdfImages, packagePdfBundles } from '../scripts/package-pdf-bundles.mjs';
+import { bundleMarginPdfs, bundleProjectPdfs, deduplicatePdfImages, packagePdfBundles } from '../scripts/package-pdf-bundles.mjs';
 import { fileRecord, hash, sourceFingerprint } from '../scripts/export-contract.mjs';
 import { getMarginConfig, marginKey } from '../posters/margins.mjs';
 
@@ -151,5 +151,116 @@ test('packaging updates only the opted-in project and is idempotent with complet
     const repeat = await packagePdfBundles({ directory, projects: [project, legacy], log: () => {} });
     assert.deepEqual(repeat, { projects: 0, savedBytes: 0 });
     assert.deepEqual(await readFile(manifestPath), manifestBytes);
+    const migrated = await packagePdfBundles({ directory, projects: [{ ...project, pdfPackaging: 'project-margins' }, legacy], log: () => {} });
+    assert.equal(migrated.projects, 1, 'an existing per-design bundle can be repackaged without rendering');
+    const afterMigration = JSON.parse(await readFile(manifestPath, 'utf8'));
+    assert.deepEqual(afterMigration.projects['bazaar-dec-2026'], legacyOutput);
+    const shared = afterMigration.projects['halal-poster'].projectBundle;
+    assert.equal(shared.pageCount, 11);
+    assert.deepEqual(shared.pageOrder, ['alam']);
+    const sharedPdf = await PDFDocument.load(await readFile(path.join(directory, shared.path)), { updateMetadata: false });
+    assert.equal(sharedPdf.getPageCount(), 11);
+    assert.equal(contentHash(sharedPdf.getPage(7)), (await fixture()).expected.get(7).content);
+    await assert.rejects(readFile(path.join(directory, 'exports/halal-poster/margins/alam.pdf')), { code: 'ENOENT' });
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('one project PDF preserves all six designs and eleven margins with shared exact image data', async () => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'poster-project-pdf-'));
+  try {
+    const { sources, expected } = await fixture();
+    const pageOrder = ['klasik', 'klasik-level-1', 'klasik-level-2', 'klasik-level-3', 'alam', 'persik-modern'];
+    const project = { id: 'halal-poster', title: 'Halal Poster', pdfPackaging: 'project-margins',
+      format: { widthMm: 210, heightMm: 297, marginMm: 4, dpi: 300 }, margins: { defaultMm: 4, maxMm: 10 },
+      pages: pageOrder.map(id => ({ id, name: id })) };
+    const output = { pageOrder, marginValues: allMargins, bundleMarginValues: customMargins, marginBundles: {}, modes: {} };
+    await mkdir(path.join(directory, 'data'), { recursive: true });
+    async function save(relative, bytes, extra = {}) {
+      await mkdir(path.dirname(path.join(directory, relative)), { recursive: true });
+      await writeFile(path.join(directory, relative), bytes);
+      return fileRecord(directory, relative, extra);
+    }
+    for (const mm of allMargins) output.modes[marginKey(mm, project)] = { marginMm: mm, pages: {} };
+    const prepared = [];
+    const obsoletePaths = [];
+    for (const pageId of pageOrder) {
+      for (const source of sources) {
+        const pdf = await PDFDocument.load(source.bytes, { updateMetadata: false });
+        for (const page of pdf.getPages()) page.node.set(PDFName.of('TestDesignId'), PDFString.of(pageId));
+        const bytes = await pdf.save();
+        prepared.push({ bytes, pageId, marginValues: source.marginValues });
+        const custom = source.marginValues.length > 1;
+        const mode = custom ? 'margins' : marginKey(source.marginValues[0], project);
+        const record = await save(`exports/${project.id}/${mode}/${pageId}.pdf`, bytes,
+          { pageCount: source.marginValues.length, ...(custom ? { marginValues: customMargins } : {}) });
+        obsoletePaths.push(record.path);
+        if (custom) output.marginBundles[pageId] = record;
+        for (const mm of source.marginValues) output.modes[marginKey(mm, project)].pages[pageId] = {
+          pdf: custom ? { bundlePath: record.path, pageIndex: customMargins.indexOf(mm) } : record,
+          png: { derivedFrom: 'pdf', width: 2480, height: 3508, dpi: 300 },
+        };
+      }
+    }
+    for (const mm of [0, 4]) {
+      const combined = await PDFDocument.create();
+      for (const source of prepared.filter(source => source.marginValues.length === 1 && source.marginValues[0] === mm)) {
+        const pdf = await PDFDocument.load(source.bytes, { updateMetadata: false });
+        for (const page of await combined.copyPages(pdf, [0])) combined.addPage(page);
+      }
+      const mode = marginKey(mm, project);
+      output.modes[mode].combinedPdf = await save(`exports/${project.id}/${mode}/all.pdf`, await combined.save(), { pageCount: 6 });
+      obsoletePaths.push(output.modes[mode].combinedPdf.path);
+    }
+    const legacyRecord = await save('exports/bazaar-dec-2026/none/maskot.pdf', sources[1].bytes);
+    const legacyOutput = { proof: 'unchanged legacy project', pdf: legacyRecord };
+    const manifestPath = path.join(directory, 'data/export-manifest.json');
+    await writeFile(manifestPath, JSON.stringify({ version: 3, sourceSha256: await sourceFingerprint(directory),
+      projects: { 'halal-poster': output, 'bazaar-dec-2026': legacyOutput } }));
+    const result = await packagePdfBundles({ directory, projects: [project, { id: 'bazaar-dec-2026' }], log: () => {} });
+    assert.equal(result.projects, 1);
+    assert(result.savedBytes > 0);
+    const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+    const packed = manifest.projects[project.id];
+    assert.equal(packed.pdfPackaging, 'project-margins');
+    assert.deepEqual(packed.marginBundles, {});
+    assert.deepEqual(packed.projectBundle.pageOrder, pageOrder);
+    assert.deepEqual(packed.projectBundle.marginValues, allMargins);
+    assert.equal(packed.projectBundle.pageCount, 66);
+    assert.equal(packed.projectBundle.path, `exports/${project.id}/margins/all.pdf`);
+    const bytes = await readFile(path.join(directory, packed.projectBundle.path));
+    assert.equal(bytes.length, packed.projectBundle.bytes);
+    assert.equal(hash(bytes), packed.projectBundle.sha256);
+    const pdf = await PDFDocument.load(bytes, { updateMetadata: false });
+    assert.equal(pdf.getPageCount(), 66);
+    const original = await PDFDocument.load(sources[0].bytes, { updateMetadata: false });
+    const pixels = doc => imageStreams(doc).map(stream => [hash(stream.contents), hash(decodePDFRawStream(stream).decode())]).sort();
+    assert.deepEqual(pixels(pdf), pixels(original), 'all six designs share one original RGB/alpha pair');
+    for (const [designIndex, pageId] of pageOrder.entries()) for (const mm of allMargins) {
+      const index = designIndex * 11 + mm;
+      const page = pdf.getPage(index);
+      assert.equal(page.node.get(PDFName.of('TestDesignId')).decodeText(), pageId);
+      assert.equal(contentHash(page), expected.get(mm).content);
+      assert.deepEqual(page.getMediaBox(), expected.get(mm).box);
+      assert.deepEqual(uriFor(page), expected.get(mm).uri);
+      const record = packed.modes[marginKey(mm, project)].pages[pageId];
+      assert.deepEqual(record.pdf, { bundlePath: packed.projectBundle.path, pageIndex: index,
+        pageCount: 1, widthMm: 210, heightMm: 297 });
+      assert.deepEqual(record.png, output.modes[marginKey(mm, project)].pages[pageId].png);
+    }
+    const extracted = await PDFDocument.create();
+    for (const page of await extracted.copyPages(pdf, [65, 0, 37])) extracted.addPage(page);
+    const selected = await PDFDocument.load(await extracted.save(), { updateMetadata: false });
+    assert.deepEqual(selected.getPages().map(page => page.node.get(PDFName.of('TestDesignId')).decodeText()), ['persik-modern', 'klasik', 'klasik-level-3']);
+    assert.deepEqual(selected.getPages().map(contentHash), [expected.get(10).content, expected.get(0).content, expected.get(4).content]);
+    for (const relative of obsoletePaths) await assert.rejects(readFile(path.join(directory, relative)), { code: 'ENOENT' });
+    for (const mode of ['none', 'print']) assert.equal(packed.modes[mode].combinedPdf, undefined);
+    assert.deepEqual(manifest.projects['bazaar-dec-2026'], legacyOutput);
+    assert.equal(hash(await readFile(path.join(directory, legacyRecord.path))), legacyRecord.sha256);
+    const beforeRepeat = await readFile(manifestPath);
+    assert.deepEqual(await packagePdfBundles({ directory, projects: [project], log: () => {} }), { projects: 0, savedBytes: 0 });
+    assert.deepEqual(await readFile(manifestPath), beforeRepeat);
+    assert.equal(hash(await readFile(path.join(directory, packed.projectBundle.path))), packed.projectBundle.sha256);
+    const direct = await bundleProjectPdfs({ sources: prepared, pageOrder, marginValues: allMargins, title: 'Halal Poster - All designs and print margins' });
+    assert.equal(hash(direct.bytes), packed.projectBundle.sha256, 'packaging has deterministic output');
   } finally { await rm(directory, { recursive: true, force: true }); }
 });

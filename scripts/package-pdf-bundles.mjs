@@ -9,6 +9,7 @@ import { DIST, ROOT, hash, loadProjects, safePath, selectProjects, sourceFingerp
 import { getMarginConfig, marginKey } from '../posters/margins.mjs';
 
 const PACKAGING = 'all-margins';
+const PROJECT_PACKAGING = 'project-margins';
 
 // Compare complete image resources, including color profiles and soft masks.
 // Only references change: original compressed image bytes remain untouched.
@@ -66,28 +67,28 @@ export function deduplicatePdfImages(document) {
   return duplicateRefs.length;
 }
 
-export async function bundleMarginPdfs({ sources, marginValues, title }) {
+async function bundlePdfPages({ sources, pageKeys, title, subject }) {
   const output = await PDFDocument.create();
   const pages = new Map();
   let originalDate;
   for (const source of sources) {
     const document = await PDFDocument.load(source.bytes, { updateMetadata: false });
-    assert.equal(document.getPageCount(), source.marginValues.length, 'Source PDF has an unexpected page count');
+    assert.equal(document.getPageCount(), source.pageKeys.length, 'Source PDF has an unexpected page count');
     originalDate ||= document.getCreationDate() || new Date(0);
     const copies = await output.copyPages(document, document.getPageIndices());
-    for (const [index, mm] of source.marginValues.entries()) {
-      assert(!pages.has(mm), `Duplicate margin page: ${mm}`);
-      pages.set(mm, copies[index]);
+    for (const [index, key] of source.pageKeys.entries()) {
+      assert(!pages.has(key), `Duplicate print page: ${key}`);
+      pages.set(key, copies[index]);
     }
   }
-  assert.equal(pages.size, marginValues.length, 'Source PDFs have missing or extra margins');
-  for (const mm of marginValues) {
-    assert(pages.has(mm), `Missing margin page: ${mm}`);
-    output.addPage(pages.get(mm));
+  assert.equal(pages.size, pageKeys.length, 'Source PDFs have missing or extra print pages');
+  for (const key of pageKeys) {
+    assert(pages.has(key), `Missing print page: ${key}`);
+    output.addPage(pages.get(key));
   }
   output.setTitle(title);
   output.setAuthor('Sweet Times');
-  output.setSubject(`Margins per side, in page order: ${marginValues.join(', ')} mm.`);
+  output.setSubject(subject);
   output.setCreator('Sweet Times Poster');
   output.setProducer('Sweet Times Poster - lossless margin packaging');
   output.setCreationDate(originalDate);
@@ -95,6 +96,24 @@ export async function bundleMarginPdfs({ sources, marginValues, title }) {
   const deduplicatedImages = deduplicatePdfImages(output);
   const bytes = await output.save({ useObjectStreams: true, addDefaultPage: false, updateFieldAppearances: false });
   return { bytes, deduplicatedImages };
+}
+
+export function bundleMarginPdfs({ sources, marginValues, title }) {
+  return bundlePdfPages({
+    sources: sources.map(source => ({ bytes: source.bytes, pageKeys: source.marginValues })),
+    pageKeys: marginValues, title,
+    subject: `Margins per side, in page order: ${marginValues.join(', ')} mm.`,
+  });
+}
+
+export function bundleProjectPdfs({ sources, pageOrder, marginValues, title }) {
+  assert.equal(new Set(pageOrder).size, pageOrder.length, 'Project PDF requires unique design IDs');
+  const key = (pageId, mm) => `${pageId}:${mm}`;
+  return bundlePdfPages({
+    sources: sources.map(source => ({ bytes: source.bytes, pageKeys: source.marginValues.map(mm => key(source.pageId, mm)) })),
+    pageKeys: pageOrder.flatMap(pageId => marginValues.map(mm => key(pageId, mm))), title,
+    subject: `Designs in order: ${pageOrder.join(', ')}. Each design contains margins per side: ${marginValues.join(', ')} mm.`,
+  });
 }
 
 async function verifiedBytes(directory, record) {
@@ -107,7 +126,7 @@ async function verifiedBytes(directory, record) {
 
 export async function packagePdfBundles({ directory = DIST, projects, log = console.log } = {}) {
   projects ||= await loadProjects();
-  const selected = projects.filter(project => project.pdfPackaging === PACKAGING);
+  const selected = projects.filter(project => [PACKAGING, PROJECT_PACKAGING].includes(project.pdfPackaging));
   if (!selected.length) return { projects: 0, savedBytes: 0 };
   const manifestPath = path.join(directory, 'data/export-manifest.json');
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
@@ -120,6 +139,71 @@ export async function packagePdfBundles({ directory = DIST, projects, log = cons
     const output = manifest.projects[project.id];
     if (!output) continue; // A targeted build may intentionally omit this project.
     const config = getMarginConfig(project);
+    const pageOrder = project.pages.map(page => page.id);
+    if (project.pdfPackaging === PROJECT_PACKAGING) {
+      const sharedPath = `exports/${project.id}/margins/all.pdf`;
+      const sharedTarget = safePath(directory, sharedPath);
+      if (output.pdfPackaging === PROJECT_PACKAGING) {
+        const record = output.projectBundle;
+        assert.deepEqual(output.bundleMarginValues, config.values);
+        assert.deepEqual(output.marginBundles, {});
+        assert.equal(record.path, sharedPath);
+        assert.deepEqual(record.pageOrder, pageOrder);
+        assert.deepEqual(record.marginValues, config.values);
+        assert.equal(record.pageCount, pageOrder.length * config.values.length);
+        await verifiedBytes(directory, record);
+        for (const [pageIndex, page] of project.pages.entries()) for (const [marginIndex, mm] of config.values.entries()) {
+          const pdf = output.modes[marginKey(mm, project)].pages[page.id].pdf;
+          assert.equal(pdf.bundlePath, record.path);
+          assert.equal(pdf.pageIndex, pageIndex * config.values.length + marginIndex);
+        }
+        for (const mm of [0, config.defaultMm]) assert(!output.modes[marginKey(mm, project)].combinedPdf);
+        log(`Retained packaged PDF for ${project.id}; all designs and margins are complete.`);
+        continue;
+      }
+      assert(!output.pdfPackaging || output.pdfPackaging === PACKAGING, `Unsupported existing PDF packaging: ${output.pdfPackaging}`);
+      const sources = [];
+      let originalBytes = 0;
+      const collect = async (record, pageId, marginValues) => {
+        assert(record?.path?.startsWith(`exports/${project.id}/`) && record.path.endsWith('.pdf'), `${project.id}: PDF record leaves its project`);
+        const bytes = await verifiedBytes(directory, record);
+        originalBytes += bytes.length;
+        removed.add(safePath(directory, record.path));
+        if (pageId !== undefined) sources.push({ bytes, pageId, marginValues });
+      };
+      for (const page of project.pages) {
+        const custom = output.marginBundles[page.id];
+        const storedMargins = output.pdfPackaging === PACKAGING ? config.values : config.bundleValues;
+        assert.deepEqual(custom.marginValues, storedMargins);
+        await collect(custom, page.id, storedMargins);
+        if (!output.pdfPackaging) for (const mm of [0, config.defaultMm]) {
+          await collect(output.modes[marginKey(mm, project)].pages[page.id].pdf, page.id, [mm]);
+        }
+      }
+      if (!output.pdfPackaging) for (const mm of [0, config.defaultMm]) {
+        await collect(output.modes[marginKey(mm, project)].combinedPdf);
+      }
+      const result = await bundleProjectPdfs({ sources, pageOrder, marginValues: config.values, title: `${project.title} - All designs and print margins` });
+      staged.push({ target: sharedTarget, bytes: result.bytes });
+      removed.delete(sharedTarget);
+      output.projectBundle = { path: sharedPath, bytes: result.bytes.length, sha256: hash(result.bytes),
+        pageCount: pageOrder.length * config.values.length, marginValues: config.values, pageOrder };
+      output.marginBundles = {};
+      output.pdfPackaging = PROJECT_PACKAGING;
+      output.bundleMarginValues = config.values;
+      for (const [pageIndex, page] of project.pages.entries()) for (const [marginIndex, mm] of config.values.entries()) {
+        output.modes[marginKey(mm, project)].pages[page.id].pdf = {
+          bundlePath: sharedPath, pageIndex: pageIndex * config.values.length + marginIndex, pageCount: 1,
+          widthMm: project.format.widthMm, heightMm: project.format.heightMm,
+        };
+      }
+      for (const mm of [0, config.defaultMm]) delete output.modes[marginKey(mm, project)].combinedPdf;
+      const projectSavings = originalBytes - result.bytes.length;
+      packagedProjects++;
+      savedBytes += projectSavings;
+      log(`Packaged ${project.id}: one ${output.projectBundle.pageCount}-page PDF, ${result.deduplicatedImages} duplicate image resources removed, ${(projectSavings / 1_000_000).toFixed(2)} MB saved without changing image bytes or page geometry.`);
+      continue;
+    }
     if (output.pdfPackaging === PACKAGING) {
       assert.deepEqual(output.bundleMarginValues, config.values);
       for (const page of project.pages) {

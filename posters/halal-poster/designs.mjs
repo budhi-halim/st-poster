@@ -30,8 +30,10 @@ const certificateCards = () => halalCertificates.map(({ suffix, id }) => {
   </figure>`;
 }).join('');
 
-function renderHalal(theme) {
-  return `<article class="hp-poster hp-${theme}">
+function renderHalal(theme, logoLevel) {
+  const variantClass = logoLevel ? ` hp-classic--level-${logoLevel.level}` : '';
+  const logoSizes = logoLevel ? ` style="--hp-classic-brand-width:${logoLevel.brandWidthMm}mm;--hp-classic-halal-height:${logoLevel.halalHeightMm}mm"` : '';
+  return `<article class="hp-poster hp-${theme}${variantClass}"${logoSizes}>
     <div class="hp-decoration" aria-hidden="true">${['tl','tr','bl','br'].map(botanicalSprig).join('')}</div>
     <div class="hp-layout">
       <div class="hp-brand"><img src="assets/brand/logo.png" width="2048" height="1228" alt="Sweet Times" decoding="sync"></div>
@@ -45,13 +47,26 @@ function renderHalal(theme) {
   </article>`;
 }
 
+// Visible Sweet Times width and complete Halal mark height, in millimetres.
+// Levels only change the two logos; the original composition remains page 1.
+export const classicLogoLevels = Object.freeze([
+  { level: 1, brandWidthMm: 100, halalHeightMm: 90 },
+  { level: 2, brandWidthMm: 84, halalHeightMm: 102 },
+  { level: 3, brandWidthMm: 68, halalHeightMm: 114 }
+]);
+
 export const halalDesigns = [
+  { id: 'klasik', name: 'Klasik', hasPhoto: false,
+    description: 'Komposisi asli: logo Sweet Times selebar 116 mm dan logo Halal setinggi 78 mm.',
+    render: () => renderHalal('classic') },
+  ...classicLogoLevels.map(logoLevel => ({
+    id: `klasik-level-${logoLevel.level}`, name: `Klasik — Level ${logoLevel.level}`, hasPhoto: false,
+    description: `Logo Sweet Times selebar ${logoLevel.brandWidthMm} mm dan logo Halal setinggi ${logoLevel.halalHeightMm} mm.`,
+    render: () => renderHalal('classic', logoLevel)
+  })),
   { id: 'alam', name: 'Alam', hasPhoto: false,
     description: 'Hijau alami dengan dedaunan, bidang gading, dan kedua logo berukuran besar.',
     render: () => renderHalal('nature') },
-  { id: 'klasik', name: 'Klasik', hasPhoto: false,
-    description: 'Kertas gading, bingkai emas tipis, dan tipografi serif yang klasik.',
-    render: () => renderHalal('classic') },
   { id: 'persik-modern', name: 'Persik Modern', hasPhoto: false,
     description: 'Warna persik Sweet Times, bentuk grafis sederhana, dan susunan dua logo yang tegas.',
     render: () => renderHalal('modern') }

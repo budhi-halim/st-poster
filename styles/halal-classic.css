@@ -47,7 +47,7 @@
   text-align: center;
 }
 .hp-classic .hp-brand {
-  width: min(116mm, 100%);
+  width: min(var(--hp-classic-brand-width, 116mm), 100%);
   justify-self: center;
 }
 
@@ -81,13 +81,13 @@
 .hp-classic .hp-cert-mark {
   display: grid;
   place-items: center;
-  min-height: 78mm;
+  min-height: var(--hp-classic-halal-height, 78mm);
   margin: 0;
   padding: 0;
 }
 .hp-classic .hp-cert-mark img {
   display: block;
-  height: 78mm;
+  height: var(--hp-classic-halal-height, 78mm);
   width: auto;
   max-width: 100%;
   object-fit: contain;

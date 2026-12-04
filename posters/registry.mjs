@@ -30,14 +30,14 @@ export const projects = [{
   id: 'halal-poster',
   title: 'Halal Poster',
   description: 'Poster sertifikasi halal Sweet Times dengan tiga kode QR sertifikat.',
-  summary: 'Sertifikasi halal Sweet Times · A4 · 3 desain',
+  summary: 'Sertifikasi halal Sweet Times · A4 · 6 desain',
   created: '2026-12-04',
   format: {name:'A4', widthMm:210, heightMm:297, marginMm:4, dpi:300},
   margins: {defaultMm:4, maxMm:10, validationMm:[0,1,5,10]},
   prebuiltPngPages: [],
-  pdfPackaging: 'all-margins',
+  pdfPackaging: 'project-margins',
   stylesheets: ['styles/halal-poster.css','styles/halal-nature.css','styles/halal-classic.css','styles/halal-modern.css'],
-  contentNote: 'Ketiga desain menampilkan logo Sweet Times, logo Halal Indonesia, serta tiga kode QR dan nomor sertifikat yang diberikan pemilik.',
+  contentNote: 'Klasik berada di halaman 1, diikuti tiga level ukuran logo. Alam dan Persik Modern berada di halaman 5–6. Semua desain memuat logo Sweet Times, logo Halal Indonesia, serta ketiga kode QR dan nomor sertifikat.',
   assetNote: 'Logo Sweet Times dan vektor Halal Indonesia yang sudah ada. Tiga gambar QR asli dari pemilik; nomor sertifikat telah dicocokkan dengan isi QR. Ornamen berupa vektor dan CSS.',
   pages: halalDesigns.map(({id,name,description,hasPhoto})=>({id,name,description,hasPhoto}))
 }, {
