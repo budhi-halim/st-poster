@@ -1,0 +1,161 @@
+/* Classic: quiet ivory, a fine double frame, and two large original marks.
+   All measurements belong to the print artwork, never the viewer viewport. */
+.hp-classic {
+  --hp-ink: #352c23;
+  --hp-gold: #a58a59;
+  color: var(--hp-ink);
+  background: #fffaf1;
+}
+
+.hp-classic::before,
+.hp-classic::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+.hp-classic::before {
+  inset: 4.5mm;
+  border: .35mm solid #8d744c;
+}
+.hp-classic::after {
+  inset: 6.5mm;
+  border: .16mm solid #c5b28d;
+}
+
+/* The classic sheet uses its own small geometric ornaments, not foliage. */
+.hp-classic .hp-decoration svg { display: none; }
+.hp-classic .hp-decoration::before,
+.hp-classic .hp-decoration::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 3mm;
+  height: 3mm;
+  border: .22mm solid var(--hp-gold);
+  background: #fffaf1;
+  transform: translateX(-50%) rotate(45deg);
+}
+.hp-classic .hp-decoration::before { top: 4mm; }
+.hp-classic .hp-decoration::after { bottom: 4mm; }
+
+.hp-classic .hp-layout {
+  padding: 14mm 14mm 12mm;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  row-gap: 4mm;
+  text-align: center;
+}
+.hp-classic .hp-brand {
+  width: min(116mm, 100%);
+  justify-self: center;
+}
+
+.hp-classic .hp-heading {
+  justify-self: center;
+  width: 100%;
+  padding: 2.3mm 0 2.6mm;
+  border-top: .18mm solid #c5b28d;
+  border-bottom: .18mm solid #c5b28d;
+}
+.hp-classic .hp-heading h1 {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .36em;
+  color: var(--hp-ink);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 29pt;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.hp-classic .hp-heading h1 span,
+.hp-classic .hp-heading h1 strong {
+  display: inline;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.hp-classic .hp-cert-mark {
+  display: grid;
+  place-items: center;
+  min-height: 78mm;
+  margin: 0;
+  padding: 0;
+}
+.hp-classic .hp-cert-mark img {
+  display: block;
+  height: 78mm;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.hp-classic .hp-certificates {
+  padding-top: 4mm;
+  border-top: .18mm solid #c5b28d;
+  background: transparent;
+}
+.hp-classic .hp-certificates-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5mm;
+  margin: 0 0 3mm;
+  padding: 0;
+}
+.hp-classic .hp-certificates-heading h2 {
+  color: var(--hp-ink);
+  font-family: Outfit, Arial, sans-serif;
+  font-size: 11pt;
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.hp-classic .hp-certificates-heading p {
+  color: #665746;
+  font-family: Outfit, Arial, sans-serif;
+  font-size: 10pt;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.hp-classic .hp-qr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 5mm;
+}
+.hp-classic .hp-qr-card {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
+}
+.hp-classic .hp-qr-card a { display: block; }
+.hp-classic .hp-qr-image {
+  display: block;
+  width: 44mm;
+  height: 44mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  object-fit: contain;
+}
+.hp-classic .hp-qr-card figcaption {
+  margin-top: 2mm;
+  color: var(--hp-ink);
+  font-family: Outfit, Arial, sans-serif;
+  font-size: 10pt;
+  font-weight: 450;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+}

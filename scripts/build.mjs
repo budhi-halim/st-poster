@@ -35,10 +35,27 @@ if (!preview && (reuseUrl || projectArgs.length)) {
 const directories = new Set(['app', 'assets', 'styles', 'src', 'posters', 'data', 'vendor', 'docs']);
 const rootExtensions = /\.(?:html|css|m?js|svg|ico|webmanifest)$/i;
 const legal = new Set(['LICENSE', 'LICENSE.txt', 'README.md', 'THIRD_PARTY_NOTICES.md']);
+// Originals remain in the repository and local previews. These unused source
+// copies are omitted only from deployment to keep the gallery within its
+// hosting budget; rendered poster assets and print exports are unchanged.
+const sourceOnlyAssets = new Set([
+  'assets/brand/logo-square.jpeg',
+  'assets/brand/mascot-original.jpg',
+  'assets/brand/mascot-ribbon.png',
+  'assets/brand/mascot-wordmark.png',
+  'assets/icons/instagram.svg',
+  'assets/icons/shopee.svg',
+  'assets/icons/whatsapp.svg',
+  'assets/photos/tempe-chips.jpeg',
+  'assets/photos/tempe-higienis-assortment.jpeg',
+]);
 for (const entry of await readdir(ROOT, { withFileTypes: true })) {
   if ((entry.isDirectory() && directories.has(entry.name)) ||
       (entry.isFile() && (rootExtensions.test(entry.name) || legal.has(entry.name)))) {
-    await cp(path.join(ROOT, entry.name), path.join(DIST, entry.name), { recursive: true });
+    await cp(path.join(ROOT, entry.name), path.join(DIST, entry.name), {
+      recursive: true,
+      filter: source => preview || !sourceOnlyAssets.has(path.relative(ROOT, source).split(path.sep).join('/')),
+    });
   }
 }
 await mkdir(path.join(DIST, 'data'), { recursive: true });

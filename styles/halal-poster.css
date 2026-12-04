@@ -1,0 +1,79 @@
+/* All dimensions belong to the physical A4 artwork, not the screen. */
+.hp-poster {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: #332b24;
+  background: #faf7ef;
+  font-family: Outfit, Arial, sans-serif;
+  font-synthesis: none;
+}
+.hp-layout {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 10mm 10mm 11mm;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 5mm;
+}
+.hp-brand {
+  position: relative;
+  width: min(118mm, 100%);
+  aspect-ratio: 1775 / 1111;
+  margin-inline: auto;
+  overflow: hidden;
+}
+/* Crop only transparent outer padding, keeping the original logo's pixels
+   and proportions. Its visible bounds are 97,65..1872,1176 in the source. */
+.hp-brand > img {
+  position: absolute;
+  display: block;
+  left: calc(-97 / 1775 * 100%);
+  top: calc(-65 / 1111 * 100%);
+  width: calc(2048 / 1775 * 100%);
+  height: calc(1228 / 1111 * 100%);
+  max-width: none;
+}
+.hp-heading { text-align: center; }
+.hp-heading h1 {
+  font: 500 30pt/1.12 Outfit, Arial, sans-serif;
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+.hp-heading strong { font-weight: 700; }
+.hp-cert-mark { display: grid; place-items: center; min-height: 0; }
+.hp-cert-mark > img { display: block; height: 78mm; width: auto; max-width: 100%; }
+.hp-certificates { min-width: 0; }
+.hp-certificates-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3mm;
+  margin-bottom: 3mm;
+}
+.hp-certificates-heading h2 { font: 500 12pt/1.2 Outfit, Arial, sans-serif; }
+.hp-certificates-heading p { font: 400 10.5pt/1.2 Outfit, Arial, sans-serif; }
+.hp-qr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5mm; }
+.hp-qr-card { margin: 0; min-width: 0; text-align: center; }
+.hp-qr-card a { display: block; width: 44mm; margin-inline: auto; background: #fff; }
+.hp-qr-image { display: block; width: 44mm; height: 44mm; object-fit: contain; background: #fff; }
+.hp-qr-card figcaption {
+  margin-top: 2mm;
+  font: 400 10pt/1.2 Outfit, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  letter-spacing: .01em;
+}
+.hp-decoration { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hp-sprig { position: absolute; width: 53mm; height: auto; }
+.hp-sprig--tl { top: -22mm; left: -19mm; transform: rotate(124deg); }
+.hp-sprig--tr { top: -29mm; right: -18mm; transform: rotate(213deg); }
+.hp-sprig--bl { bottom: -23mm; left: -22mm; transform: rotate(17deg); }
+.hp-sprig--br { bottom: -25mm; right: -24mm; transform: rotate(-43deg); }
+.hp-stem { stroke: #597350; stroke-width: 3; stroke-linecap: round; }
+.hp-leaves { fill: #7e966b; stroke: #68865c; stroke-width: 1; }
+.hp-leaves path:nth-child(even) { fill: #adc09a; }
+.hp-veins { stroke: #e7efdb; stroke-width: 1.5; stroke-linecap: round; opacity: .8; }
+.hp-seeds { fill: #c8b475; }

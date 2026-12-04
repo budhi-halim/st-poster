@@ -6,7 +6,9 @@ This guide is for people authorized to maintain the Sweet Times poster collectio
 
 A project is a named collection; a page is one downloadable composition within it. **Bazaar Dec 2026** contains 13 A4 menu designs. Page 1 is the revised **Maskot** and page 2 is its new **Maskot — Mayo** duplicate. The eleven older designs shift to pages **3–13**, keeping their original content and styling.
 
-The current page order is **Maskot, Maskot — Mayo, Maskot — Sorotan, Maskot — Kartu, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. The new page uses a unique stable ID; existing page IDs remain untouched.
+**Halal Poster** is a separate three-page A4 project, ordered **Alam** (`alam`), **Klasik** (`klasik`), and **Persik Modern** (`persik-modern`). It uses **0–10 mm per-side margins**, default **4 mm**, and layout/visual checks only at **0, 1, 5, and 10 mm**. Its addition does not change any Christmas Tag or Bazaar page.
+
+The Bazaar page order is **Maskot, Maskot — Mayo, Maskot — Sorotan, Maskot — Kartu, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. The new page uses a unique stable ID; existing page IDs remain untouched.
 
 **Christmas Tag** is a separate nine-page project at **50 × 70 mm**. Its order is **Holly Arch — Logo A, Holly Arch — Logo B, Holly Arch — Logo C, Holly Arch — Logo D, Botanical Reference, Wreath Seal, Nordic Stars, Ribbon Corner, Midnight Star**. Original design 4, Holly Arch, moves to page 1 with three additional logo variants; the other five originals retain their content and relative order on pages 5–9. Its margins are **0–3 mm per side**, with **2 mm** as the default nonzero margin. The owner's requested layout/visual checks are **0, 1, 3 mm**; generate 2 mm exports but omit a separate 2 mm layout check. This does not change the Bazaar project's thirteen designs or its A4 settings.
 
@@ -103,6 +105,22 @@ For each new design:
 5. Apply the project's requested validation policy. For A4, review 0, 4 and 10 mm visually and validate all integer margins. For Christmas Tag, check 0, 1 and 3 mm and skip the separate 2 mm layout/visual check.
 
 Decorative art may be intentionally clipped at the artwork boundary. In print-margin mode, nothing may spill into the white margin. Text, logos, prices, food images, and QR codes must never be clipped to solve a spacing problem. If content does not fit, revise spacing or structure; do not silently hide it.
+
+## Halal Poster copy and artwork
+
+Every design must show both existing marks prominently: `assets/brand/logo.png` and `assets/brand/halal-indonesia-black.svg`. Preserve their artwork, colors, wording, and proportions. Alam uses natural green and botanical vector motifs; Klasik uses ivory, a fine gold frame, and serif typography; Persik Modern uses Sweet Times peach and simple graphic shapes. Decorations are SVG/CSS, and source files are `posters/halal-poster/designs.mjs`, `styles/halal-poster.css`, and the three theme stylesheets `halal-nature.css`, `halal-classic.css`, and `halal-modern.css`.
+
+All three pages include these unchanged owner-supplied images and exact certificate numbers, in this order:
+
+| QR image | Certificate number |
+| --- | --- |
+| `assets/halal-poster/524.webp` | `ID31110019371010524` |
+| `assets/halal-poster/825.webp` | `ID31410025626320825` |
+| `assets/halal-poster/826.webp` | `ID31110079383030826` |
+
+Keep each entire QR square and its quiet zone visible, preserve its aspect ratio, and keep decorations outside it. Certificate numbers remain editable text. The shared `halalCertificates` array supplies every design; do not invent certificate details or change the mapping between an image and its number.
+
+Declare `margins: {defaultMm:4, maxMm:10, validationMm:[0,1,5,10]}` and `prebuiltPngPages: []`. Export all eleven margins for each design, but run layout and visual checks only at the four requested margins. Every PDF remains exactly **210 × 297 mm**; PNG downloads are rendered from the selected full-quality PDF at **2480 × 3508 px, 300 DPI**. These settings preserve the existing projects' margins and export behavior.
 
 ## Christmas Tag copy and artwork
 
@@ -276,16 +294,20 @@ Self-host production fonts in `assets/fonts/` and retain their license files. A 
 The build renders each project's supported margins from the original HTML/CSS artboards and applies its declared layout-check policy. For Bazaar, this means all eleven integer margins from 0 to 10 mm. Every A4 margin variant provides:
 
 - A **210 × 297 mm PDF** rendered directly from HTML/CSS, preserving text and vector shapes where the browser supports them. Included decorative art, food images and raster logos retain their source resolution.
-- A **2480 × 3508 px PNG at 300 DPI**. For final designs 1–2, the 0 and 4 mm PNG files are prebuilt. Other PNG downloads are rendered at that fixed pixel size from their full-quality vector PDF page in the browser. They are never enlarged gallery previews.
+- A **2480 × 3508 px PNG at 300 DPI**. For Bazaar's final designs 1–2, the 0 and 4 mm PNG files are prebuilt. Other PNG downloads are rendered at that fixed pixel size from their full-quality vector PDF page in the browser. They are never enlarged gallery previews.
 - A 1400 px WebP viewer preview and 600 px thumbnail, used only for browsing.
 
 The thirteen-page collection produces **143 margin variants**. The 0 and 4 mm PDFs retain their direct file URLs. A separate nine-page PDF bundle for each design stores the custom margins in ascending order: **1, 2, 3, 5, 6, 7, 8, 9, 10 mm**. Use `BUNDLE_MARGIN_VALUES` and `bundlePageIndex()`; the PDF page index is not the margin value. The download module extracts the requested page, preserving exact physical dimensions and vector content. Printing all margins in one browser operation shares embedded fonts and images, keeping the site within its hosting budget without reducing artwork quality. The `none` and `print` per-page PDFs, final-design PNGs, and all-page PDFs retain their stable URLs.
+
+Halal Poster adds **33 margin variants**: three designs × eleven margins. Its custom bundles contain the same nine nondefault margins as Bazaar. Individual and combined PDFs are prebuilt for 0 and 4 mm; all Halal PNG downloads are derived from their selected PDFs. Its layout-check policy remains **0, 1, 5, 10 mm** only.
 
 For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. Christmas Tag provides 36 variants: nine pages × four margins, exact 50 × 70 mm PDFs, and 591 × 827 px PNGs at 300 DPI. Its custom bundles contain only 1 and 3 mm. Use `getMarginConfig(project).bundleValues` and `bundlePageIndex(value, project)` for project-specific extraction.
 
 Export manifest version 3 records direct files, preview files, bundle paths, custom page indices, validated margin values, and project input/render fingerprints. Downloaded PNGs carry their DPI in a PNG `pHYs` chunk. Downloads and ZIP archives always use the print resources, never the displayed preview, a scaled iframe, or a canvas sized from the user's screen.
 
 A changed poster, font, asset, menu value, or margin rule requires regenerating its exports before publication. Keep the shipped gallery, export metadata, and actual files from the same build. Do not manually edit generated output to hide a source problem.
+
+Deployment packaging omits the nine unused source/reference assets listed in `scripts/build.mjs`, saving space without altering rendered assets or print downloads. Originals remain tracked in the repository and are copied into local preview builds. If a future design uses an excluded asset, remove it from that exclusion set before publishing.
 
 ## Review before publishing
 

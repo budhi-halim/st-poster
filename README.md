@@ -2,7 +2,7 @@
 
 The HTML/CSS source and view-only gallery for Sweet Times posters. All future Sweet Times poster projects belong here. Designs remain editable as code, and downloads are generated at fixed print dimensions independently of the viewer's screen or zoom.
 
-**Projects:** Christmas Tag · 9 gift tags at 5 × 7 cm; Bazaar Dec 2026 · 13 A4 menu designs.
+**Projects:** Halal Poster · 3 A4 certification posters; Christmas Tag · 9 gift tags at 5 × 7 cm; Bazaar Dec 2026 · 13 A4 menu designs.
 
 [Gallery address](https://budhi-halim.github.io/st-poster/) · [Authoring guide](docs/authoring.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -21,9 +21,23 @@ Viewing uses separate, predecoded WebP previews. Once the active page is ready, 
 | One page | One full-resolution PNG | One PDF at the project's declared page size |
 | Multiple pages or all pages | A ZIP with one PNG per page | One combined PDF, or a ZIP with one PDF per page |
 
-Margins are chosen **per side**, in 1 mm steps, and remembered separately for each project. **Christmas Tag** supports **0–3 mm**, default **2 mm**, leaving a **46 × 66 mm** design area within a **50 × 70 mm** sheet. **Bazaar Dec 2026** retains **0–10 mm**, default **4 mm**, leaving **202 × 289 mm** inside A4. The switch turns margins off and restores that project's last nonzero value. Typography and layout respond to the available artwork area. The preview and download use the same selection.
+Margins are chosen **per side**, in 1 mm steps, and remembered separately for each project. **Christmas Tag** supports **0–3 mm**, default **2 mm**, leaving a **46 × 66 mm** design area within a **50 × 70 mm** sheet. **Halal Poster** and **Bazaar Dec 2026** support **0–10 mm**, default **4 mm**, leaving **202 × 289 mm** inside A4. The switch turns margins off and restores that project's last nonzero value. Typography and layout respond to the available artwork area. The preview and download use the same selection.
 
-For the current A4 collection, PNG downloads are **2480 × 3508 px at 300 DPI** and PDFs are **210 × 297 mm**. PDFs retain browser-rendered text and vector shapes; included illustrations, food images and raster brand assets retain their source detail. The two final pages have prebuilt PNGs for the 0 and 4 mm defaults. Other PNGs are rendered from the exact selected print PDF at 300 DPI, with physical-resolution metadata added to the output. Custom PDFs are extracted from per-design bundles that share image/font resources to keep the static site within its hosting limit. Gallery previews are never used as download sources. Screen size, display zoom, and device-pixel ratio do not affect exported dimensions.
+For the A4 projects, PNG downloads are **2480 × 3508 px at 300 DPI** and PDFs are **210 × 297 mm**. PDFs retain browser-rendered text and vector shapes; included illustrations, food images and raster brand assets retain their source detail. The two final Bazaar pages have prebuilt PNGs for the 0 and 4 mm defaults. Other PNGs are rendered from the exact selected print PDF at 300 DPI, with physical-resolution metadata added to the output. Custom PDFs are extracted from per-design bundles that share image/font resources to keep the static site within its hosting limit. Gallery previews are never used as download sources. Screen size, display zoom, and device-pixel ratio do not affect exported dimensions.
+
+## Halal Poster
+
+The three A4 designs are **Alam** (`alam`, natural green with foliage), **Klasik** (`klasik`, ivory and gold with serif type), and **Persik Modern** (`persik-modern`, Sweet Times peach with simple graphic shapes). Every page gives the original Sweet Times logo and the existing black Halal Indonesia mark prominent placement and includes all three supplied QR images with their matching certificate numbers:
+
+| Original QR file | Certificate number |
+| --- | --- |
+| `assets/halal-poster/524.webp` | `ID31110019371010524` |
+| `assets/halal-poster/825.webp` | `ID31410025626320825` |
+| `assets/halal-poster/826.webp` | `ID31110079383030826` |
+
+The original `assets/brand/logo.png`, `assets/brand/halal-indonesia-black.svg`, and QR image files are preserved. Decorations use SVG and CSS. Each QR retains its complete square and quiet zone, and its certificate number remains editable text.
+
+Margins run from **0 to 10 mm per side**, with **4 mm** as the default. All **33 margin variants** are exported; layout and visual checks use only **0, 1, 5, and 10 mm** as requested. `prebuiltPngPages: []` keeps PNGs generated on demand from their selected print PDFs at the full **2480 × 3508 px, 300 DPI** resolution. Source: `posters/halal-poster/designs.mjs` and the four `styles/halal-*.css` files. The existing Christmas Tag and Bazaar designs remain unchanged.
 
 ## Christmas Tag
 
@@ -116,6 +130,7 @@ Use the full build before publication. The preview-only command can intentionall
 | `assets/products/` | Seven generated food PNGs; two event assets serve Album, and the original five are preserved |
 | `assets/art/` | Generated themed artwork and textures used within HTML/CSS compositions |
 | `assets/christmas-tag/` | Six text-free Christmas illustrations; tag wording remains in editable code |
+| `assets/halal-poster/` | Three unchanged owner-supplied QR images for the Halal Poster project |
 | `assets/photos/` | Unchanged original Sweet Times photographs retained as appearance references |
 | `assets/fonts/` | Self-hosted fonts and their licenses |
 | `scripts/` | Local server, build, export, and validation |
@@ -124,6 +139,8 @@ Use the full build before publication. The preview-only command can intentionall
 | `dist/` | Generated static site; do not hand-edit |
 
 The build writes print exports to `dist/exports/<project>/<mode>/`, previews to `dist/previews/<project>/<mode>/`, thumbnails to `dist/thumbnails/<project>/<mode>/`, and file metadata to `dist/data/export-manifest.json`. The manifest records paths, byte sizes, checksums, page order, dimensions, and project-specific margin settings. Selected downloads are assembled from these original files. A combined all-page PDF is generated for `none` and `print`; custom margins are assembled from the per-design bundles.
+
+Deployment omits the nine unused source/reference assets listed in `scripts/build.mjs` to stay within the hosting budget. Their originals remain in the repository and local preview builds; all assets used by the current posters and all print downloads are retained.
 
 To add a project or change a layout, follow [Authoring Sweet Times posters](docs/authoring.md). Poster layout responds only to the declared page format and margin mode. Responsive gallery behavior must not cause a poster to reflow with the viewport.
 

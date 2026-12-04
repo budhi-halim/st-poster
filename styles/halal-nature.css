@@ -1,0 +1,21 @@
+.hp-nature { background: #d9e4d0; color: #244b35; }
+.hp-nature::before {
+  content: '';
+  position: absolute;
+  inset: 7mm;
+  background: #fcfcf4;
+  border: .3mm solid #b7c7a7;
+  border-radius: 78mm 78mm 8mm 8mm;
+}
+.hp-nature .hp-layout { padding: 12mm 12mm 13mm; gap: 4mm; }
+.hp-nature .hp-brand { width: min(118mm, 100%); }
+.hp-nature .hp-heading h1 { font-size: 28pt; letter-spacing: .015em; }
+.hp-nature .hp-cert-mark { padding-bottom: 2mm; }
+.hp-nature .hp-cert-mark > img { height: 78mm; }
+.hp-nature .hp-certificates { padding-top: 4mm; border-top: .3mm solid #acbf99; }
+.hp-nature .hp-certificates-heading h2 { letter-spacing: .06em; text-transform: uppercase; font-size: 11.5pt; }
+.hp-nature .hp-certificates-heading p { color: #466348; }
+.hp-nature .hp-qr-card a { outline: .25mm solid #d4ddc9; }
+.hp-nature .hp-qr-card figcaption { color: #254532; }
+.hp-nature .hp-sprig { opacity: .9; }
+.hp-nature .hp-sprig--bl, .hp-nature .hp-sprig--br { opacity: .65; }

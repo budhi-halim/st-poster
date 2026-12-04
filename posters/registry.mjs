@@ -2,6 +2,7 @@ import { designsA } from './bazaar-dec-2026/designs-a.mjs';
 import { designsB } from './bazaar-dec-2026/designs-b.mjs';
 import { renderMaskotEvent, renderMaskotRevised, renderMaskotMayo } from './bazaar-dec-2026/maskot-event.mjs';
 import { christmasDesigns } from './christmas-tag/designs.mjs';
+import { halalDesigns } from './halal-poster/designs.mjs';
 
 const maskotVariants = [
   { id:'maskot-2', name:'Maskot — Sorotan', hasPhoto:false,
@@ -24,8 +25,21 @@ export const designs = [
   ...allDesigns.filter(design => !selectedIds.includes(design.id))
 ];
 // Page IDs are scoped to their project, so another collection can reuse a name.
-export const collections = new Map([['bazaar-dec-2026', designs], ['christmas-tag', christmasDesigns]]);
+export const collections = new Map([['bazaar-dec-2026', designs], ['christmas-tag', christmasDesigns], ['halal-poster', halalDesigns]]);
 export const projects = [{
+  id: 'halal-poster',
+  title: 'Halal Poster',
+  description: 'Poster sertifikasi halal Sweet Times dengan tiga kode QR sertifikat.',
+  summary: 'Sertifikasi halal Sweet Times · A4 · 3 desain',
+  created: '2026-12-04',
+  format: {name:'A4', widthMm:210, heightMm:297, marginMm:4, dpi:300},
+  margins: {defaultMm:4, maxMm:10, validationMm:[0,1,5,10]},
+  prebuiltPngPages: [],
+  stylesheets: ['styles/halal-poster.css','styles/halal-nature.css','styles/halal-classic.css','styles/halal-modern.css'],
+  contentNote: 'Ketiga desain menampilkan logo Sweet Times, logo Halal Indonesia, serta tiga kode QR dan nomor sertifikat yang diberikan pemilik.',
+  assetNote: 'Logo Sweet Times dan vektor Halal Indonesia yang sudah ada. Tiga gambar QR asli dari pemilik; nomor sertifikat telah dicocokkan dengan isi QR. Ornamen berupa vektor dan CSS.',
+  pages: halalDesigns.map(({id,name,description,hasPhoto})=>({id,name,description,hasPhoto}))
+}, {
   id: 'christmas-tag',
   title: 'Christmas Tag',
   description: 'Empat variasi logo Holly Arch di awal, diikuti lima desain tag Natal lainnya.',

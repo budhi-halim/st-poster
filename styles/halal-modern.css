@@ -1,0 +1,182 @@
+/* Modern Peach: a bold title, generous brand mark, and a tall ivory field
+   for the Halal mark. Physical sizes are independent of the viewer. */
+.hp-poster.hp-modern {
+  color: #43291f;
+  background: #fdcfbb;
+  font-family: Outfit, Arial, sans-serif;
+}
+
+.hp-modern .hp-decoration {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hp-modern .hp-sprig { display: none; }
+.hp-modern .hp-decoration::before {
+  content: '';
+  position: absolute;
+  width: 214mm;
+  height: 214mm;
+  top: -92mm;
+  right: -80mm;
+  border: .35mm solid rgba(131, 65, 40, .24);
+  border-radius: 50%;
+}
+.hp-modern .hp-decoration::after {
+  content: '';
+  position: absolute;
+  width: 115mm;
+  height: 115mm;
+  left: -71mm;
+  top: 110mm;
+  border-radius: 50%;
+  background: #efb397;
+}
+
+.hp-modern .hp-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  height: 100%;
+  padding: 12mm 10mm 11mm;
+  grid-template-columns: minmax(0, 1fr) 62mm;
+  grid-template-rows: auto minmax(112mm, 1fr) auto;
+  grid-template-areas:
+    'heading heading'
+    'brand mark'
+    'certificates certificates';
+  column-gap: 7mm;
+  row-gap: 7mm;
+}
+
+.hp-modern .hp-heading {
+  grid-area: heading;
+  margin: 0;
+  padding-inline: 1mm;
+  text-align: left;
+}
+.hp-modern .hp-heading::before {
+  content: '';
+  display: block;
+  width: 24mm;
+  height: 1.3mm;
+  margin-bottom: 5mm;
+  border-radius: 1mm;
+  background: #a14d31;
+}
+.hp-modern .hp-heading h1 {
+  display: flex;
+  flex-direction: column;
+  gap: 2.3mm;
+  margin: 0;
+  font-family: Outfit, Arial, sans-serif;
+  color: #43291f;
+}
+.hp-modern .hp-heading h1 > span {
+  display: block;
+  font-size: 14.5pt;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: .22em;
+}
+.hp-modern .hp-heading h1 > strong {
+  display: block;
+  font-size: 67pt;
+  font-weight: 700;
+  line-height: .94;
+  letter-spacing: -.035em;
+}
+
+.hp-modern .hp-brand {
+  grid-area: brand;
+  place-self: center;
+  width: min(118mm, 100%);
+  margin: 0;
+}
+.hp-modern .hp-cert-mark {
+  grid-area: mark;
+  place-self: center;
+  display: grid;
+  place-items: center;
+  width: 62mm;
+  height: 108mm;
+  margin: 0;
+  padding: 7mm 0 8mm;
+  border: .25mm solid rgba(135, 79, 48, .15);
+  border-radius: 32mm;
+  background: #fffaf3;
+}
+.hp-modern .hp-cert-mark > img {
+  display: block;
+  width: auto;
+  height: 91mm;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.hp-modern .hp-certificates {
+  grid-area: certificates;
+  margin: 0;
+  padding: 7mm 5mm 6mm;
+  border-radius: 5mm;
+  background: #fffdf9;
+}
+.hp-modern .hp-certificates-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4mm;
+  padding-bottom: 3.5mm;
+  margin-bottom: 4mm;
+  border-bottom: .25mm solid #eadacd;
+}
+.hp-modern .hp-certificates-heading h2 {
+  margin: 0;
+  font-family: Outfit, Arial, sans-serif;
+  font-size: 14pt;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+.hp-modern .hp-certificates-heading p {
+  margin: 0;
+  color: #6e5041;
+  font-size: 10.5pt;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.hp-modern .hp-qr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4mm;
+}
+.hp-modern .hp-qr-card {
+  margin: 0;
+  text-align: center;
+}
+.hp-modern .hp-qr-card > a {
+  display: block;
+  width: 44mm;
+  height: 44mm;
+  margin-inline: auto;
+  background: white;
+}
+.hp-modern .hp-qr-image {
+  display: block;
+  width: 44mm;
+  height: 44mm;
+  object-fit: contain;
+}
+.hp-modern .hp-qr-card figcaption {
+  margin-top: 2mm;
+  color: #43291f;
+  font-family: Outfit, Arial, sans-serif;
+  font-size: 10pt;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

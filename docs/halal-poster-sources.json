@@ -1,0 +1,33 @@
+{
+  "project": "halal-poster",
+  "provided_at": "2026-12-04",
+  "purpose": "Sweet Times halal-certification signage, as requested by the owner.",
+  "logos": [
+    {"path": "assets/brand/logo.png", "note": "Existing original Sweet Times logo, unchanged. CSS excludes only transparent padding."},
+    {"path": "assets/brand/halal-indonesia-black.svg", "note": "Existing sharp black Halal Indonesia vector from the poster collection, unchanged; see halal-logo.json."}
+  ],
+  "certificates": [
+    {
+      "id": "ID31110019371010524",
+      "path": "assets/halal-poster/524.webp",
+      "sha256": "8d6aaf53268f84256d2a6a163c9b360579865bf01cc840ad07fb91b35998a9b4",
+      "decoded_url": "https://bpjph.halal.go.id/sertifikat/sertifikat?pagination[page]=1&pagination[perPage]=1000&filter[NoSertifikat]=ID31110019371010524"
+    },
+    {
+      "id": "ID31410025626320825",
+      "path": "assets/halal-poster/825.webp",
+      "sha256": "7a25ee942cce898afd12939cfd2c66bacd7cb1b03a5c516027cb8a974ea92536",
+      "decoded_url": "https://bpjph.halal.go.id/sertifikat/sertifikat?pagination[page]=1&pagination[perPage]=1000&filter[NoSertifikat]=ID31410025626320825"
+    },
+    {
+      "id": "ID31110079383030826",
+      "path": "assets/halal-poster/826.webp",
+      "sha256": "107cdaa44047e150183ec912245e08a5cd16307db10a2ca926321db45dabcdc0",
+      "decoded_url": "https://bpjph.halal.go.id/sertifikat/sertifikat?pagination[page]=1&pagination[perPage]=1000&filter[NoSertifikat]=ID31110079383030826"
+    }
+  ],
+  "qr_policy": "All three user-provided 1600 × 1600 RGB WebP files are copied byte-for-byte, including their white quiet zones and center logos. Every design includes all three files and their full corresponding IDs. Do not crop, restyle, recolor, or regenerate a QR code.",
+  "qr_check": "Original files and 40/42/44/46 mm digital raster equivalents at 300 DPI decoded to the corresponding supplied certificate IDs using libzbar. This is a digital decode check, not a physical-print scan or an independent check of certificate status.",
+  "decorations": "New code-native vector botanical sprigs and CSS shapes; no Christmas elements or generated bitmap backgrounds.",
+  "format": {"width_mm": 210, "height_mm": 297, "dpi": 300, "default_margin_mm": 4, "maximum_margin_mm": 10, "layout_check_margins_mm": [0, 1, 5, 10]}
+}
