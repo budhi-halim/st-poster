@@ -1,0 +1,61 @@
+{
+  "generatedOn": "2026-12-09",
+  "generator": "OpenAI built-in image_gen tool",
+  "useCase": "ads-marketing",
+  "purpose": "Text-free Christmas Tag — Front illustrations. Brand logo, greeting, To/From writing fields, and contact text are separately typeset.",
+  "reference": {
+    "fileName": "1000149785.jpg",
+    "role": "General festive red/green direction for festive-red; refined composition, not an identical copy.",
+    "directImageInput": false,
+    "sha256": "e528663318c10b2f602ef56a3ae4be903a89b37ff90382feb4de460d86280328"
+  },
+  "optimization": {
+    "operation": "Proportional downsample and JPEG encoding only; no creative image edits.",
+    "targetPixels": [
+      1000,
+      1400
+    ],
+    "quality": 94,
+    "chromaSubsampling": "4:4:4",
+    "encoder": "Sharp / mozjpeg",
+    "minimumEffectiveDpiAt50By70Mm": 508
+  },
+  "assets": [
+    {
+      "id": "festive-red",
+      "file": "assets/christmas-tag-front/festive-red.jpg",
+      "originalGeneratedFile": "/workspace/scratch/eff00bb761ae/generated_images/exec-64616fd3-e766-43e0-8b6f-703110768c4b.png",
+      "prompt": "Use case: ads-marketing. Asset type: TEXT-FREE decorative background for a small premium Christmas gift tag, exact 5:7 portrait aspect ratio, full flat 50 x 70 mm artwork. This is only the background: an existing logo, greeting, writing fields, and contacts will be typeset separately. Keep the entire center x12%-88%, y3%-84% exceptionally clean and empty. Top center x25%-75%, y2%-23% must be plain for a brand logo. Greeting area x12%-88%, y25%-56% must remain plain. Two white writing panels will later occupy x7%-93%,y64%-84%: do not draw those panels. Footer x16%-84%,y86%-98% must be empty and plain for later contact text. Decorations are confined to narrow outer edges x0%-10% and90%-100%, top corners, and bottom corners. The image itself fills every edge. NO text, lettering, numerals, logo, watermark, holes, ribbon tied through a hole, card mockup, perspective, drop shadows around a card, or objects outside the image. Refined crisp illustration, good at 5 cm width, subtle paper finish, opaque background. Primary request: a refined interpretation of festive red Christmas stationery with green ornaments and trees. Uniform rich red approximately #b51e27, a restrained green hanging bauble in each upper corner, very narrow cropped evergreen branches or tree edges along the outer side edges, two or three tiny antique-gold stars near edges. Painted illustration with natural delicate evergreen texture and tasteful warm-gold accents. Simplify the festive composition: no Santa characters, no snow scattered through the center, no large gifts, no heavy frame. The central red field is clean, calm, and open, with no gradients or mottling that would compete with the later lettering.",
+      "referenceUsed": true,
+      "width": 1000,
+      "height": 1400,
+      "bytes": 169917,
+      "sha256": "57003edbb9301b06f469093a6273d45d5487986efa6d3f76f162aff3f7135419",
+      "centerBackgroundColor": "#a3111b"
+    },
+    {
+      "id": "evergreen",
+      "file": "assets/christmas-tag-front/evergreen.jpg",
+      "originalGeneratedFile": "/workspace/scratch/eff00bb761ae/generated_images/exec-087b150c-5dbd-455d-b220-805b5d2d38dc.png",
+      "prompt": "Use case: ads-marketing. Asset type: TEXT-FREE decorative background for a small premium Christmas gift tag, exact 5:7 portrait aspect ratio, full flat 50 x 70 mm artwork. This is only the background: an existing logo, greeting, writing fields, and contacts will be typeset separately. Keep the entire center x12%-88%, y3%-84% exceptionally clean and empty. Top center x25%-75%, y2%-23% must be plain for a brand logo. Greeting area x12%-88%, y25%-56% must remain plain. Two white writing panels will later occupy x7%-93%,y64%-84%: do not draw those panels. Footer x16%-84%,y86%-98% must be empty and plain for later contact text. Decorations are confined to narrow outer edges x0%-10% and90%-100%, top corners, and bottom corners. The image itself fills every edge. NO text, lettering, numerals, logo, watermark, holes, ribbon tied through a hole, card mockup, perspective, drop shadows around a card, or objects outside the image. Refined crisp illustration, good at 5 cm width, subtle paper finish, opaque background. Primary request: refined botanical Christmas stationery. Warm ivory paper approximately #faf5e9, small fine watercolor pine and holly sprigs confined to upper corners and outer lower corners, a few tiny muted burgundy berries, occasional muted antique-gold details. Restrained hand-painted botanical detail with crisp natural needles, soft forest greens. No large wreath, no branches crossing center, no ornamental panel, no stars in the central field. Very subtle paper texture only; leave a large elegant clear ivory center.",
+      "referenceUsed": false,
+      "width": 1000,
+      "height": 1400,
+      "bytes": 363909,
+      "sha256": "0c1c7ad42775420afc40e9d5b3560a122da9da6068dbc0f1de089d4d64fc8606",
+      "centerBackgroundColor": "#fdf2e0"
+    },
+    {
+      "id": "midnight-gold",
+      "file": "assets/christmas-tag-front/midnight-gold.jpg",
+      "originalGeneratedFile": "/workspace/scratch/eff00bb761ae/generated_images/exec-313594e7-6960-40e4-b2a9-dc206b4cc0fb.png",
+      "prompt": "Use case: ads-marketing. Asset type: TEXT-FREE decorative background for a small premium Christmas gift tag, exact 5:7 portrait aspect ratio, full flat 50 x 70 mm artwork. This is only the background: an existing logo, greeting, writing fields, and contacts will be typeset separately. Keep the entire center x12%-88%, y3%-84% exceptionally clean and empty. Top center x25%-75%, y2%-23% must be plain for a brand logo. Greeting area x12%-88%, y25%-56% must remain plain. Two white writing panels will later occupy x7%-93%,y64%-84%: do not draw those panels. Footer x16%-84%,y86%-98% must be empty and plain for later contact text. Decorations are confined to narrow outer edges x0%-10% and90%-100%, top corners, and bottom corners. The image itself fills every edge. NO text, lettering, numerals, logo, watermark, holes, ribbon tied through a hole, card mockup, perspective, drop shadows around a card, or objects outside the image. Refined crisp illustration, good at 5 cm width, subtle paper finish, opaque background. Primary request: quiet premium celestial Christmas stationery. A uniform deep midnight navy field approximately #14273a, a sparse scattering of small fine antique-gold four-point and eight-point stars near the outermost corners and edges, subtle delicate winter pine ink linework cropped at lower outer side edges. Elegant flat engraved gold ink rather than metallic photographic shine. No crescent moon, no big center star, no constellation line across center, no typography, no dramatic glow. The large central navy field is clean, dark, and empty, with extremely subtle paper grain.",
+      "referenceUsed": false,
+      "width": 1000,
+      "height": 1400,
+      "bytes": 189342,
+      "sha256": "248b3880a859451862788ab749d4f420a271180fba85d6a107d6e3c49f9a12ca",
+      "centerBackgroundColor": "#0d2237"
+    }
+  ]
+}

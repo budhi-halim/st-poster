@@ -48,6 +48,9 @@ for (const project of selectedProjects) {
   assert.deepEqual(output.marginValues, config.values);
   assert.deepEqual(output.validatedMargins, config.validationMm);
   assert.deepEqual(output.bundleMarginValues, storedMargins);
+  if (project.pdfPackaging === 'deduplicated') {
+    assert.equal(output.pdfPackaging, 'deduplicated', `${project.id}: PDF deduplication is incomplete`);
+  }
   if (allMarginsBundled) {
     assert.equal(output.pdfPackaging, project.pdfPackaging, `${project.id}: PDF packaging is incomplete`);
     assert.deepEqual(project.prebuiltPngPages, [], `${project.id}: bundled downloads derive PNGs from their PDFs`);

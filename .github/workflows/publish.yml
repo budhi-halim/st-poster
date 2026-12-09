@@ -41,7 +41,9 @@ jobs:
       - name: Install pinned dependencies
         run: npm ci --no-audit --no-fund
       - name: Install the print browser
-        run: npx playwright install --with-deps chromium
+        # The exporter explicitly launches chromium.executablePath(). It does
+        # not use the separate headless-shell binary downloaded by default.
+        run: npx playwright install --with-deps --no-shell chromium
       - name: Check viewer and export contracts
         run: npm test
       - name: Reuse unchanged posters and build new print files
@@ -68,6 +70,9 @@ jobs:
             dist/previews/christmas-tag/none/*.webp
             dist/previews/christmas-tag/m1/*.webp
             dist/previews/christmas-tag/m3/*.webp
+            dist/previews/christmas-tag-front/none/*.webp
+            dist/previews/christmas-tag-front/m1/*.webp
+            dist/previews/christmas-tag-front/m3/*.webp
           if-no-files-found: error
           retention-days: 30
       - name: Keep the complete site and print downloads
@@ -77,12 +82,31 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 30
-          compression-level: 6
+          # PDFs, PNGs and WebPs are already compressed. The previous level-6
+          # archive saved only about 1.8% while spending time recompressing them.
+          compression-level: 0
           include-hidden-files: true
       - name: Package the Pages deployment
-        uses: actions/upload-pages-artifact@v4
+        # Match actions/upload-pages-artifact@v4's Linux tar contract, with
+        # dereferenced links and the same exclusions. Upload separately so the
+        # archive can use level 0 instead of the composite action's default 6.
+        run: |
+          tar \
+            --dereference --hard-dereference \
+            --directory dist \
+            -cf "$RUNNER_TEMP/artifact.tar" \
+            --exclude=.git \
+            --exclude=.github \
+            --exclude=".[^/]*" \
+            .
+      - name: Upload the Pages deployment
+        uses: actions/upload-artifact@v7
         with:
-          path: dist/
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
       - name: Check whether GitHub Pages is enabled
         id: pages
         env:

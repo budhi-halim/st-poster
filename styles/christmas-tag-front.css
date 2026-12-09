@@ -1,0 +1,196 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/cormorant-garamond-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: block;
+}
+
+/* Independent front-side styles. The approved back-side CSS is unchanged. */
+.ctf-tag {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: #284a36;
+  background: #faf5e9;
+  font-family: Outfit, Arial, sans-serif;
+  font-synthesis: none;
+  --ctf-ink: #284a36;
+  --ctf-rule: #9cab8d;
+  --ctf-paper: #fffdf6;
+}
+.ctf-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+.ctf-brand-wrap {
+  position: absolute;
+  top: 2.7%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: .5mm 1.3mm;
+  border-radius: 50%;
+  background: #fff9eb;
+  transform: translateX(-50%);
+}
+.ctf-brand {
+  position: relative;
+  display: block;
+  width: 20mm;
+  aspect-ratio: 1775 / 1111;
+  overflow: hidden;
+}
+/* Trim only the original PNG's transparent padding, preserving all artwork. */
+.ctf-brand img {
+  position: absolute;
+  display: block;
+  left: calc(-97 / 1775 * 100%);
+  top: calc(-65 / 1111 * 100%);
+  width: calc(2048 / 1775 * 100%);
+  height: calc(1228 / 1111 * 100%);
+  max-width: none;
+}
+.ctf-tag .ctf-greeting {
+  position: absolute;
+  z-index: 1;
+  top: 26.5%;
+  left: 7%;
+  right: 7%;
+  color: var(--ctf-ink);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  text-align: center;
+}
+.ctf-greeting > span,
+.ctf-new-year > span { display: block; white-space: nowrap; }
+.ctf-merry { font-size: 15.8pt; line-height: 1; font-style: italic; }
+.ctf-christmas { font-size: 22pt; line-height: 1.02; }
+.ctf-new-year { margin-top: .8mm; }
+.ctf-happy { font-family: Outfit, Arial, sans-serif; font-size: 7.5pt; font-weight: 400; line-height: 1.1; letter-spacing: .025em; }
+.ctf-year { font-size: 15.5pt; line-height: 1.05; }
+.ctf-writing {
+  position: absolute;
+  z-index: 1;
+  left: 7%;
+  right: 7%;
+  bottom: 14.1%;
+  height: 13.6mm;
+  padding: .45mm 1.6mm;
+  color: #26352b;
+  background: var(--ctf-paper);
+  border: .24mm solid var(--ctf-rule);
+  border-radius: .7mm;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+.ctf-write-row {
+  display: grid;
+  grid-template-columns: 7.4mm minmax(0, 1fr);
+  align-items: center;
+  column-gap: .5mm;
+  font-size: 8pt;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.ctf-write-line {
+  display: block;
+  height: 3.2mm;
+  border-bottom: .13mm solid #b6bbaa;
+}
+.ctf-contacts {
+  position: absolute;
+  z-index: 1;
+  left: 7%;
+  right: 7%;
+  bottom: 2%;
+  display: grid;
+  justify-items: center;
+  row-gap: .3mm;
+  color: var(--ctf-ink);
+  font-size: 7.5pt;
+  font-weight: 400;
+  line-height: 1.08;
+}
+.ctf-contact-line {
+  display: flex;
+  align-items: center;
+  gap: .9mm;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ctf-contact-line svg {
+  width: 2.6mm;
+  height: 2.6mm;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* Reference direction: calmer red field, clear type, and a warm writing panel. */
+.ctf-festive-red { background: #b51e27; --ctf-ink: #fff7df; --ctf-rule: #e4c483; }
+.ctf-festive-red .ctf-greeting { font-style: italic; }
+.ctf-festive-red .ctf-christmas { font-size: 23pt; }
+.ctf-festive-red .ctf-happy { font-style: normal; }
+.ctf-festive-red .ctf-writing { border-width: .3mm; }
+
+/* Botanical letterpress: a spacious serif hierarchy on a pale background. */
+.ctf-evergreen .ctf-brand-wrap { background: transparent; }
+.ctf-evergreen .ctf-merry { font-size: 14.2pt; }
+.ctf-evergreen .ctf-christmas { font-size: 23.5pt; font-weight: 500; }
+.ctf-evergreen .ctf-year { font-style: italic; }
+.ctf-evergreen .ctf-writing { border-radius: 0; }
+
+/* Formal navy and gold. The gold is an ink color, not a simulated foil effect. */
+.ctf-midnight-gold { background: #14273a; --ctf-ink: #f5dfab; --ctf-rule: #b89b5d; }
+.ctf-midnight-gold .ctf-brand-wrap { border: .18mm solid #c3aa72; }
+.ctf-midnight-gold .ctf-merry { font-style: normal; font-size: 12.5pt; letter-spacing: .12em; text-transform: uppercase; }
+.ctf-midnight-gold .ctf-christmas { font-size: 21.7pt; font-weight: 600; }
+.ctf-midnight-gold .ctf-year { font-style: italic; font-size: 17pt; }
+.ctf-midnight-gold .ctf-contacts { color: #f7ebd1; }
+
+/* Cheerful, heavier lettering complements the narrow candy-stripe border. */
+.ctf-candy-ribbon { background: #fff7e9; --ctf-ink: #a2252b; --ctf-rule: #b44e4f; }
+.ctf-candy-ribbon .ctf-brand-wrap { background: #fffaf0; }
+.ctf-candy-ribbon .ctf-greeting { font-family: Fraunces, Georgia, serif; font-weight: 600; top: 27.4%; }
+.ctf-candy-ribbon .ctf-merry { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15.5pt; }
+.ctf-candy-ribbon .ctf-christmas { font-size: 17.8pt; line-height: 1.17; letter-spacing: -.035em; }
+.ctf-candy-ribbon .ctf-year { font-size: 13.9pt; line-height: 1.2; }
+.ctf-candy-ribbon .ctf-happy { color: #35523c; }
+.ctf-candy-ribbon .ctf-contacts { color: #35523c; }
+
+/* A warm Sweet Times palette with broad, contemporary serif lettering. */
+.ctf-peach-noel { background: #ffd8bd; --ctf-ink: #583727; --ctf-rule: #b78a70; --ctf-paper: #fffaf2; }
+.ctf-peach-noel .ctf-brand-wrap { background: #fff1db; }
+.ctf-peach-noel .ctf-greeting { font-family: Fraunces, Georgia, serif; font-weight: 550; top: 27.6%; }
+.ctf-peach-noel .ctf-merry { font-size: 13.5pt; font-style: normal; }
+.ctf-peach-noel .ctf-christmas { font-size: 18pt; line-height: 1.12; letter-spacing: -.04em; }
+.ctf-peach-noel .ctf-new-year { margin-top: 1.2mm; }
+.ctf-peach-noel .ctf-year { font-size: 14pt; line-height: 1.16; }
+.ctf-peach-noel .ctf-writing { border-radius: 1.8mm; }
+.ctf-peach-noel .ctf-contacts {
+  left: 12%;
+  right: 12%;
+  padding: .25mm .5mm;
+  border-radius: .6mm;
+  background: #ffe0c7;
+}
+
+/* A compact three-line greeting leaves a separate window for the village. */
+.ctf-snowy-village { background: #dfeef0; --ctf-ink: #254a5a; --ctf-rule: #8cabb2; --ctf-paper: #fffefa; }
+.ctf-snowy-village .ctf-brand { width: 18.5mm; }
+.ctf-snowy-village .ctf-brand-wrap { background: #f7fcf8; }
+.ctf-snowy-village .ctf-greeting { top: 25.5%; }
+.ctf-snowy-village .ctf-merry { font-size: 13.5pt; }
+.ctf-snowy-village .ctf-christmas { font-size: 22pt; font-weight: 600; }
+.ctf-snowy-village .ctf-new-year--single { font-family: Outfit, Arial, sans-serif; font-size: 8.5pt; font-weight: 400; line-height: 1.2; margin-top: 1mm; }

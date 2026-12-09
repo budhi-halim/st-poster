@@ -7,7 +7,7 @@ import { dimensions, validateProjects } from '../scripts/export-contract.mjs';
 
 test('Christmas Tag puts four Holly Arch logo variations first and preserves the exact supplied wording', () => {
   const project = getProject('christmas-tag');
-  assert.equal(project.title, 'Christmas Tag');
+  assert.equal(project.title, 'Christmas Tag — Back');
   assert.deepEqual(project.pages.map(page => page.id), [
     'holly-arch', 'holly-arch-logo-b', 'holly-arch-logo-c', 'holly-arch-logo-d',
     'reference-botanical', 'wreath-seal', 'nordic-stars', 'ribbon-corner', 'midnight-star'

@@ -10,6 +10,7 @@ import { getMarginConfig, marginKey } from '../posters/margins.mjs';
 
 const PACKAGING = 'all-margins';
 const PROJECT_PACKAGING = 'project-margins';
+const DEDUPLICATED_PACKAGING = 'deduplicated';
 
 // Compare complete image resources, including color profiles and soft masks.
 // Only references change: original compressed image bytes remain untouched.
@@ -126,7 +127,7 @@ async function verifiedBytes(directory, record) {
 
 export async function packagePdfBundles({ directory = DIST, projects, log = console.log } = {}) {
   projects ||= await loadProjects();
-  const selected = projects.filter(project => [PACKAGING, PROJECT_PACKAGING].includes(project.pdfPackaging));
+  const selected = projects.filter(project => [PACKAGING, PROJECT_PACKAGING, DEDUPLICATED_PACKAGING].includes(project.pdfPackaging));
   if (!selected.length) return { projects: 0, savedBytes: 0 };
   const manifestPath = path.join(directory, 'data/export-manifest.json');
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
@@ -140,6 +141,54 @@ export async function packagePdfBundles({ directory = DIST, projects, log = cons
     if (!output) continue; // A targeted build may intentionally omit this project.
     const config = getMarginConfig(project);
     const pageOrder = project.pages.map(page => page.id);
+    if (project.pdfPackaging === DEDUPLICATED_PACKAGING) {
+      // Retain the existing direct downloads and custom-margin bundles. Each
+      // PDF shares only its own identical image resources, so selecting one
+      // poster never requires a larger project-wide file on a mobile device.
+      assert(!output.pdfPackaging || output.pdfPackaging === DEDUPLICATED_PACKAGING,
+        `${project.id}: cannot restore direct PDFs from ${output.pdfPackaging} packaging`);
+      assert.deepEqual(output.bundleMarginValues, config.bundleValues);
+      const records = new Map();
+      const include = (record, pageCount) => {
+        assert(record?.path?.startsWith(`exports/${project.id}/`) && record.path.endsWith('.pdf'), `${project.id}: PDF record leaves its project`);
+        assert.equal(record.pageCount, pageCount, `${record.path}: unexpected recorded page count`);
+        assert(!records.has(record.path), `${record.path}: duplicate PDF file record`);
+        records.set(record.path, { record, pageCount });
+      };
+      for (const page of project.pages) {
+        const bundle = output.marginBundles[page.id];
+        assert.deepEqual(bundle.marginValues, config.bundleValues);
+        include(bundle, config.bundleValues.length);
+        for (const mm of [0, config.defaultMm]) include(output.modes[marginKey(mm, project)].pages[page.id].pdf, 1);
+      }
+      for (const mm of [0, config.defaultMm]) include(output.modes[marginKey(mm, project)].combinedPdf, pageOrder.length);
+      let imageDuplicates = 0;
+      let projectSavings = 0;
+      for (const { record, pageCount } of records.values()) {
+        const bytes = await verifiedBytes(directory, record);
+        if (output.pdfPackaging === DEDUPLICATED_PACKAGING) continue;
+        const document = await PDFDocument.load(bytes, { updateMetadata: false });
+        assert.equal(document.getPageCount(), pageCount, `${record.path}: unexpected PDF page count`);
+        const duplicates = deduplicatePdfImages(document);
+        if (!duplicates) continue; // Keep an already-efficient file byte-for-byte.
+        const packed = await document.save({ useObjectStreams: true, addDefaultPage: false, updateFieldAppearances: false });
+        if (packed.length >= bytes.length) continue;
+        staged.push({ target: safePath(directory, record.path), bytes: packed });
+        record.bytes = packed.length;
+        record.sha256 = hash(packed);
+        projectSavings += bytes.length - packed.length;
+        imageDuplicates += duplicates;
+      }
+      if (output.pdfPackaging === DEDUPLICATED_PACKAGING) {
+        log(`Retained deduplicated PDFs for ${project.id}; direct downloads and print PNGs are unchanged.`);
+        continue;
+      }
+      output.pdfPackaging = DEDUPLICATED_PACKAGING;
+      packagedProjects++;
+      savedBytes += projectSavings;
+      log(`Deduplicated ${project.id}: ${records.size} PDFs, ${imageDuplicates} duplicate image resources removed, ${(projectSavings / 1_000_000).toFixed(2)} MB saved; original paths, page geometry, image bytes, and print PNGs retained.`);
+      continue;
+    }
     if (project.pdfPackaging === PROJECT_PACKAGING) {
       const sharedPath = `exports/${project.id}/margins/all.pdf`;
       const sharedTarget = safePath(directory, sharedPath);

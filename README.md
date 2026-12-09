@@ -2,7 +2,7 @@
 
 The HTML/CSS source and view-only gallery for Sweet Times posters. All future Sweet Times poster projects belong here. Designs remain editable as code, and downloads are generated at fixed print dimensions independently of the viewer's screen or zoom.
 
-**Projects:** Halal Poster · 6 A4 certification posters; Christmas Tag · 9 gift tags at 5 × 7 cm; Bazaar Dec 2026 · 13 A4 menu designs.
+**Projects:** Christmas Tag — Front · 6 greeting tags at 5 × 7 cm; Christmas Tag — Back · 9 approved back-side tags at 5 × 7 cm; Halal Poster · 6 A4 certification posters; Bazaar Dec 2026 · 13 A4 menu designs.
 
 [Gallery address](https://budhi-halim.github.io/st-poster/) · [Authoring guide](docs/authoring.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -21,7 +21,7 @@ Viewing uses separate, predecoded WebP previews. Once the active page is ready, 
 | One page | One full-resolution PNG | One PDF at the project's declared page size |
 | Multiple pages or all pages | A ZIP with one PNG per page | One combined PDF, or a ZIP with one PDF per page |
 
-Margins are chosen **per side**, in 1 mm steps, and remembered separately for each project. **Christmas Tag** supports **0–3 mm**, default **2 mm**, leaving a **46 × 66 mm** design area within a **50 × 70 mm** sheet. **Halal Poster** and **Bazaar Dec 2026** support **0–10 mm**, default **4 mm**, leaving **202 × 289 mm** inside A4. The switch turns margins off and restores that project's last nonzero value. Typography and layout respond to the available artwork area. The preview and download use the same selection.
+Margins are chosen **per side**, in 1 mm steps, and remembered separately for each project. **Christmas Tag — Front** and **Christmas Tag — Back** each support **0–3 mm**, default **2 mm**, leaving a **46 × 66 mm** design area within a **50 × 70 mm** sheet. **Halal Poster** and **Bazaar Dec 2026** support **0–10 mm**, default **4 mm**, leaving **202 × 289 mm** inside A4. The switch turns margins off and restores that project's last nonzero value. Typography and layout respond to the available artwork area. The preview and download use the same selection.
 
 For the A4 projects, PNG downloads are **2480 × 3508 px at 300 DPI** and PDFs are **210 × 297 mm**. PDFs retain browser-rendered text and vector shapes; included illustrations, food images and raster brand assets retain their source detail. The two final Bazaar pages have prebuilt PNGs for the 0 and 4 mm defaults. Other PNGs are rendered from the exact selected print PDF at 300 DPI, with physical-resolution metadata added to the output. Bundled PDFs are extracted from shared print documents that reuse image/font resources to keep the static site within its hosting limit. Gallery previews are never used as download sources. Screen size, display zoom, and device-pixel ratio do not affect exported dimensions.
 
@@ -48,7 +48,28 @@ The original `assets/brand/logo.png`, `assets/brand/halal-indonesia-black.svg`, 
 
 Margins run from **0 to 10 mm per side**, with **4 mm** as the default. All **66 margin variants** are exported; layout and visual checks use only **0, 1, 5, and 10 mm** as requested. `pdfPackaging: 'project-margins'` stores the six designs and their eleven margins in one shared project PDF, ordered by design and then by ascending margin. Identical embedded image resources are shared without changing their pixels or the page artwork. Downloads extract exactly the selected design and margin; multiple-page PDFs are assembled on demand. `prebuiltPngPages: []` keeps PNGs generated from those selected print pages at the full **2480 × 3508 px, 300 DPI** resolution. Source: `posters/halal-poster/designs.mjs` and the four `styles/halal-*.css` files. The existing Christmas Tag and Bazaar designs remain unchanged.
 
-## Christmas Tag
+## Christmas Tag — Front
+
+The new front-side collection is a separate project, `christmas-tag-front`, with **six designs**. **Festive Red** refines the new reference's red-and-green Christmas direction and gives the greeting and writing fields clearer space; the reference is not treated as an approved design to reproduce exactly. The other five designs offer different themes and do not assume a matching back-side design.
+
+| Page | Design | Stable ID | Direction |
+| --- | --- | --- | --- |
+| 1 | Festive Red | `festive-red` | Refined reference direction with red paper and green ornaments |
+| 2 | Evergreen | `evergreen` | Ivory paper, botanical greenery and restrained gold |
+| 3 | Midnight Gold | `midnight-gold` | Deep blue, gold stars and ivory lettering |
+| 4 | Candy Ribbon | `candy-ribbon` | Red-and-cream border with a small festive bow |
+| 5 | Peach Noel | `peach-noel` | Sweet Times peach and decorative cut-paper motifs |
+| 6 | Snowy Village | `snowy-village` | Pale blue watercolor and a small winter village |
+
+Every front uses the unchanged original Sweet Times logo, the greeting **Merry Christmas & Happy New Year**, empty **To:** and **From:** writing lines, and the reference's contact details: **0852-1694-8899** and **sweettimes.tempe**. The logo, greeting, labels, and contacts are separate from the decorative background illustrations.
+
+PDF pages are exactly **50 × 70 mm**; PNG downloads are **591 × 827 px at 300 DPI**. All **24 variants** are exported: six designs × margins **0, 1, 2, and 3 mm**. Layout and visual checks use only **0, 1, and 3 mm**; the **2 mm** default is exported without a separate layout check. `pdfPackaging: 'project-margins'` stores the 24 pages in one shared PDF, ordered by design and then ascending margin. Individual and combined downloads extract the selected pages. `prebuiltPngPages: []` generates PNGs from their selected full-quality PDF pages.
+
+Editable source: `posters/christmas-tag-front/designs.mjs` and `styles/christmas-tag-front.css`. The six backgrounds are in `assets/christmas-tag-front/`; prompts and asset hashes are recorded in [christmas-front-art-a.json](docs/christmas-front-art-a.json) and [christmas-front-art-b.json](docs/christmas-front-art-b.json).
+
+## Christmas Tag — Back
+
+The approved collection is labeled **Christmas Tag — Back**. Its project ID remains `christmas-tag`, and its nine designs retain their approved artwork, text, styles, and page order.
 
 The page order is **Holly Arch — Logo A, Holly Arch — Logo B, Holly Arch — Logo C, Holly Arch — Logo D, Botanical Reference, Wreath Seal, Nordic Stars, Ribbon Corner, and Midnight Star**. The selected original design 4, Holly Arch, moves to page 1 with four logo options. Only the centered Sweet Times logo changes in size and vertical position; its existing artwork, text, and layout remain unchanged. The other five original designs remain unchanged on pages 5–9. All nine pages preserve the supplied wording and punctuation, including the italic closing **Enjoy your Sweet Times** without a final period.
 
@@ -70,9 +91,11 @@ Eleven designs contain no menu food imagery. **Album** illustrates the corrected
 
 The earlier menu's **28 September 2026** approval and the corrected event menu's **29 November 2026** source are recorded for maintainers. Source dates are not printed as caveats on the posters. No exact event dates or opening hours have been invented.
 
+Bazaar uses `pdfPackaging: 'deduplicated'` to share identical image resources within each existing PDF. Direct PDFs, custom-margin bundles, combined PDFs, and prebuilt PNGs keep their established download paths. Original encoded image data, page geometry, and print quality are preserved; the prebuilt PNG files are unchanged. This avoids making a single mobile download load an entire project-wide PDF. The [publishing performance review](docs/workflow-performance.md) documents the workflow investigation and packaging changes.
+
 ### Copy rule for posters and gallery
 
-Use functional labels, project or product names, dates, menu descriptions, quantities, prices and contact details. The approved Bazaar slogan is **Pilihan Cerdas Pecinta #Superfood**; Christmas Tag uses its explicitly supplied reference copy and closing.
+Use functional labels, project or product names, dates, menu descriptions, quantities, prices and contact details. The approved Bazaar slogan is **Pilihan Cerdas Pecinta #Superfood**; Christmas Tag — Back uses its explicitly supplied reference copy and closing, while Christmas Tag — Front uses the new greeting, writing labels, and reference contacts above.
 
 For the four Maskot pages and the unchanged Album poster, the owner's later instruction overrides that slogan permission: omit it, omit Instagram and WhatsApp, and use **All About Tempe** instead of **Daftar Menu**. All four Maskot pages omit Shopee, whereas the preserved Album retains it. These exceptions do not change the other eight designs.
 
@@ -138,7 +161,8 @@ Use the full build before publication. The preview-only command can intentionall
 | `assets/brand/` | Original Sweet Times logos and mascots, plus the separate Halal Indonesia vector mark |
 | `assets/products/` | Seven generated food PNGs; two event assets serve Album, and the original five are preserved |
 | `assets/art/` | Generated themed artwork and textures used within HTML/CSS compositions |
-| `assets/christmas-tag/` | Six text-free Christmas illustrations; tag wording remains in editable code |
+| `assets/christmas-tag/` | Six preserved illustrations for the approved back-side tags; wording remains in editable code |
+| `assets/christmas-tag-front/` | Six new front-side illustrations; logo, greeting, writing fields, and contacts remain separate |
 | `assets/halal-poster/` | Three unchanged owner-supplied QR images for the Halal Poster project |
 | `assets/photos/` | Unchanged original Sweet Times photographs retained as appearance references |
 | `assets/fonts/` | Self-hosted fonts and their licenses |
@@ -147,7 +171,7 @@ Use the full build before publication. The preview-only command can intentionall
 | `.github/workflows/publish.yml` | Build and GitHub Pages publication |
 | `dist/` | Generated static site; do not hand-edit |
 
-The build writes print exports to `dist/exports/<project>/<mode>/`, previews to `dist/previews/<project>/<mode>/`, thumbnails to `dist/thumbnails/<project>/<mode>/`, and file metadata to `dist/data/export-manifest.json`. The manifest records paths, byte sizes, checksums, page order, dimensions, and project-specific margin settings. Selected downloads are assembled from these original files. Christmas Tag and Bazaar retain their direct `none` and `print` files and combined all-page PDFs. Halal Poster uses one losslessly deduplicated project bundle at `exports/halal-poster/margins/all.pdf`, with single and combined downloads assembled from the requested designs and margins.
+The build writes print exports to `dist/exports/<project>/<mode>/`, previews to `dist/previews/<project>/<mode>/`, thumbnails to `dist/thumbnails/<project>/<mode>/`, and file metadata to `dist/data/export-manifest.json`. The manifest records paths, byte sizes, checksums, page order, dimensions, and project-specific margin settings. Selected downloads are assembled from these original files. Christmas Tag — Back and Bazaar retain their direct `none` and `print` files and combined all-page PDFs. Bazaar's packaging removes duplicate image resources within those PDFs without changing their paths. Christmas Tag — Front uses a 24-page bundle at `exports/christmas-tag-front/margins/all.pdf`; Halal Poster uses a 66-page bundle at `exports/halal-poster/margins/all.pdf`. Their single and combined downloads are assembled from the requested designs and margins.
 
 Deployment omits the nine unused source/reference assets listed in `scripts/build.mjs` to stay within the hosting budget. Their originals remain in the repository and local preview builds; all assets used by the current posters and all print downloads are retained.
 
@@ -156,6 +180,8 @@ To add a project or change a layout, follow [Authoring Sweet Times posters](docs
 ## GitHub Pages
 
 This repository's Pages source is already set to **GitHub Actions**. The workflow builds from `master` and can also be run manually from the repository's **Actions** tab. It renders the posters with Chromium, validates the result, uploads the static build, and deploys it to Pages. No additional Pages setup is needed for this repository or for an ordinary local clone.
+
+The workflow reuses unchanged print exports with checksum verification, installs only the Chromium binary used by the renderer, and avoids recompressing the large print archives. Required tests, print checks, review previews, and retained build artifacts remain in place. Measured timings and the limits of workflow-level optimization are recorded in [Publishing performance](docs/workflow-performance.md).
 
 For a separately authorized copy hosted in a different GitHub repository, enable deployment by opening **Settings → Pages → Build and deployment → Source**, choosing **GitHub Actions**, and running the publication workflow. The build artifact remains available from a successful Actions run even when deployment is skipped because that repository's Pages source is not configured.
 

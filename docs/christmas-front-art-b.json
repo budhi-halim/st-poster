@@ -1,0 +1,58 @@
+{
+  "generatedOn": "2026-12-09",
+  "generator": "OpenAI built-in image_gen tool",
+  "useCase": "ads-marketing",
+  "purpose": "Text-free decorative backgrounds for Christmas Tag — Front. Logo, greeting, contact text and writing fields are separately typeset by the poster renderer.",
+  "optimization": {
+    "operation": "Proportional downsample and JPEG encoding only; no creative image edits.",
+    "targetPixels": [
+      1000,
+      1400
+    ],
+    "quality": 94,
+    "chromaSubsampling": "4:4:4",
+    "encoder": "Sharp / mozjpeg",
+    "minimumEffectiveDpiAt50By70Mm": 508
+  },
+  "assets": [
+    {
+      "id": "candy-ribbon",
+      "file": "assets/christmas-tag-front/candy-ribbon.jpg",
+      "originalGeneratedFile": "exec-8aca2edc-a81d-4b23-b0be-99fff3f154c0.png",
+      "prompt": "Use case: ads-marketing. Asset type: TEXT-FREE decorative background for a small portrait Christmas gift tag, exact 5:7 aspect ratio, intended print size 50 x 70 mm. Design: elegant nostalgic candy-ribbon stationery, warm ivory paper #FFF7E9, beautifully drawn narrow diagonal muted Christmas-red and ivory candy-cane striping around only the outermost 3–5% border. A small refined red velvet bow in the extreme upper-left corner, short tails confined to x0–11%, y0–18%. Tiny dark evergreen sprigs at the two extreme lower corners, each confined to x0–11% or x89–100%, y88–100%. Restrained watercolor and fine illustrative texture, sophisticated festive packaging, quiet flat paper background. The center must be completely clear warm ivory, with only barely perceptible paper grain: x12–88%, y3–84%, and especially x25–75%, y2–23% for a future brand logo and x12–88%, y25–56% for future lettering. Leave x7–93%, y64–84% free of objects for later white writing fields. Leave x16–84%, y86–98% plain ivory for later contact text. Draw decorations only, not any boxes or text areas. Absolutely NO words, letters, numbers, logo, typography, handwriting, watermark, writing lines, labels, frames inside the center, hole, tie string, photography, physical card mockup, perspective, cast shadow, outer surface or objects outside the tag. One opaque full-bleed flat artwork filling the entire exact5:7portrait image, clean details appropriate to a small gift tag.",
+      "referenceUsed": false,
+      "originalWidth": 1060,
+      "originalHeight": 1484,
+      "width": 1000,
+      "height": 1400,
+      "bytes": 267653,
+      "sha256": "78892928a6752a772233e7e4c3fc569d5d5fd153379a4fa5a07b5ea73792fd4f"
+    },
+    {
+      "id": "peach-noel",
+      "file": "assets/christmas-tag-front/peach-noel.jpg",
+      "originalGeneratedFile": "exec-abadda46-bbad-4319-8088-25dff1b26aaa.png",
+      "prompt": "Use case: ads-marketing. Asset type: TEXT-FREE decorative print background for a 50 x70mm portrait Christmas gift tag, exact5:7aspect ratio. Design: modern premium Christmas cut-paper illustration in Sweet Times warm peach #FFD8BD, forest green, muted terracotta and a touch of ivory. A few tasteful layered cut-paper evergreen boughs, small four-point stars, one or two simple wrapped gifts confined to the extreme corners and outermost 10% edge bands; composition asymmetrical and airy, not a repeating pattern. Refined flat layered-paper texture, subtle tactile fibers, warm and cheerful, no 3D rendering or dramatic shadows. Keep all center x12–88% y3–84% completely plain peach. Top center x25–75% y2–23% empty for a later logo, center x12–88% y25–56% empty for a later greeting, x7–93% y64–84% clear for later writing fields, footer center x16–84% y86–98% completely plain peach for later contact text. Do not paint writing boxes or lines. Decorative visual elements can touch/crop at the edges, but cannot invade the central open field. Fullbleed opaque artwork. Absolutely NO text, letters, words, digits, logo, watermark, holes, ribbons through a tag hole, physical card mockup, perspective or objects outside the image. A beautiful original contemporary festive stationery background with lots of usable negative space; exact5:7portrait.",
+      "referenceUsed": false,
+      "originalWidth": 1060,
+      "originalHeight": 1484,
+      "width": 1000,
+      "height": 1400,
+      "bytes": 290963,
+      "sha256": "9b4b2e11d30c7f611c5330a4c70043c9732a4418522abcecfb8711e2295f8e99"
+    },
+    {
+      "id": "snowy-village",
+      "file": "assets/christmas-tag-front/snowy-village.jpg",
+      "originalGeneratedFile": "exec-9274accb-de98-427c-9e70-46ab2687c02c.png",
+      "prompt": "Use case: ads-marketing. Asset type: TEXT-FREE portrait Christmas gift-tag background, exact5:7aspect ratio, flat50x70mm print artwork. A refined winter watercolor postcard on very light powderblue paper #DFEEF0. Quiet soft snow in the outer edges, tiny blue-green fir trees near extreme edges, and a delicate miniature snowy village panorama crossing only the narrow horizontal band y55–63% of the image: a few tiny charming houses with warm muted amber windows, snowy roofs, restrained pines, pale snowdrifts. The village band is very small and graceful, NOT a large scene. Keep x12–88% y3–54% entirely clear light powderblue for later logo and greeting; specifically topcenterx25–75%y2–23% empty. Keep the entire lower area y64–100% light, nearly uniform powderblue with no village, objects or snowfall in center, as white writing fields and contacts will be typeset there later. Only the outermost corners may have a tiny fir detail. Fine watercolor botanical and architectural detail, understated handmade holiday illustration, clean and not crowded. No frame necessary. Absolutely NO text, letters, numbers, logo, watermark, labels, writing boxes, ruled lines, tag hole, physicalcardmockup, perspective, castshadow or surrounding surface. Single opaque fullbleed exact5:7portrait artwork.",
+      "referenceUsed": false,
+      "originalWidth": 1060,
+      "originalHeight": 1484,
+      "width": 1000,
+      "height": 1400,
+      "bytes": 186601,
+      "sha256": "83eb831c368ea918c2450aff79bf28595b5c16c5c62db6104257aa7b9429e0ff"
+    }
+  ]
+}
