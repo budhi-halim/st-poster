@@ -55,3 +55,16 @@ test('physical size, raster size, and margin controls describe each actual print
   assert(bazaarControls.includes('max="10"'));
   assert(bazaarControls.includes('value="4"'));
 });
+
+
+test('merging tags carries a front-only margin preference while preserving an existing tag preference', () => {
+  const frontOnly = createProjectMarginPreferences(storage({ 'sweet-times-project-margins': JSON.stringify({
+    'christmas-tag-front': { margin: 0, lastNonzero: 1 }
+  }) }));
+  assert.deepEqual(frontOnly.get(tags), { margin: 0, lastNonzero: 1 });
+  const both = createProjectMarginPreferences(storage({ 'sweet-times-project-margins': JSON.stringify({
+    'christmas-tag-front': { margin: 1, lastNonzero: 1 },
+    'christmas-tag': { margin: 3, lastNonzero: 3 }
+  }) }));
+  assert.deepEqual(both.get(tags), { margin: 3, lastNonzero: 3 });
+});

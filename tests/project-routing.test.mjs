@@ -72,4 +72,42 @@ test('routes and downloads preserve distinct project margins and show the actual
   await home();
 });
 
+test('legacy front routes become canonical while the viewer and download dialog expose both sides', async () => {
+  window.history.replaceState({}, '', '?project=christmas-tag-front&page=midnight-gold&margin=m3');
+  window.dispatchEvent(new window.PopStateEvent('popstate'));
+  await settle();
+  let route = new URL(window.location.href);
+  assert.equal(route.searchParams.get('project'), 'christmas-tag');
+  assert.equal(route.searchParams.get('page'), 'midnight-gold');
+  assert.equal(route.searchParams.get('margin'), 'm3');
+  assert.equal(document.querySelector('#detail-page-name').textContent, 'Front — Midnight Gold');
+  assert.equal(document.querySelector('#viewer-margin-number').value, '3');
+  document.querySelector('.toolbar-download').click();
+  assert.equal(document.querySelector('#download-title').textContent, 'Christmas Tag');
+  const choices = [...document.querySelectorAll('.selection-item')];
+  assert.equal(choices.length, 15);
+  assert(choices.slice(0, 6).every(label => label.textContent.includes('Front — ')));
+  assert(choices.slice(6).every(label => label.textContent.includes('Back — ')));
+  document.querySelector('#cancel-download').click();
+
+  // A legacy route must normalize even when the merged viewer already exists.
+  window.history.replaceState({}, '', '?project=christmas-tag-front&page=snowy-village&margin=none');
+  window.dispatchEvent(new window.PopStateEvent('popstate'));
+  await settle();
+  route = new URL(window.location.href);
+  assert.equal(route.searchParams.get('project'), 'christmas-tag');
+  assert.equal(route.searchParams.get('page'), 'snowy-village');
+  assert.equal(route.searchParams.get('margin'), 'none');
+  assert.equal(document.querySelector('#detail-page-name').textContent, 'Front — Snowy Village');
+
+  window.history.replaceState({}, '', '?project=christmas-tag&page=holly-arch&margin=print');
+  window.dispatchEvent(new window.PopStateEvent('popstate'));
+  await settle();
+  assert.equal(document.querySelector('#detail-page-name').textContent, 'Back — Holly Arch — Logo A');
+  assert.equal(document.querySelector('#viewer-margin-number').value, '2');
+  await home();
+  assert.equal(document.querySelectorAll('[data-project-card="christmas-tag"]').length, 1);
+  assert.equal(document.querySelectorAll('[data-project-card="christmas-tag-front"]').length, 0);
+});
+
 after(async () => { await window.happyDOM.abort(); });

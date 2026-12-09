@@ -2,7 +2,7 @@
 
 The HTML/CSS source and view-only gallery for Sweet Times posters. All future Sweet Times poster projects belong here. Designs remain editable as code, and downloads are generated at fixed print dimensions independently of the viewer's screen or zoom.
 
-**Projects:** Christmas Tag — Front · 6 greeting tags at 5 × 7 cm; Christmas Tag — Back · 9 approved back-side tags at 5 × 7 cm; Halal Poster · 6 A4 certification posters; Bazaar Dec 2026 · 13 A4 menu designs.
+**Projects:** Christmas Tag · 15 front and back pages at 5 × 7 cm; Halal Poster · 6 A4 certification posters; Bazaar Dec 2026 · 13 A4 menu designs.
 
 [Gallery address](https://budhi-halim.github.io/st-poster/) · [Authoring guide](docs/authoring.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -21,7 +21,7 @@ Viewing uses separate, predecoded WebP previews. Once the active page is ready, 
 | One page | One full-resolution PNG | One PDF at the project's declared page size |
 | Multiple pages or all pages | A ZIP with one PNG per page | One combined PDF, or a ZIP with one PDF per page |
 
-Margins are chosen **per side**, in 1 mm steps, and remembered separately for each project. **Christmas Tag — Front** and **Christmas Tag — Back** each support **0–3 mm**, default **2 mm**, leaving a **46 × 66 mm** design area within a **50 × 70 mm** sheet. **Halal Poster** and **Bazaar Dec 2026** support **0–10 mm**, default **4 mm**, leaving **202 × 289 mm** inside A4. The switch turns margins off and restores that project's last nonzero value. Typography and layout respond to the available artwork area. The preview and download use the same selection.
+Margins are chosen **per side**, in 1 mm steps, and remembered separately for each project. **Christmas Tag** supports **0–3 mm**, default **2 mm**, leaving a **46 × 66 mm** design area within a **50 × 70 mm** sheet. **Halal Poster** and **Bazaar Dec 2026** support **0–10 mm**, default **4 mm**, leaving **202 × 289 mm** inside A4. The switch turns margins off and restores that project's last nonzero value. Typography and layout respond to the available artwork area. The preview and download use the same selection.
 
 For the A4 projects, PNG downloads are **2480 × 3508 px at 300 DPI** and PDFs are **210 × 297 mm**. PDFs retain browser-rendered text and vector shapes; included illustrations, food images and raster brand assets retain their source detail. The two final Bazaar pages have prebuilt PNGs for the 0 and 4 mm defaults. Other PNGs are rendered from the exact selected print PDF at 300 DPI, with physical-resolution metadata added to the output. Bundled PDFs are extracted from shared print documents that reuse image/font resources to keep the static site within its hosting limit. Gallery previews are never used as download sources. Screen size, display zoom, and device-pixel ratio do not affect exported dimensions.
 
@@ -48,30 +48,48 @@ The original `assets/brand/logo.png`, `assets/brand/halal-indonesia-black.svg`, 
 
 Margins run from **0 to 10 mm per side**, with **4 mm** as the default. All **66 margin variants** are exported; layout and visual checks use only **0, 1, 5, and 10 mm** as requested. `pdfPackaging: 'project-margins'` stores the six designs and their eleven margins in one shared project PDF, ordered by design and then by ascending margin. Identical embedded image resources are shared without changing their pixels or the page artwork. Downloads extract exactly the selected design and margin; multiple-page PDFs are assembled on demand. `prebuiltPngPages: []` keeps PNGs generated from those selected print pages at the full **2480 × 3508 px, 300 DPI** resolution. Source: `posters/halal-poster/designs.mjs` and the four `styles/halal-*.css` files. The existing Christmas Tag and Bazaar designs remain unchanged.
 
-## Christmas Tag — Front
+## Christmas Tag
 
-The new front-side collection is a separate project, `christmas-tag-front`, with **six designs**. **Festive Red** refines the new reference's red-and-green Christmas direction and gives the greeting and writing fields clearer space; the reference is not treated as an approved design to reproduce exactly. The other five designs offer different themes and do not assume a matching back-side design.
+The single `christmas-tag` project contains **15 pages**: six fronts followed by nine approved backs. Each page name starts with **Front —** or **Back —** in the viewer, page picker, download selection, and downloaded filenames. These labels are metadata and are not printed onto the artwork. Existing `christmas-tag-front` links open the same selected front and margin in the merged project.
+
+### Front designs
+
+The front set has **six designs**. **Festive Red** refines the new reference's red-and-green Christmas direction and gives the greeting and writing fields clearer space; the reference is not treated as an approved design to reproduce exactly. The other five designs offer different themes and do not assume a matching back-side design.
 
 | Page | Design | Stable ID | Direction |
 | --- | --- | --- | --- |
-| 1 | Festive Red | `festive-red` | Refined reference direction with red paper and green ornaments |
-| 2 | Evergreen | `evergreen` | Ivory paper, botanical greenery and restrained gold |
-| 3 | Midnight Gold | `midnight-gold` | Deep blue, gold stars and ivory lettering |
-| 4 | Candy Ribbon | `candy-ribbon` | Red-and-cream border with a small festive bow |
-| 5 | Peach Noel | `peach-noel` | Sweet Times peach and decorative cut-paper motifs |
-| 6 | Snowy Village | `snowy-village` | Pale blue watercolor and a small winter village |
+| 1 | Front — Festive Red | `festive-red` | Refined reference direction with red paper and green ornaments |
+| 2 | Front — Evergreen | `evergreen` | Ivory paper, botanical greenery and restrained gold |
+| 3 | Front — Midnight Gold | `midnight-gold` | Deep blue, gold stars and ivory lettering |
+| 4 | Front — Candy Ribbon | `candy-ribbon` | Red-and-cream border with a small festive bow |
+| 5 | Front — Peach Noel | `peach-noel` | Sweet Times peach and decorative cut-paper motifs |
+| 6 | Front — Snowy Village | `snowy-village` | Pale blue watercolor and a small winter village |
 
 Every front uses the unchanged original Sweet Times logo, the greeting **Merry Christmas & Happy New Year**, empty **To:** and **From:** writing lines, and the reference's contact details: **0852-1694-8899** and **sweettimes.tempe**. The logo, greeting, labels, and contacts are separate from the decorative background illustrations.
 
-PDF pages are exactly **50 × 70 mm**; PNG downloads are **591 × 827 px at 300 DPI**. All **24 variants** are exported: six designs × margins **0, 1, 2, and 3 mm**. Layout and visual checks use only **0, 1, and 3 mm**; the **2 mm** default is exported without a separate layout check. `pdfPackaging: 'project-margins'` stores the 24 pages in one shared PDF, ordered by design and then ascending margin. Individual and combined downloads extract the selected pages. `prebuiltPngPages: []` generates PNGs from their selected full-quality PDF pages.
+The front logo treatments use the original transparent logo without an added oval backing:
+
+| Front | Logo presentation |
+| --- | --- |
+| Festive Red | Directly on the red artwork, without a backing shape |
+| Evergreen | Transparent placement with a fine moss-green underline |
+| Midnight Gold | Open gold corner marks, with no filled panel |
+| Candy Ribbon | Wide cream header with a fine red bottom rule |
+| Peach Noel | Transparent placement with short brown side rules |
+| Snowy Village | Spacious ivory rectangular panel with a blue-grey border |
+
+These are independent presentation choices for comparison and later mixing with any front theme. Keep the original brand artwork, its colors, proportions, and horizontal centering intact.
+
+
+PDF pages are exactly **50 × 70 mm**; PNG downloads are **591 × 827 px at 300 DPI**. The merged project exports **60 variants**: 15 pages × margins **0, 1, 2, and 3 mm**. Layout and visual checks use only **0, 1, and 3 mm**; the **2 mm** default is exported without a separate layout check. Direct PDFs are available at 0 and 2 mm; each design has a two-page custom-margin bundle for 1 and 3 mm. `pdfPackaging: 'deduplicated'` shares identical image resources within each PDF without recompressing image pixels. Front PNGs are generated from the selected full-quality PDF page; all nine backs keep their prebuilt 0 and 2 mm PNGs.
 
 Editable source: `posters/christmas-tag-front/designs.mjs` and `styles/christmas-tag-front.css`. The six backgrounds are in `assets/christmas-tag-front/`; prompts and asset hashes are recorded in [christmas-front-art-a.json](docs/christmas-front-art-a.json) and [christmas-front-art-b.json](docs/christmas-front-art-b.json).
 
-## Christmas Tag — Back
+### Approved back designs
 
-The approved collection is labeled **Christmas Tag — Back**. Its project ID remains `christmas-tag`, and its nine designs retain their approved artwork, text, styles, and page order.
+The nine approved backs occupy **pages 7–15** of `christmas-tag`. Their names start with **Back —**; their artwork, text, styles, stable IDs, and relative order remain unchanged.
 
-The page order is **Holly Arch — Logo A, Holly Arch — Logo B, Holly Arch — Logo C, Holly Arch — Logo D, Botanical Reference, Wreath Seal, Nordic Stars, Ribbon Corner, and Midnight Star**. The selected original design 4, Holly Arch, moves to page 1 with four logo options. Only the centered Sweet Times logo changes in size and vertical position; its existing artwork, text, and layout remain unchanged. The other five original designs remain unchanged on pages 5–9. All nine pages preserve the supplied wording and punctuation, including the italic closing **Enjoy your Sweet Times** without a final period.
+The back order is **Holly Arch — Logo A, Holly Arch — Logo B, Holly Arch — Logo C, Holly Arch — Logo D, Botanical Reference, Wreath Seal, Nordic Stars, Ribbon Corner, and Midnight Star**. The selected original design 4, Holly Arch, retains its four approved centered-logo options on pages 7–10. The other five original designs are on pages 11–15. All nine pages preserve the supplied wording and punctuation, including the italic closing **Enjoy your Sweet Times** without a final period.
 
 Logo A and B use visible logo widths of **20 mm** and **24 mm**, centered at **18.5%** of the artwork height. Logo C and D use those same widths at **21.5%**. Each uses the unchanged original `assets/brand/logo.png`; its CSS wrapper excludes transparent outer padding so the visible logo is centered horizontally.
 
@@ -95,7 +113,7 @@ Bazaar uses `pdfPackaging: 'deduplicated'` to share identical image resources wi
 
 ### Copy rule for posters and gallery
 
-Use functional labels, project or product names, dates, menu descriptions, quantities, prices and contact details. The approved Bazaar slogan is **Pilihan Cerdas Pecinta #Superfood**; Christmas Tag — Back uses its explicitly supplied reference copy and closing, while Christmas Tag — Front uses the new greeting, writing labels, and reference contacts above.
+Use functional labels, project or product names, dates, menu descriptions, quantities, prices and contact details. The approved Bazaar slogan is **Pilihan Cerdas Pecinta #Superfood**; Christmas Tag back pages use their explicitly supplied reference copy and closing, while front pages use the new greeting, writing labels, and reference contacts above.
 
 For the four Maskot pages and the unchanged Album poster, the owner's later instruction overrides that slogan permission: omit it, omit Instagram and WhatsApp, and use **All About Tempe** instead of **Daftar Menu**. All four Maskot pages omit Shopee, whereas the preserved Album retains it. These exceptions do not change the other eight designs.
 
@@ -171,7 +189,7 @@ Use the full build before publication. The preview-only command can intentionall
 | `.github/workflows/publish.yml` | Build and GitHub Pages publication |
 | `dist/` | Generated static site; do not hand-edit |
 
-The build writes print exports to `dist/exports/<project>/<mode>/`, previews to `dist/previews/<project>/<mode>/`, thumbnails to `dist/thumbnails/<project>/<mode>/`, and file metadata to `dist/data/export-manifest.json`. The manifest records paths, byte sizes, checksums, page order, dimensions, and project-specific margin settings. Selected downloads are assembled from these original files. Christmas Tag — Back and Bazaar retain their direct `none` and `print` files and combined all-page PDFs. Bazaar's packaging removes duplicate image resources within those PDFs without changing their paths. Christmas Tag — Front uses a 24-page bundle at `exports/christmas-tag-front/margins/all.pdf`; Halal Poster uses a 66-page bundle at `exports/halal-poster/margins/all.pdf`. Their single and combined downloads are assembled from the requested designs and margins.
+The build writes print exports to `dist/exports/<project>/<mode>/`, previews to `dist/previews/<project>/<mode>/`, thumbnails to `dist/thumbnails/<project>/<mode>/`, and file metadata to `dist/data/export-manifest.json`. The manifest records paths, byte sizes, checksums, page order, dimensions, and project-specific margin settings. Selected downloads are assembled from these original files. Christmas Tag and Bazaar retain direct `none` and `print` files, per-design custom-margin bundles, and combined all-page PDFs. Their packaging removes duplicate image resources within each PDF without changing its path or print content. All tag outputs now live under `christmas-tag`; the existing back file paths remain unchanged. Halal Poster uses a 66-page bundle at `exports/halal-poster/margins/all.pdf`. Selected downloads are assembled from the requested designs and margins.
 
 Deployment omits the nine unused source/reference assets listed in `scripts/build.mjs` to stay within the hosting budget. Their originals remain in the repository and local preview builds; all assets used by the current posters and all print downloads are retained.
 

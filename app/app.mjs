@@ -26,7 +26,7 @@ let toastTimeout;
 function addedDate(project){return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'}).format(new Date(`${project.created}T12:00:00Z`));}
 function currentMargin(project){return viewer?.project.id===project.id?margin:marginPreferences.get(project).margin;}
 function thumb(project,page,mode=currentMargin(project)){return versioned(`thumbnails/${project.id}/${marginKey(mode,project)}/${page.id}.webp`);}
-function route(){const p=new URLSearchParams(location.search),project=getProject(p.get('project'));return {project,page:p.get('page'),margin:project?normalizeMargin(p.has('margin')?p.get('margin'):undefined,marginPreferences.get(project).margin,project):undefined};}
+function route(){const p=new URLSearchParams(location.search),project=getProject(p.get('project'));return {project,page:p.get('page'),legacyProject:project&&p.get('project')!==project.id,margin:project?normalizeMargin(p.has('margin')?p.get('margin'):undefined,marginPreferences.get(project).margin,project):undefined};}
 function urlFor(project,page,mode){const url=new URL(location.href);url.search='';url.hash='';if(project){url.searchParams.set('project',project.id);if(page)url.searchParams.set('page',page.id);url.searchParams.set('margin',marginKey(mode??currentMargin(project),project));}return url.pathname+url.search;}
 function go(project,page,{replace=false,source='navigation'}={}){
   if(project&&viewer?.project.id===project.id){
@@ -122,13 +122,13 @@ function render(){
   if(dialog.open){downloadAbort?.abort();dialog.close();}
   main.querySelectorAll('dialog[open]').forEach(openDialog=>openDialog.close());
   if(r.project)margin=marginPreferences.set(r.project,r.margin).margin;
+  const page=r.project?.pages.find(p=>p.id===r.page)||r.project?.pages[0];
+  if(r.project&&(r.legacyProject||page.id!==r.page))history.replaceState({},'',urlFor(r.project,page,margin));
   if(r.project&&viewer?.project.id===r.project.id){
-    viewer.setMargin(margin);viewer.setPage(r.project.pages.find(p=>p.id===r.page)||r.project.pages[0],{source:'history'});return;
+    viewer.setMargin(margin);viewer.setPage(page,{source:'history'});return;
   }
   viewer?.destroy();viewer=null;
   if(r.project){
-    const page=r.project.pages.find(p=>p.id===r.page)||r.project.pages[0];
-    if(page.id!==r.page)history.replaceState({},'',urlFor(r.project,page));
     viewer=createViewer({main,project:r.project,page,margin,onNavigate:(next,options)=>go(r.project,next,options),onMargin:value=>setMargin(value,r.project),onNotice:notice,getPreviousMargin:()=>marginPreferences.get(r.project).lastNonzero});
   }else renderHome();
   bindCommon();

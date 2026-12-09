@@ -4,18 +4,23 @@ import { Window } from 'happy-dom';
 import { getProject, renderPage } from '../posters/registry.mjs';
 import { getMarginConfig, marginKey, bundlePageIndex } from '../posters/margins.mjs';
 import { dimensions, validateProjects } from '../scripts/export-contract.mjs';
+import { christmasDesigns } from '../posters/christmas-tag/designs.mjs';
 
-test('Christmas Tag puts four Holly Arch logo variations first and preserves the exact supplied wording', () => {
+test('Christmas Tag retains approved back order, artwork, and exact supplied wording', () => {
   const project = getProject('christmas-tag');
-  assert.equal(project.title, 'Christmas Tag — Back');
-  assert.deepEqual(project.pages.map(page => page.id), [
+  assert.equal(project.title, 'Christmas Tag');
+  const backPages = project.pages.filter(page => page.side === 'back');
+  assert.deepEqual(backPages.map(page => page.id), [
     'holly-arch', 'holly-arch-logo-b', 'holly-arch-logo-c', 'holly-arch-logo-d',
     'reference-botanical', 'wreath-seal', 'nordic-stars', 'ribbon-corner', 'midnight-star'
   ]);
   validateProjects([project]);
   const window = new Window();
   const artworkSources = new Set();
-  for (const page of project.pages) {
+  for (const page of backPages) {
+    const approved = christmasDesigns.find(design => design.id === page.id);
+    assert.equal(page.name, `Back — ${approved.name}`);
+    assert.equal(renderPage(project.id, page.id), approved.render(), `${page.id}: side labels must not alter approved artwork`);
     window.document.body.innerHTML = renderPage(project.id, page.id);
     const copy = selector => window.document.querySelector(selector).textContent.replace(/\s+/g, ' ').trim();
     assert.equal(copy('[data-copy="main"]'), 'The Christmas wreath and stars are crafted from Sweet Times fresh tempeh.', page.id);

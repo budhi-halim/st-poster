@@ -1,31 +1,54 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Window } from 'happy-dom';
-import { getProject, renderPage } from '../posters/registry.mjs';
-import { getMarginConfig } from '../posters/margins.mjs';
+import { projects, getProject, renderPage } from '../posters/registry.mjs';
+import { getMarginConfig, hasPrebuiltPng } from '../posters/margins.mjs';
 import { dimensions, validateProjects } from '../scripts/export-contract.mjs';
+import { assetUrl, orderedSelection, pageFilename } from '../app/download.mjs';
 
-test('front and approved back tags are separate collections with the same physical format', () => {
-  const front = getProject('christmas-tag-front');
-  const back = getProject('christmas-tag');
-  validateProjects([front, back]);
-  assert.equal(front.title, 'Christmas Tag — Front');
-  assert.equal(back.title, 'Christmas Tag — Back');
-  assert.equal(front.pages.length, 6);
-  assert.equal(back.pages.length, 9);
-  assert.deepEqual(front.format, back.format);
-  assert.deepEqual(getMarginConfig(front), getMarginConfig(back));
-  assert.deepEqual(getMarginConfig(front).validationMm, [0,1,3]);
-  assert.deepEqual(front.pages.map(page => page.id), ['festive-red','evergreen','midnight-gold','candy-ribbon','peach-noel','snowy-village']);
-  const size = dimensions(front.format);
+test('front and approved back tags share one project with explicit side labels and stable page IDs', () => {
+  const project = getProject('christmas-tag');
+  validateProjects(projects);
+  assert.equal(projects.filter(candidate => candidate.id.startsWith('christmas-tag')).length, 1);
+  assert.equal(project.title, 'Christmas Tag');
+  assert.equal(project.pages.length, 15);
+  assert.equal(getProject('christmas-tag-front'), project, 'old front links resolve to the merged project');
+  assert.deepEqual(project.pages.slice(0, 6).map(page => [page.id, page.name, page.side]), [
+    ['festive-red', 'Front — Festive Red', 'front'],
+    ['evergreen', 'Front — Evergreen', 'front'],
+    ['midnight-gold', 'Front — Midnight Gold', 'front'],
+    ['candy-ribbon', 'Front — Candy Ribbon', 'front'],
+    ['peach-noel', 'Front — Peach Noel', 'front'],
+    ['snowy-village', 'Front — Snowy Village', 'front']
+  ]);
+  assert.equal(project.pages.filter(page => page.side === 'back').length, 9);
+  assert(project.pages.slice(6).every(page => page.name.startsWith('Back — ')));
+  assert.deepEqual(getMarginConfig(project).validationMm, [0,1,3]);
+  const size = dimensions(project.format);
   assert.deepEqual([size.width, size.height], [591,827]);
 });
 
+test('mixed front and back downloads retain page identity, side labels, and direct back file paths', () => {
+  const project = getProject('christmas-tag');
+  const selected = orderedSelection(project, new Set(['holly-arch', 'festive-red']));
+  assert.deepEqual(selected.map(page => page.id), ['festive-red', 'holly-arch']);
+  assert.equal(pageFilename(project, selected[0], 1, 'pdf'), 'Christmas-Tag_01_Front-Festive-Red_1mm-margin.pdf');
+  assert.equal(pageFilename(project, selected[1], 1, 'pdf'), 'Christmas-Tag_07_Back-Holly-Arch-Logo-A_1mm-margin.pdf');
+  assert.equal(project.pdfPackaging, 'deduplicated');
+  for (const page of project.pages) {
+    assert.equal(hasPrebuiltPng(page.id, project), page.side === 'back');
+    assert.equal(assetUrl(project.id, page.id, 2, 'pdf', project), `exports/christmas-tag/print/${page.id}.pdf`);
+    assert.equal(assetUrl(project.id, page.id, 1, 'pdf', project), `exports/christmas-tag/margins/${page.id}.pdf`);
+  }
+  assert.equal(assetUrl(project.id, 'holly-arch', 0, 'png', project), 'exports/christmas-tag/none/holly-arch.png');
+  assert.equal(assetUrl(project.id, 'holly-arch', 2, 'png', project), 'exports/christmas-tag/print/holly-arch.png');
+});
+
 test('every front retains exact greeting, original branding, writable fields, and reference contacts', () => {
-  const project = getProject('christmas-tag-front');
+  const project = getProject('christmas-tag');
   const window = new Window();
   const artwork = new Set();
-  for (const page of project.pages) {
+  for (const page of project.pages.filter(page => page.side === 'front')) {
     window.document.body.innerHTML = renderPage(project.id, page.id);
     const document = window.document;
     assert.equal(document.querySelector('[data-copy="greeting"]').textContent.replace(/\s+/g, ' ').trim(), 'Merry Christmas & Happy New Year', page.id);

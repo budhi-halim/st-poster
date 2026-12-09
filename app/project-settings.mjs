@@ -36,6 +36,11 @@ export function createProjectMarginPreferences(storage) {
         if (value && typeof value === 'object') entries.set(id, value);
       }
     }
+    // Reuse a front-only visitor's preference after the tag projects merge.
+    // An existing canonical tag preference always takes precedence.
+    if (!entries.has('christmas-tag') && entries.has('christmas-tag-front')) {
+      entries.set('christmas-tag', entries.get('christmas-tag-front'));
+    }
     // The previous global setting belonged to the original Bazaar project.
     // Migrating it to another physical format would override that project's default.
     if (!entries.has('bazaar-dec-2026')) {

@@ -30,16 +30,19 @@
 }
 .ctf-brand-wrap {
   position: absolute;
-  top: 2.7%;
+  top: 3.5%;
   left: 50%;
   z-index: 1;
   display: grid;
   place-items: center;
-  padding: .5mm 1.3mm;
-  border-radius: 50%;
-  background: #fff9eb;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   transform: translateX(-50%);
 }
+.ctf-brand-wrap::before,
+.ctf-brand-wrap::after { pointer-events: none; }
 .ctf-brand {
   position: relative;
   display: block;
@@ -143,9 +146,17 @@
 .ctf-festive-red .ctf-christmas { font-size: 23pt; }
 .ctf-festive-red .ctf-happy { font-style: normal; }
 .ctf-festive-red .ctf-writing { border-width: .3mm; }
+/* The original foliage silhouette sits directly on the red illustration. */
 
 /* Botanical letterpress: a spacious serif hierarchy on a pale background. */
-.ctf-evergreen .ctf-brand-wrap { background: transparent; }
+.ctf-evergreen .ctf-brand-wrap::after {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -1mm;
+  border-bottom: .16mm solid #a7ad86;
+}
 .ctf-evergreen .ctf-merry { font-size: 14.2pt; }
 .ctf-evergreen .ctf-christmas { font-size: 23.5pt; font-weight: 500; }
 .ctf-evergreen .ctf-year { font-style: italic; }
@@ -153,7 +164,26 @@
 
 /* Formal navy and gold. The gold is an ink color, not a simulated foil effect. */
 .ctf-midnight-gold { background: #14273a; --ctf-ink: #f5dfab; --ctf-rule: #b89b5d; }
-.ctf-midnight-gold .ctf-brand-wrap { border: .18mm solid #c3aa72; }
+.ctf-midnight-gold .ctf-brand-wrap {
+  top: 2.7%;
+  padding: .8mm 2mm;
+}
+/* Open corners frame the complete foliage without a second filled badge. */
+.ctf-midnight-gold .ctf-brand-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#c3aa72 0 0) top left / 3mm .16mm,
+    linear-gradient(#c3aa72 0 0) top left / .16mm 2.3mm,
+    linear-gradient(#c3aa72 0 0) top right / 3mm .16mm,
+    linear-gradient(#c3aa72 0 0) top right / .16mm 2.3mm,
+    linear-gradient(#c3aa72 0 0) bottom left / 3mm .16mm,
+    linear-gradient(#c3aa72 0 0) bottom left / .16mm 2.3mm,
+    linear-gradient(#c3aa72 0 0) bottom right / 3mm .16mm,
+    linear-gradient(#c3aa72 0 0) bottom right / .16mm 2.3mm;
+  background-repeat: no-repeat;
+}
 .ctf-midnight-gold .ctf-merry { font-style: normal; font-size: 12.5pt; letter-spacing: .12em; text-transform: uppercase; }
 .ctf-midnight-gold .ctf-christmas { font-size: 21.7pt; font-weight: 600; }
 .ctf-midnight-gold .ctf-year { font-style: italic; font-size: 17pt; }
@@ -161,7 +191,13 @@
 
 /* Cheerful, heavier lettering complements the narrow candy-stripe border. */
 .ctf-candy-ribbon { background: #fff7e9; --ctf-ink: #a2252b; --ctf-rule: #b44e4f; }
-.ctf-candy-ribbon .ctf-brand-wrap { background: #fffaf0; }
+.ctf-candy-ribbon .ctf-brand-wrap {
+  top: 3%;
+  width: 74%;
+  padding: .55mm 0 .8mm;
+  background: #fffaf0;
+  border-bottom: .18mm solid #bd7974;
+}
 .ctf-candy-ribbon .ctf-greeting { font-family: Fraunces, Georgia, serif; font-weight: 600; top: 27.4%; }
 .ctf-candy-ribbon .ctf-merry { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15.5pt; }
 .ctf-candy-ribbon .ctf-christmas { font-size: 17.8pt; line-height: 1.17; letter-spacing: -.035em; }
@@ -171,7 +207,16 @@
 
 /* A warm Sweet Times palette with broad, contemporary serif lettering. */
 .ctf-peach-noel { background: #ffd8bd; --ctf-ink: #583727; --ctf-rule: #b78a70; --ctf-paper: #fffaf2; }
-.ctf-peach-noel .ctf-brand-wrap { background: #fff1db; }
+.ctf-peach-noel .ctf-brand-wrap::before,
+.ctf-peach-noel .ctf-brand-wrap::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 3.4mm;
+  border-top: .17mm solid #a87959;
+}
+.ctf-peach-noel .ctf-brand-wrap::before { right: calc(100% + 1.5mm); }
+.ctf-peach-noel .ctf-brand-wrap::after { left: calc(100% + 1.5mm); }
 .ctf-peach-noel .ctf-greeting { font-family: Fraunces, Georgia, serif; font-weight: 550; top: 27.6%; }
 .ctf-peach-noel .ctf-merry { font-size: 13.5pt; font-style: normal; }
 .ctf-peach-noel .ctf-christmas { font-size: 18pt; line-height: 1.12; letter-spacing: -.04em; }
@@ -189,7 +234,12 @@
 /* A compact three-line greeting leaves a separate window for the village. */
 .ctf-snowy-village { background: #dfeef0; --ctf-ink: #254a5a; --ctf-rule: #8cabb2; --ctf-paper: #fffefa; }
 .ctf-snowy-village .ctf-brand { width: 18.5mm; }
-.ctf-snowy-village .ctf-brand-wrap { background: #f7fcf8; }
+.ctf-snowy-village .ctf-brand-wrap {
+  top: 2.7%;
+  padding: .9mm 2.2mm;
+  background: #fcfdf9;
+  border: .16mm solid #a7bfc2;
+}
 .ctf-snowy-village .ctf-greeting { top: 25.5%; }
 .ctf-snowy-village .ctf-merry { font-size: 13.5pt; }
 .ctf-snowy-village .ctf-christmas { font-size: 22pt; font-weight: 600; }

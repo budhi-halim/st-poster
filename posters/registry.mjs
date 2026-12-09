@@ -25,23 +25,28 @@ export const designs = [
   }),
   ...allDesigns.filter(design => !selectedIds.includes(design.id))
 ];
+// Side labels belong to gallery metadata, never to the printed artwork.
+const tagDesigns = [
+  ...christmasFrontDesigns.map(design => ({ ...design, side: 'front', name: `Front — ${design.name}` })),
+  ...christmasDesigns.map(design => ({ ...design, side: 'back', name: `Back — ${design.name}` }))
+];
 // Page IDs are scoped to their project, so another collection can reuse a name.
-export const collections = new Map([['bazaar-dec-2026', designs], ['christmas-tag', christmasDesigns], ['christmas-tag-front', christmasFrontDesigns], ['halal-poster', halalDesigns]]);
+export const collections = new Map([['bazaar-dec-2026', designs], ['christmas-tag', tagDesigns], ['halal-poster', halalDesigns]]);
 export const projects = [{
-  id: 'christmas-tag-front',
-  title: 'Christmas Tag — Front',
-  description: 'Enam desain sisi depan tag Natal dengan ucapan, nama penerima dan pengirim, serta kontak Sweet Times.',
-  summary: 'Front · Christmas gift tags · 5 × 7 cm · 6 desain',
+  id: 'christmas-tag',
+  title: 'Christmas Tag',
+  description: 'Tag Natal Sweet Times dengan enam pilihan sisi depan dan sembilan halaman sisi belakang yang sudah disetujui.',
+  summary: 'Christmas gift tags · Front & Back · 5 × 7 cm · 15 halaman',
   created: '2026-12-09',
   format: {name:'Gift tag', widthMm:50, heightMm:70, marginMm:2, dpi:300},
   margins: {defaultMm:2, maxMm:3, validationMm:[0,1,3]},
-  prebuiltPngPages: [],
-  pdfPackaging: 'project-margins',
+  prebuiltPngPages: christmasDesigns.map(design => design.id),
+  pdfPackaging: 'deduplicated',
   minTypePt: 7.5,
-  stylesheets: ['styles/christmas-tag-front.css'],
-  contentNote: 'Festive Red menyempurnakan arah referensi. Lima desain lain menawarkan tema tersendiri. Semua memuat logo Sweet Times, ucapan Merry Christmas & Happy New Year, kolom To dan From, serta kontak dari referensi.',
-  assetNote: 'Ilustrasi dekoratif dibuat dengan AI. Logo asli, ucapan, kontak, dan bidang tulis dirender terpisah agar tetap tajam saat dicetak.',
-  pages: christmasFrontDesigns.map(({id,name,description,hasPhoto})=>({id,name,description,hasPhoto}))
+  stylesheets: ['styles/christmas-tag.css', 'styles/christmas-tag-front.css'],
+  contentNote: 'Halaman 1–6 berlabel Front; halaman 7–15 berlabel Back. Semua desain sisi belakang mempertahankan teks, ilustrasi, ukuran, dan komposisi yang sudah disetujui. Pilihan sisi depan dan belakang dapat dipadukan secara bebas.',
+  assetNote: 'Ilustrasi dekoratif dibuat dengan AI. Logo asli, tipografi, kontak, dan bidang tulis dirender terpisah agar tetap tajam saat dicetak.',
+  pages: tagDesigns.map(({id,name,description,hasPhoto,side})=>({id,name,description,hasPhoto,side}))
 }, {
   id: 'halal-poster',
   title: 'Halal Poster',
@@ -57,20 +62,6 @@ export const projects = [{
   assetNote: 'Logo Sweet Times dan vektor Halal Indonesia yang sudah ada. Tiga gambar QR asli dari pemilik; nomor sertifikat telah dicocokkan dengan isi QR. Ornamen berupa vektor dan CSS.',
   pages: halalDesigns.map(({id,name,description,hasPhoto})=>({id,name,description,hasPhoto}))
 }, {
-  id: 'christmas-tag',
-  title: 'Christmas Tag — Back',
-  description: 'Sisi belakang yang sudah disetujui: empat variasi logo Holly Arch, diikuti lima desain lainnya.',
-  summary: 'Back · Christmas gift tags · 5 × 7 cm · 9 halaman',
-  created: '2026-12-01',
-  format: {name:'Gift tag', widthMm:50, heightMm:70, marginMm:2, dpi:300},
-  margins: {defaultMm:2, maxMm:3, validationMm:[0,1,3]},
-  prebuiltPngPages: 'all',
-  minTypePt: 7.5,
-  stylesheets: ['styles/christmas-tag.css'],
-  contentNote: 'Sembilan halaman ini adalah sisi belakang yang sudah disetujui. Halaman 1–4 adalah variasi logo Holly Arch; lima desain lain berada di halaman 5–9. Semua teks, ilustrasi, ukuran, dan komposisi tetap.',
-  assetNote: 'Ilustrasi dekoratif dibuat dengan AI. Tipografi dan simbol penyimpanan dirender terpisah agar tetap tajam saat dicetak.',
-  pages: christmasDesigns.map(({id,name,description,hasPhoto})=>({id,name,description,hasPhoto}))
-}, {
   id: 'bazaar-dec-2026',
   title: 'Bazaar Dec 2026',
   description: 'Menu Sweet Times untuk Bazaar Desember 2026.',
@@ -84,11 +75,15 @@ export const projects = [{
   pages: designs.map(({id, name, description, hasPhoto})=>({id,name,description,hasPhoto}))
 }];
 
-export function getProject(id) { return projects.find(project=>project.id===id); }
+// Keep existing front links usable after the two tag collections were merged.
+export function getProject(id) {
+  const canonicalId = id === 'christmas-tag-front' ? 'christmas-tag' : id;
+  return projects.find(project=>project.id===canonicalId);
+}
 export function renderPage(projectId, pageId) {
   const project = getProject(projectId);
   if (!project || !project.pages.some(page=>page.id===pageId)) throw new Error('Halaman poster tidak ditemukan.');
-  const design = collections.get(projectId)?.find(page=>page.id===pageId);
+  const design = collections.get(project.id)?.find(page=>page.id===pageId);
   if (!design) throw new Error('Desain poster tidak tersedia.');
   return design.render();
 }

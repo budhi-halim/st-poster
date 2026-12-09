@@ -70,9 +70,6 @@ jobs:
             dist/previews/christmas-tag/none/*.webp
             dist/previews/christmas-tag/m1/*.webp
             dist/previews/christmas-tag/m3/*.webp
-            dist/previews/christmas-tag-front/none/*.webp
-            dist/previews/christmas-tag-front/m1/*.webp
-            dist/previews/christmas-tag-front/m3/*.webp
           if-no-files-found: error
           retention-days: 30
       - name: Keep the complete site and print downloads

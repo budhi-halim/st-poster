@@ -10,11 +10,11 @@ A project is a named collection; a page is one downloadable composition within i
 
 The Bazaar page order is **Maskot, Maskot — Mayo, Maskot — Sorotan, Maskot — Kartu, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. The new page uses a unique stable ID; existing page IDs remain untouched.
 
-**Christmas Tag — Back** retains the project ID `christmas-tag` and all nine approved designs at **50 × 70 mm**. Its unchanged order is **Holly Arch — Logo A, Holly Arch — Logo B, Holly Arch — Logo C, Holly Arch — Logo D, Botanical Reference, Wreath Seal, Nordic Stars, Ribbon Corner, Midnight Star**. Original design 4, Holly Arch, already occupies page 1 with three additional logo variants; the other five originals remain on pages 5–9. Only the project label identifies this set as the back side; its artwork, copy, styles, and positions are preserved.
+**Christmas Tag** is one **15-page** project with canonical ID `christmas-tag`. Pages 1–6 are **Front — Festive Red**, **Front — Evergreen**, **Front — Midnight Gold**, **Front — Candy Ribbon**, **Front — Peach Noel**, and **Front — Snowy Village**. Pages 7–15 are **Back — Holly Arch — Logo A**, **Back — Holly Arch — Logo B**, **Back — Holly Arch — Logo C**, **Back — Holly Arch — Logo D**, **Back — Botanical Reference**, **Back — Wreath Seal**, **Back — Nordic Stars**, **Back — Ribbon Corner**, and **Back — Midnight Star**. The `side` metadata records `front` or `back`; the name prefix is used consistently by the viewer and downloads. Do not print the side label onto a design.
 
-**Christmas Tag — Front** is a separate six-page project, `christmas-tag-front`, ordered **Festive Red**, **Evergreen**, **Midnight Gold**, **Candy Ribbon**, **Peach Noel**, and **Snowy Village**. Festive Red refines the new reference's general direction rather than reproducing it exactly; the reference has not been approved as a final front design. The five additional themes do not need to match a back-side design.
+All nine approved back render functions, stylesheet rules, artwork, copy, and page IDs are preserved. Front and back source modules remain separate for safe editing but belong to the same collection. `getProject('christmas-tag-front')` resolves to the merged project; the viewer normalizes that old project ID while preserving the requested page and margin. A saved front-only margin preference migrates when there is no existing canonical tag preference.
 
-Both tag projects use **0–3 mm per-side margins**, with **2 mm** as the default. The owner's requested layout/visual checks are only **0, 1, and 3 mm**; generate 2 mm exports but omit a separate 2 mm layout check. Their physical sheet remains **50 × 70 mm**, with **591 × 827 px PNGs at 300 DPI**. These settings do not change the Bazaar project's thirteen designs or its A4 settings.
+Festive Red refines the front reference's general direction; the reference has not been approved as a final front design. The five additional front themes need not match a particular back. All tag pages use **0–3 mm per-side margins**, with **2 mm** as the default. The owner's requested layout/visual checks are only **0, 1, and 3 mm**; generate 2 mm exports but omit a separate 2 mm layout check. The physical sheet remains **50 × 70 mm**, with **591 × 827 px PNGs at 300 DPI**. These settings do not change the Bazaar project's thirteen designs or its A4 settings.
 
 The landing page must list projects only. It may feature the newest project, with other project cards below. Do not place individual page/design tiles, design filters, or a page gallery on the landing page. Individual pages belong inside their project viewer.
 
@@ -96,7 +96,7 @@ The exported sheet is always **210 × 297 mm** for the A4 project. Other project
 
 The margin is inside the page. A 4 mm margin subtracts 8 mm from each axis; a 10 mm margin leaves a 190 × 277 mm design area. For any format, the print content area is `widthMm - 2 × marginMm` by `heightMm - 2 × marginMm`; `none` uses the full page. Choose a positive equal margin smaller than half the shorter page dimension. Keep A4's default at 4 mm; `posters/margins.mjs` owns the supported range and URL mapping. Never simulate the print margin by zooming a full-page screenshot down into a frame. The design must lay out its content in the available fixed-size area: column widths, line wrapping, spacing, decoration, and image bounds must respond to the selected margin state. Adjust the composition explicitly when needed to keep the entire supported range balanced.
 
-For both Christmas Tag projects, `none` is 0 mm, `print` is 2 mm, and custom keys are `m1` and `m3`. The 50 × 70 mm page has artwork areas of 50 × 70, 48 × 68, 46 × 66, and 44 × 64 mm at margins 0, 1, 2, and 3 mm. Always pass the project to `normalizeMargin`, `marginKey`, and `bundlePageIndex`; the same `print` key intentionally resolves to different millimetres across projects. Gallery preferences, previews, filenames, and downloads must use the selected project's settings.
+For Christmas Tag, `none` is 0 mm, `print` is 2 mm, and custom keys are `m1` and `m3`. The 50 × 70 mm page has artwork areas of 50 × 70, 48 × 68, 46 × 66, and 44 × 64 mm at margins 0, 1, 2, and 3 mm. Always pass the project to `normalizeMargin`, `marginKey`, and `bundlePageIndex`; the same `print` key intentionally resolves to different millimetres across projects. Gallery preferences, previews, filenames, and downloads must use the selected project's settings.
 
 The gallery can scale the completed artboard to fit a phone, a desktop, or a zoom setting. That scaling must not change the composition. Do not use viewport units, viewport-based media queries, screen breakpoints, browser zoom, or device-pixel ratio to choose poster typography or layout. Responsive rules belong to the gallery interface. Poster rules depend only on the project format, content, and selected margin mode.
 
@@ -106,7 +106,7 @@ For each new design:
 2. Make its content container fill those bounds at every supported margin.
 3. Use grid or flex layout for menu structure, with predictable type sizes and line heights.
 4. Keep all meaningful text and images inside the selected content area.
-5. Apply the project's requested validation policy. For A4, review 0, 4 and 10 mm visually and validate all integer margins unless the project declares a different policy. For both Christmas Tag projects, check 0, 1 and 3 mm and skip the separate 2 mm layout/visual check.
+5. Apply the project's requested validation policy. For A4, review 0, 4 and 10 mm visually and validate all integer margins unless the project declares a different policy. For Christmas Tag, check 0, 1 and 3 mm and skip the separate 2 mm layout/visual check.
 
 Decorative art may be intentionally clipped at the artwork boundary. In print-margin mode, nothing may spill into the white margin. Text, logos, prices, food images, and QR codes must never be clipped to solve a spacing problem. If content does not fit, revise spacing or structure; do not silently hide it.
 
@@ -135,9 +135,9 @@ Keep each entire **44 mm QR square** and its quiet zone visible, preserve its as
 
 Declare `margins: {defaultMm:4, maxMm:10, validationMm:[0,1,5,10]}`, `prebuiltPngPages: []`, and `pdfPackaging: 'project-margins'`. Export all eleven margins for each design, but run layout and visual checks only at the four requested margins. Every PDF remains exactly **210 × 297 mm**; PNG downloads are rendered from the selected full-quality PDF at **2480 × 3508 px, 300 DPI**. These settings preserve the existing projects' margins and export behavior.
 
-## Christmas Tag — Back copy and artwork
+## Christmas Tag back copy and artwork
 
-Preserve this wording and punctuation in all nine pages:
+Preserve this wording and punctuation in all nine back pages:
 
 > The Christmas wreath and stars are crafted from Sweet Times fresh tempeh.
 >
@@ -161,18 +161,18 @@ Holly Arch — Logo A keeps the stable page ID `holly-arch`; B, C, and D use `ho
 
 Keep the reference's long storage line clear of the edge berries. Its lower text positions depend smoothly on the artwork's container width as the margin changes. No composition uses viewport units or viewer zoom to choose its layout.
 
-## Christmas Tag — Front copy and artwork
+## Christmas Tag front copy and artwork
 
-The front collection is independent of the approved back-side artwork. Keep its six pages in this order:
+The front renderers are independent of the approved back-side artwork. Keep the six front pages first in the merged project, in this order:
 
 | Page | Name | Stable ID | Theme |
 | --- | --- | --- | --- |
-| 1 | Festive Red | `festive-red` | Refined red-and-green reference direction |
-| 2 | Evergreen | `evergreen` | Ivory botanical stationery |
-| 3 | Midnight Gold | `midnight-gold` | Deep blue, gold stars and ivory type |
-| 4 | Candy Ribbon | `candy-ribbon` | Red-and-cream candy border and ribbon |
-| 5 | Peach Noel | `peach-noel` | Peach paper with festive cut-paper motifs |
-| 6 | Snowy Village | `snowy-village` | Pale blue winter watercolor |
+| 1 | Front — Festive Red | `festive-red` | Refined red-and-green reference direction |
+| 2 | Front — Evergreen | `evergreen` | Ivory botanical stationery |
+| 3 | Front — Midnight Gold | `midnight-gold` | Deep blue, gold stars and ivory type |
+| 4 | Front — Candy Ribbon | `candy-ribbon` | Red-and-cream candy border and ribbon |
+| 5 | Front — Peach Noel | `peach-noel` | Peach paper with festive cut-paper motifs |
+| 6 | Front — Snowy Village | `snowy-village` | Pale blue winter watercolor |
 
 Every page uses the original `assets/brand/logo.png` without changing its artwork, colors, or proportions. Preserve the shared content in `christmasFrontCopy`:
 
@@ -185,9 +185,23 @@ The phone and Instagram values come from the owner's new front reference. Keep t
 
 Festive Red takes the reference's Christmas palette and ornament direction while simplifying its composition and improving text and writing-field spacing. It is not an imitation target. The other front themes are alternatives for selection and need not be paired with any specific back-side design.
 
-Source files are `posters/christmas-tag-front/designs.mjs` and `styles/christmas-tag-front.css`. Six new text-free background illustrations live in `assets/christmas-tag-front/`; generation prompts, provenance, dimensions, and hashes are recorded in [christmas-front-art-a.json](christmas-front-art-a.json) and [christmas-front-art-b.json](christmas-front-art-b.json). Typography, contact symbols, writing fields, and the original brand logo are rendered separately. Keep styles scoped to the front project; never edit `styles/christmas-tag.css` or the approved back backgrounds to adjust a front.
+The front logo treatments use the original transparent logo without an added oval backing:
 
-Declare `margins: {defaultMm:2, maxMm:3, validationMm:[0,1,3]}`, `minTypePt: 7.5`, `prebuiltPngPages: []`, and `pdfPackaging: 'project-margins'`. All **24 variants** are exported, with layout/visual checks only at **0, 1, and 3 mm**. The shared project PDF contains six designs × four margins, ordered by registry page order and then margins 0–3 mm. Downloaded PNGs are rendered from the selected full-quality PDF at **591 × 827 px, 300 DPI**.
+| Front | Logo presentation |
+| --- | --- |
+| Festive Red | Directly on the red artwork, without a backing shape |
+| Evergreen | Transparent placement with a fine moss-green underline |
+| Midnight Gold | Open gold corner marks, with no filled panel |
+| Candy Ribbon | Wide cream header with a fine red bottom rule |
+| Peach Noel | Transparent placement with short brown side rules |
+| Snowy Village | Spacious ivory rectangular panel with a blue-grey border |
+
+These are independent presentation choices for comparison and later mixing with any front theme. Keep the original brand artwork, its colors, proportions, and horizontal centering intact.
+
+
+Source files are `posters/christmas-tag-front/designs.mjs` and `styles/christmas-tag-front.css`. Six new text-free background illustrations live in `assets/christmas-tag-front/`; generation prompts, provenance, dimensions, and hashes are recorded in [christmas-front-art-a.json](christmas-front-art-a.json) and [christmas-front-art-b.json](christmas-front-art-b.json). Typography, contact symbols, writing fields, and the original brand logo are rendered separately. Keep styles scoped to the front design classes; never edit `styles/christmas-tag.css` or the approved back backgrounds to adjust a front.
+
+The merged project declares `margins: {defaultMm:2, maxMm:3, validationMm:[0,1,3]}`, `minTypePt: 7.5`, `pdfPackaging: 'deduplicated'`, and an explicit `prebuiltPngPages` list containing only the nine approved back IDs. Export all **60 variants**, with layout/visual checks only at **0, 1, and 3 mm**. Direct PDFs serve 0 and 2 mm; per-design bundles contain 1 and 3 mm. Front PNGs are rendered from the selected full-quality PDF at **591 × 827 px, 300 DPI**. Back PNGs at 0 and 2 mm remain prebuilt.
 
 ## Shared menu content
 
@@ -344,9 +358,9 @@ Bazaar declares `pdfPackaging: 'deduplicated'`. The packaging pass deduplicates 
 
 Halal Poster provides **66 margin variants**: six designs × eleven margins. The renderer first produces the same direct and custom PDFs as Bazaar. A packaging pass combines every design and margin into one project document at `exports/halal-poster/margins/all.pdf`, shares identical embedded image objects, and removes the redundant per-design, direct, and combined files. The stored order follows the registry's design order, with margins **0–10 mm in ascending order within each design**; the zero-based PDF index is `designIndex × 11 + marginMm`. This changes storage only: image bytes, vector content, text, page dimensions, and artwork remain intact. `pdfPackaging: 'project-margins'` tells the downloader and validator to use this **66-page** bundle, including for 0 and 4 mm. The manifest records its file details, design order, and margin values in `projectBundle`, while each selectable output records its exact `bundlePath` and `pageIndex`. Single-page PDFs are extracted, combined PDFs are assembled, and PNGs are rendered from the selected PDF pages. Its layout-check policy remains **0, 1, 5, 10 mm** only. The earlier per-design `all-margins` packaging remains supported for other opted-in projects.
 
-For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. **Christmas Tag — Back** provides **36 variants**: nine pages × four margins, exact **50 × 70 mm PDFs**, and **591 × 827 px PNGs at 300 DPI**. Its custom bundles contain only **1 and 3 mm**, while direct PDF and PNG files remain available at 0 and 2 mm. Use `getMarginConfig(project).bundleValues` and `bundlePageIndex(value, project)` for this project's custom-margin extraction.
+For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. **Christmas Tag** provides **60 variants**: 15 pages × four margins, exact **50 × 70 mm PDFs**, and **591 × 827 px PNGs at 300 DPI**. Every front and back design has direct PDFs at 0 and 2 mm and a custom PDF bundle containing **1 and 3 mm**, in that order. Use `getMarginConfig(project).bundleValues` and `bundlePageIndex(value, project)` for custom-margin extraction.
 
-**Christmas Tag — Front** adds **24 variants** in `exports/christmas-tag-front/margins/all.pdf`: six designs × margins **0, 1, 2, and 3 mm**. Its `project-margins` layout follows design order, then ascending margins within each design; the zero-based PDF index is `designIndex × 4 + marginMm`. The manifest's `projectBundle` records the complete file, and each selectable output records its `bundlePath` and `pageIndex`. Single-page and combined PDFs are extracted from those selected print pages, and PNGs are rendered from the extracted PDF at the same **591 × 827 px, 300 DPI**. The 2 mm default is exported, with layout checks limited to 0, 1, and 3 mm.
+The merged tag project uses `pdfPackaging: 'deduplicated'` to remove repeated image resources within each direct, custom, or combined PDF while preserving encoded pixels, page geometry, vector content, and links. It retains small per-design downloads instead of requiring a 60-page project bundle. Existing back PDFs and prebuilt 0/2 mm PNGs keep their paths under `exports/christmas-tag/`; fronts use the same canonical directory and render their PNGs from selected PDF pages. The explicit `prebuiltPngPages` list contains the nine back IDs. Combined downloads follow registry order: six fronts followed by nine backs. Individual filenames include the **Front** or **Back** name prefix. All four margins are exported, with layout checks limited to **0, 1, and 3 mm**.
 
 Export manifest version 3 records direct files, preview files, bundle paths, custom page indices, validated margin values, and project input/render fingerprints. Downloaded PNGs carry their DPI in a PNG `pHYs` chunk. Downloads and ZIP archives always use the print resources, never the displayed preview, a scaled iframe, or a canvas sized from the user's screen.
 
