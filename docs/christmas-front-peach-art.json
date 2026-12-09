@@ -1,0 +1,60 @@
+{
+  "project": "Christmas Tag",
+  "created": "2026-12-09",
+  "generator": "Built-in image_gen imagegen tool",
+  "purpose": "Three peach front-side backgrounds based on Candy Ribbon, with a clear upper-left punch area. Logo, greeting, writing fields and contacts remain separately rendered.",
+  "reference": {
+    "file": "assets/christmas-tag-front/candy-ribbon.jpg",
+    "sha256": "78892928a6752a772233e7e4c3fc569d5d5fd153379a4fa5a07b5ea73792fd4f",
+    "role": "Style and composition reference. Upper-right bow requested instead of reference's upper-left bow."
+  },
+  "output": {
+    "width": 1000,
+    "height": 1400,
+    "format": "JPEG",
+    "quality": 94,
+    "chromaSubsampling": "4:4:4",
+    "processing": "Original generated PNG resized to the 5:7 print-art background dimensions with sharp, without changes to illustrated content."
+  },
+  "constraints": {
+    "punchArea": "Upper-left28%width×24%height is plain paper, except thin border lines.",
+    "text": "No rasterized logo, lettering, writing fields, guide or punch marker."
+  },
+  "assets": [
+    {
+      "file": "assets/christmas-tag-front/peach-ribbon.jpg",
+      "name": "Peach Ribbon",
+      "theme": "Quiet classic peach",
+      "sha256": "430f14ddccc0fb8dc815228ab6041788c13c1aba8c2782f52c4ee559176a80e3",
+      "bytes": 278530,
+      "centerSample": "#ffdbc1",
+      "prompts": [
+        "Use case: ads-marketing. Create a NEW text-free Christmas gift-tag background, inspired by the supplied image's refined candy-stripe stationery layout. Image 1 is a style and composition reference, not content to reproduce exactly. Portrait 5:7 aspect ratio, full bleed, flat artwork without any mockup.\nVariant: PEACH RIBBON, quiet and classic. Soft warm peach paper (#ffe2cd) with a very narrow salmon-coral and cream diagonal striped border, about 2.5% of width. A small elegant terracotta/salmon ribbon bow in the UPPER RIGHT corner only, entirely in x78–99%, y1–16%. Small restrained evergreen sprigs and red berries at the two bottom corners, within outer 15% width and bottom 10% height. Keep the main paper space plain with only subtle fine paper texture.\nCRITICAL: The UPPER LEFT corner is reserved for a physical punch hole. Leave x0–28%, y0–24% free of all decorative objects; only the thin outer striped border may pass through. Do not draw a hole, circle, guide or placeholder. Central x15–85%, y4–90% must remain empty for separately typeset logo, greeting, writing fields and contacts; the central header x28–72%, y3–24% must be particularly clear. No typography, letters, logo, watermark, writing boxes, inner panel, photographic shadow, white outer margin, or extra ornament clusters. Preserve spaciousness and professional restrained watercolor stationery style."
+      ]
+    },
+    {
+      "file": "assets/christmas-tag-front/peach-celebration.jpg",
+      "name": "Peach Celebration",
+      "theme": "Festive peach with bow, baubles, gifts and gold stars",
+      "sha256": "c65f0d9d9a389635941f0e088419a22f10d32e75b306b6b48eb55cfa921fb3a2",
+      "bytes": 378757,
+      "centerSample": "#fdceb4",
+      "prompts": [
+        "Use case: ads-marketing. Create a NEW text-free Christmas gift-tag background using Image 1 only as reference for the narrow diagonal candy-stripe frame and the large empty stationery center. Portrait 5:7, full bleed flat print artwork, watercolor and fine paper texture.\nVariant: PEACH CELEBRATION, noticeably more festive but still professionally spacious. Warm pastel peach paper (#ffdec9), narrow coral-red and champagne-cream candy-stripe border. On the UPPER RIGHT ONLY (x78–99%, y1–23%), a cheerful small crimson ribbon bow with one gold and one coral bauble hanging beneath, tiny holly accents. At the lower left and lower right outer corners, compact festive groupings of evergreen, berries, one little wrapped present and gold stars; keep those motifs mostly inside x0–14% or x86–100%, and y86–100%. A few tiny gold stars and confetti near the side edges in the lower half; no scattered decoration across the blank center. More festive than the simple reference while avoiding large or crowded imagery.\nCRITICAL RESERVED SPACE: The entire UPPER LEFT x0–28%, y0–24% must be plain peach paper, without objects, stars, branches or motifs. The narrow border may cross the corner, nothing else. Do NOT depict a punch hole or guide. Also keep central x15–85%, y4–90% empty for later logo, greeting, writing fields and contacts, including particularly central header x28–72%, y3–24%. No text of any kind, logo, handwriting, watermark, writing boxes, inner panel, drop shadow, mockup or outer white margin.",
+        "Precise object edit. In this peach Christmas stationery background, change ONLY the two bottom-corner gift, pine and star clusters: reduce each whole cluster to about 60% of its current width and height, keeping it anchored to its original bottom corner. Each cluster must occupy at most the outer14% of page width; the bottom center x17–83%, y87–98% must be plain peach paper to fit contact text. Remove any residual greenery or shadows from the old larger clusters by restoring the matching paper. Preserve the upper-right bow and hanging baubles, border, paper texture/color, tiny side stars, proportions and all other artwork unchanged. The upper-left stays empty. No text, logo, shapes or punch mark."
+      ]
+    },
+    {
+      "file": "assets/christmas-tag-front/peach-jubilee.jpg",
+      "name": "Peach Jubilee",
+      "theme": "Festive apricot with burgundy ribbons, bell and botanical stars",
+      "sha256": "851f3e7a0dfa6218eb0033ddcfe99380fdec7f75a85b232634ff34abc0338e80",
+      "bytes": 334014,
+      "centerSample": "#fdd5b2",
+      "prompts": [
+        "Use case: ads-marketing. NEW text-free festive Christmas gift-tag background, using Image 1 as reference only for its professional narrow candy-stripe frame and expansive blank center. Portrait5:7 full-bleed flat print artwork. Fine watercolor, soft paper texture, clean composition.\nVariant PEACH JUBILEE: softly glowing apricot-peach paper (#ffe4cf), very narrow alternating burgundy and peach-cream diagonal striped frame. A rich wine-red flowing ribbon with a small golden Christmas bell at UPPER RIGHT ONLY, x79–99%,y2–22%, accented by two tiny holly leaves. At LOWER LEFT and LOWER RIGHT, elegant festive miniature pine-and-berry sprays with tiny champagne stars and small deep red ribbon loops. These bottom accents should stay VERY SMALL: at most14% of page width per corner, entirely x0–14% orx86–100%, y86–100%; no gifts. A few fine gold stars on outermost side edges below half height, kept within theouter6%width. The effect is more festive than the plain reference, visually distinct from a bow-and-bauble design, but still spacious.\nEssential protected areas: upperleft x0–28%,y0–24% completely PLAIN peach paper for a physical punch hole, except the narrow border. No hole, dot, cutout, guide or punch marker. Central x15–85%,y4–98% remains plain and empty; do not let plants or ribbon invade it. Especially header x28–72%,y3–24% remains blank for the separately placed brand logo, and bottomcenterx17–83%,y90–98% remains blank for contact text. No text, numbers, logos, lettering, watermark, writing boxes, inset panels, shadows, mockup or outside white margin.",
+        "Precise object edit of the supplied peach Christmas background. Change ONLY the upper-right bow-and-bell cluster: make the entire decoration much smaller so EVERY part of it, including both ribbon tails, lies within the rightmost 20% of the image and the top 22% of the image. The long ribbon tail reaching left toward the center must be completely removed and replaced with matching plain peach paper. Keep an elegant compact burgundy bow, holly and a small golden bell anchored near the upper right. Do not extend any motif left of x80% or below y22%. Keep the entire border, original paper color and texture, tiny lower-edge stars, bottom-corner holly, aspect ratio, and all other elements exactly unchanged. Top-left remains empty. No text, logos, guides or shapes."
+      ]
+    }
+  ]
+}

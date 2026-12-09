@@ -1,0 +1,49 @@
+{
+  "project": "Christmas Tag",
+  "date": "2026-12-09",
+  "purpose": "Surgical upper-left punch clearance edits to three existing front backgrounds",
+  "assets": [
+    {
+      "id": "midnight-gold",
+      "file": "assets/christmas-tag-front/midnight-gold.jpg",
+      "editTargetSha256": "248b3880a859451862788ab749d4f420a271180fba85d6a107d6e3c49f9a12ca",
+      "sha256": "e8d8c7c7fc7be2cccdc58961eefd465de3bc17df2b56d1f0f9827f4c587465a9",
+      "width": 1000,
+      "height": 1400,
+      "bytes": 200031,
+      "prompt": "Edit the supplied background image surgically. It is a 5:7 portrait Christmas gift-tag BACKGROUND, not a complete tag. Remove ONLY the upper-left gold pine branch, pine cone, and small stars/dots in the upper-left corner, leaving plain deep navy textured paper there for a physical punch hole. The entire rectangle from the left edge to 28% of image width and from the top edge to 24% of image height must be free of illustrated objects. Erase any remaining fragments of that upper-left branch beyond the rectangle too, so removal is natural. Match the surrounding original navy paper seamlessly; no visible patch. KEEP the upper-right branch, every lower corner decoration, all other stars, exact dark navy palette, fine gold line-art style, existing texture, overall composition and generous empty center unchanged as closely as possible. Do not move or scale any retained element. Preserve full 5:7 portrait framing. No typography, no logo, no new border, no simulated punch hole, no circle, no watermark. Return only this edited background.",
+      "method": "Built-in image_gen edit with original background reference; Sharp resampling/encoding only",
+      "format": "JPEG quality94,4:4:4",
+      "clearArea": "Upper-left28%width ×24%height; no printed punch marker",
+      "sourceGeneratedPath": "/workspace/scratch/eff00bb761ae/generated_images/exec-3f1e01f7-12be-4b94-9de0-aa54fd912099.png"
+    },
+    {
+      "id": "peach-noel",
+      "file": "assets/christmas-tag-front/peach-noel.jpg",
+      "editTargetSha256": "9b4b2e11d30c7f611c5330a4c70043c9732a4418522abcecfb8711e2295f8e99",
+      "sha256": "c4db86d27b38f98266296a764fcd6af3ad0250b35886105b09eac8b16ba058d0",
+      "width": 1000,
+      "height": 1400,
+      "bytes": 250267,
+      "prompt": "Edit the supplied peach Christmas gift-tag background with one precise change: remove the top-left foliage/berries/cream holly-leaf cluster and its nearby left sparkle, replacing them with the same uninterrupted peach paper texture. Reserve the top-left 28% of image width by 24% of image height as empty peach space for a physical punch hole, with no objects at all. Remove the complete upper-left cluster even if a few tips extend farther than that rectangle, avoiding leftover fragments. KEEP all other artwork unchanged as closely as possible: the exact warm peach paper color/texture, top-right red gift with cream bow and greenery, bottom-left present, bottom-right greenery/berries, other tiny sparkles, their scale and positions, and the wide open center. No visible blank patch or rectangle. Same 5:7 portrait full-bleed background. No text, logos, new elements, hole marker, circle, or watermark. Return the edited background only.",
+      "method": "Built-in image_gen edit with original background reference; Sharp resampling/encoding only",
+      "format": "JPEG quality94,4:4:4",
+      "clearArea": "Upper-left28%width ×24%height; no printed punch marker",
+      "sourceGeneratedPath": "/workspace/scratch/eff00bb761ae/generated_images/exec-f7345992-c093-4012-b2df-ae1e50c0cce3.png"
+    },
+    {
+      "id": "snowy-village",
+      "file": "assets/christmas-tag-front/snowy-village.jpg",
+      "editTargetSha256": "83eb831c368ea918c2450aff79bf28595b5c16c5c62db6104257aa7b9429e0ff",
+      "sha256": "c66b5b22f662e960ddbaafa7e6a508865e82f592d8f9e7d473d929fd91bb1c59",
+      "width": 1000,
+      "height": 1400,
+      "bytes": 216435,
+      "prompt": "Make a surgical edit to this existing pale-blue watercolor Christmas gift-tag background. Remove ONLY the upper-left snowy pine/berry branch and the snow flecks in the upper-left 28% width by 24% height region, so that entire corner is plain matching pale-blue paper/sky for a physical punch hole. Blend into the original pale-blue textured background seamlessly; no visible patch or geometric shape. Keep ALL other artwork, exact palette, texture, composition and positions unchanged as closely as possible: the upper-right snowy branch, right-side snow, lower-left snow flecks, the small winter village band located around 58% of image height, every cottage/church/tree, the lower corner trees, and the large empty blue areas. Do not move or resize anything. Same 5:7 portrait full-bleed layout. No added text, logo, circle, hole, marker, or watermark. Output only the edited background image.",
+      "method": "Built-in image_gen edit with original background reference; Sharp resampling/encoding only",
+      "format": "JPEG quality94,4:4:4",
+      "clearArea": "Upper-left28%width ×24%height; no printed punch marker",
+      "sourceGeneratedPath": "/workspace/scratch/eff00bb761ae/generated_images/exec-3a7d6200-3eff-46ad-9c44-68fbf7902e92.png"
+    }
+  ]
+}

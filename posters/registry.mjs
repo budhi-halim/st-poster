@@ -35,8 +35,8 @@ export const collections = new Map([['bazaar-dec-2026', designs], ['christmas-ta
 export const projects = [{
   id: 'christmas-tag',
   title: 'Christmas Tag',
-  description: 'Tag Natal Sweet Times dengan enam pilihan sisi depan dan sembilan halaman sisi belakang yang sudah disetujui.',
-  summary: 'Christmas gift tags · Front & Back · 5 × 7 cm · 15 halaman',
+  description: 'Tag Natal Sweet Times dengan sembilan pilihan sisi depan dan sembilan halaman sisi belakang yang sudah disetujui.',
+  summary: 'Christmas gift tags · Front & Back · 5 × 7 cm · 18 halaman',
   created: '2026-12-09',
   format: {name:'Gift tag', widthMm:50, heightMm:70, marginMm:2, dpi:300},
   margins: {defaultMm:2, maxMm:3, validationMm:[0,1,3]},
@@ -44,7 +44,7 @@ export const projects = [{
   pdfPackaging: 'deduplicated',
   minTypePt: 7.5,
   stylesheets: ['styles/christmas-tag.css', 'styles/christmas-tag-front.css'],
-  contentNote: 'Halaman 1–6 berlabel Front; halaman 7–15 berlabel Back. Semua desain sisi belakang mempertahankan teks, ilustrasi, ukuran, dan komposisi yang sudah disetujui. Pilihan sisi depan dan belakang dapat dipadukan secara bebas.',
+  contentNote: 'Halaman 1–9 berlabel Front; halaman 10–18 berlabel Back. Semua sisi depan menyisakan ruang di kiri atas untuk lubang tag. Semua desain sisi belakang mempertahankan teks, ilustrasi, ukuran, dan komposisi yang sudah disetujui. Pilihan sisi depan dan belakang dapat dipadukan secara bebas.',
   assetNote: 'Ilustrasi dekoratif dibuat dengan AI. Logo asli, tipografi, kontak, dan bidang tulis dirender terpisah agar tetap tajam saat dicetak.',
   pages: tagDesigns.map(({id,name,description,hasPhoto,side})=>({id,name,description,hasPhoto,side}))
 }, {

@@ -11,18 +11,21 @@ test('front and approved back tags share one project with explicit side labels a
   validateProjects(projects);
   assert.equal(projects.filter(candidate => candidate.id.startsWith('christmas-tag')).length, 1);
   assert.equal(project.title, 'Christmas Tag');
-  assert.equal(project.pages.length, 15);
+  assert.equal(project.pages.length, 18);
   assert.equal(getProject('christmas-tag-front'), project, 'old front links resolve to the merged project');
-  assert.deepEqual(project.pages.slice(0, 6).map(page => [page.id, page.name, page.side]), [
+  assert.deepEqual(project.pages.slice(0, 9).map(page => [page.id, page.name, page.side]), [
     ['festive-red', 'Front — Festive Red', 'front'],
     ['evergreen', 'Front — Evergreen', 'front'],
     ['midnight-gold', 'Front — Midnight Gold', 'front'],
     ['candy-ribbon', 'Front — Candy Ribbon', 'front'],
     ['peach-noel', 'Front — Peach Noel', 'front'],
-    ['snowy-village', 'Front — Snowy Village', 'front']
+    ['snowy-village', 'Front — Snowy Village', 'front'],
+    ['peach-ribbon', 'Front — Peach Ribbon', 'front'],
+    ['peach-celebration', 'Front — Peach Celebration', 'front'],
+    ['peach-jubilee', 'Front — Peach Jubilee', 'front']
   ]);
   assert.equal(project.pages.filter(page => page.side === 'back').length, 9);
-  assert(project.pages.slice(6).every(page => page.name.startsWith('Back — ')));
+  assert(project.pages.slice(9).every(page => page.name.startsWith('Back — ')));
   assert.deepEqual(getMarginConfig(project).validationMm, [0,1,3]);
   const size = dimensions(project.format);
   assert.deepEqual([size.width, size.height], [591,827]);
@@ -33,7 +36,7 @@ test('mixed front and back downloads retain page identity, side labels, and dire
   const selected = orderedSelection(project, new Set(['holly-arch', 'festive-red']));
   assert.deepEqual(selected.map(page => page.id), ['festive-red', 'holly-arch']);
   assert.equal(pageFilename(project, selected[0], 1, 'pdf'), 'Christmas-Tag_01_Front-Festive-Red_1mm-margin.pdf');
-  assert.equal(pageFilename(project, selected[1], 1, 'pdf'), 'Christmas-Tag_07_Back-Holly-Arch-Logo-A_1mm-margin.pdf');
+  assert.equal(pageFilename(project, selected[1], 1, 'pdf'), 'Christmas-Tag_10_Back-Holly-Arch-Logo-A_1mm-margin.pdf');
   assert.equal(project.pdfPackaging, 'deduplicated');
   for (const page of project.pages) {
     assert.equal(hasPrebuiltPng(page.id, project), page.side === 'back');
@@ -62,6 +65,6 @@ test('every front retains exact greeting, original branding, writable fields, an
     artwork.add(document.querySelector('.ctf-background').getAttribute('src'));
     assert(!document.querySelector('.ct-care'), 'Back-side instructions must not be added to the fronts');
   }
-  assert.equal(artwork.size, 6);
+  assert.equal(artwork.size, 9);
   window.happyDOM.abort();
 });

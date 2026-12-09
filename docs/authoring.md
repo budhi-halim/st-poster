@@ -10,11 +10,11 @@ A project is a named collection; a page is one downloadable composition within i
 
 The Bazaar page order is **Maskot, Maskot — Mayo, Maskot — Sorotan, Maskot — Kartu, Album, Botanica, Persik, Editorial, Pasar, Matcha, Malam, Kertas, Etalase**. The new page uses a unique stable ID; existing page IDs remain untouched.
 
-**Christmas Tag** is one **15-page** project with canonical ID `christmas-tag`. Pages 1–6 are **Front — Festive Red**, **Front — Evergreen**, **Front — Midnight Gold**, **Front — Candy Ribbon**, **Front — Peach Noel**, and **Front — Snowy Village**. Pages 7–15 are **Back — Holly Arch — Logo A**, **Back — Holly Arch — Logo B**, **Back — Holly Arch — Logo C**, **Back — Holly Arch — Logo D**, **Back — Botanical Reference**, **Back — Wreath Seal**, **Back — Nordic Stars**, **Back — Ribbon Corner**, and **Back — Midnight Star**. The `side` metadata records `front` or `back`; the name prefix is used consistently by the viewer and downloads. Do not print the side label onto a design.
+**Christmas Tag** is one **18-page** project with canonical ID `christmas-tag`. Pages 1–9 are **Front — Festive Red**, **Front — Evergreen**, **Front — Midnight Gold**, **Front — Candy Ribbon**, **Front — Peach Noel**, **Front — Snowy Village**, **Front — Peach Ribbon**, **Front — Peach Celebration**, and **Front — Peach Jubilee**. Pages 10–18 are **Back — Holly Arch — Logo A**, **Back — Holly Arch — Logo B**, **Back — Holly Arch — Logo C**, **Back — Holly Arch — Logo D**, **Back — Botanical Reference**, **Back — Wreath Seal**, **Back — Nordic Stars**, **Back — Ribbon Corner**, and **Back — Midnight Star**. The `side` metadata records `front` or `back`; the name prefix is used consistently by the viewer and downloads. Do not print the side label onto a design.
 
 All nine approved back render functions, stylesheet rules, artwork, copy, and page IDs are preserved. Front and back source modules remain separate for safe editing but belong to the same collection. `getProject('christmas-tag-front')` resolves to the merged project; the viewer normalizes that old project ID while preserving the requested page and margin. A saved front-only margin preference migrates when there is no existing canonical tag preference.
 
-Festive Red refines the front reference's general direction; the reference has not been approved as a final front design. The five additional front themes need not match a particular back. All tag pages use **0–3 mm per-side margins**, with **2 mm** as the default. The owner's requested layout/visual checks are only **0, 1, and 3 mm**; generate 2 mm exports but omit a separate 2 mm layout check. The physical sheet remains **50 × 70 mm**, with **591 × 827 px PNGs at 300 DPI**. These settings do not change the Bazaar project's thirteen designs or its A4 settings.
+Festive Red refines the front reference's general direction; the reference has not been approved as a final front design. The other original front themes need not match a particular back. The six existing fronts retain their IDs and order and are replaced in place with a clear upper-left punch area. Three additional peach variants follow the Candy Ribbon screenshot; Peach Celebration and Peach Jubilee are the two more festive versions. All tag pages use **0–3 mm per-side margins**, with **2 mm** as the default. The owner's requested layout/visual checks are only **0, 1, and 3 mm**; generate 2 mm exports but omit a separate 2 mm layout check. The physical sheet remains **50 × 70 mm**, with **591 × 827 px PNGs at 300 DPI**. These settings do not change the Bazaar project's thirteen designs or its A4 settings.
 
 The landing page must list projects only. It may feature the newest project, with other project cards below. Do not place individual page/design tiles, design filters, or a page gallery on the landing page. Individual pages belong inside their project viewer.
 
@@ -163,16 +163,27 @@ Keep the reference's long storage line clear of the edge berries. Its lower text
 
 ## Christmas Tag front copy and artwork
 
-The front renderers are independent of the approved back-side artwork. Keep the six front pages first in the merged project, in this order:
+The front renderers are independent of the approved back-side artwork. Keep the nine front pages first in the merged project, in this order:
 
 | Page | Name | Stable ID | Theme |
 | --- | --- | --- | --- |
 | 1 | Front — Festive Red | `festive-red` | Refined red-and-green reference direction |
 | 2 | Front — Evergreen | `evergreen` | Ivory botanical stationery |
 | 3 | Front — Midnight Gold | `midnight-gold` | Deep blue, gold stars and ivory type |
-| 4 | Front — Candy Ribbon | `candy-ribbon` | Red-and-cream candy border and ribbon |
+| 4 | Front — Candy Ribbon | `candy-ribbon` | Red-and-cream candy border and an upper-right ribbon |
 | 5 | Front — Peach Noel | `peach-noel` | Peach paper with festive cut-paper motifs |
 | 6 | Front — Snowy Village | `snowy-village` | Pale blue winter watercolor |
+| 7 | Front — Peach Ribbon | `peach-ribbon` | Soft peach Candy Ribbon variation |
+| 8 | Front — Peach Celebration | `peach-celebration` | More festive peach with red ribbon, gold accents, ornaments and edge gifts |
+| 9 | Front — Peach Jubilee | `peach-jubilee` | More festive apricot peach with burgundy ribbon, gold bells and Christmas botanicals |
+
+### Physical punch clearance
+
+Reserve the upper-left corner on every front as plain matching background for the physical punch hole. Fine border lines and rules are acceptable there; keep foliage, bows, ornaments, branding, and text outside the clear area. Do not print a hole outline, crosshair, or other punch guide. The six original front designs are replaced in place rather than duplicated. For Candy Ribbon, apply `transform: scaleX(-1)` only to `.ctf-background`, so its bow moves to the upper right. Never mirror the whole tag, logo, greeting, writing fields, or contacts.
+
+The three peach additions share Candy Ribbon's typesetting and writing-field layout. Use a transparent header background on all three peach variants, retaining the centered original logo and thin divider so the upper-right ribbon and bell decorations remain fully visible. Candy Ribbon itself keeps its cream header. Peach Ribbon is the quieter version; Peach Celebration and Peach Jubilee provide the two more festive decorative variants. All nine fronts must keep the upper-left space clear throughout the 0–3 mm margin range.
+
+### Front copy and logo treatments
 
 Every page uses the original `assets/brand/logo.png` without changing its artwork, colors, or proportions. Preserve the shared content in `christmasFrontCopy`:
 
@@ -195,13 +206,14 @@ The front logo treatments use the original transparent logo without an added ova
 | Candy Ribbon | Wide cream header with a fine red bottom rule |
 | Peach Noel | Transparent placement with short brown side rules |
 | Snowy Village | Spacious ivory rectangular panel with a blue-grey border |
+| Peach Ribbon, Peach Celebration, Peach Jubilee | Centered original logo on a transparent header, with a thin lower divider |
 
 These are independent presentation choices for comparison and later mixing with any front theme. Keep the original brand artwork, its colors, proportions, and horizontal centering intact.
 
 
-Source files are `posters/christmas-tag-front/designs.mjs` and `styles/christmas-tag-front.css`. Six new text-free background illustrations live in `assets/christmas-tag-front/`; generation prompts, provenance, dimensions, and hashes are recorded in [christmas-front-art-a.json](christmas-front-art-a.json) and [christmas-front-art-b.json](christmas-front-art-b.json). Typography, contact symbols, writing fields, and the original brand logo are rendered separately. Keep styles scoped to the front design classes; never edit `styles/christmas-tag.css` or the approved back backgrounds to adjust a front.
+Source files are `posters/christmas-tag-front/designs.mjs` and `styles/christmas-tag-front.css`. Nine text-free background illustrations live in `assets/christmas-tag-front/`. Original generation history is recorded in [christmas-front-art-a.json](christmas-front-art-a.json) and [christmas-front-art-b.json](christmas-front-art-b.json). Current corner-edit prompts and hashes are recorded in [christmas-front-punch-art-a.json](christmas-front-punch-art-a.json) and [christmas-front-punch-art-b.json](christmas-front-punch-art-b.json); the three additional peach backgrounds are documented in [christmas-front-peach-art.json](christmas-front-peach-art.json). Typography, contact symbols, writing fields, and the original brand logo are rendered separately. Keep styles scoped to the front design classes; never edit `styles/christmas-tag.css` or the approved back backgrounds to adjust a front.
 
-The merged project declares `margins: {defaultMm:2, maxMm:3, validationMm:[0,1,3]}`, `minTypePt: 7.5`, `pdfPackaging: 'deduplicated'`, and an explicit `prebuiltPngPages` list containing only the nine approved back IDs. Export all **60 variants**, with layout/visual checks only at **0, 1, and 3 mm**. Direct PDFs serve 0 and 2 mm; per-design bundles contain 1 and 3 mm. Front PNGs are rendered from the selected full-quality PDF at **591 × 827 px, 300 DPI**. Back PNGs at 0 and 2 mm remain prebuilt.
+The merged project declares `margins: {defaultMm:2, maxMm:3, validationMm:[0,1,3]}`, `minTypePt: 7.5`, `pdfPackaging: 'deduplicated'`, and an explicit `prebuiltPngPages` list containing only the nine approved back IDs. Export all **72 variants** and run **54 layout checks**, only at **0, 1, and 3 mm**. Export the 18 variants at 2 mm without a separate layout check. Direct PDFs serve 0 and 2 mm; per-design bundles contain 1 and 3 mm. Front PNGs are rendered from the selected full-quality PDF at **591 × 827 px, 300 DPI**. Back PNGs at 0 and 2 mm remain prebuilt.
 
 ## Shared menu content
 
@@ -358,9 +370,9 @@ Bazaar declares `pdfPackaging: 'deduplicated'`. The packaging pass deduplicates 
 
 Halal Poster provides **66 margin variants**: six designs × eleven margins. The renderer first produces the same direct and custom PDFs as Bazaar. A packaging pass combines every design and margin into one project document at `exports/halal-poster/margins/all.pdf`, shares identical embedded image objects, and removes the redundant per-design, direct, and combined files. The stored order follows the registry's design order, with margins **0–10 mm in ascending order within each design**; the zero-based PDF index is `designIndex × 11 + marginMm`. This changes storage only: image bytes, vector content, text, page dimensions, and artwork remain intact. `pdfPackaging: 'project-margins'` tells the downloader and validator to use this **66-page** bundle, including for 0 and 4 mm. The manifest records its file details, design order, and margin values in `projectBundle`, while each selectable output records its exact `bundlePath` and `pageIndex`. Single-page PDFs are extracted, combined PDFs are assembled, and PNGs are rendered from the selected PDF pages. Its layout-check policy remains **0, 1, 5, 10 mm** only. The earlier per-design `all-margins` packaging remains supported for other opted-in projects.
 
-For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. **Christmas Tag** provides **60 variants**: 15 pages × four margins, exact **50 × 70 mm PDFs**, and **591 × 827 px PNGs at 300 DPI**. Every front and back design has direct PDFs at 0 and 2 mm and a custom PDF bundle containing **1 and 3 mm**, in that order. Use `getMarginConfig(project).bundleValues` and `bundlePageIndex(value, project)` for custom-margin extraction.
+For other formats, PNG width and height are `Math.round(millimeters × dpi / 25.4)`, and PDF dimensions match the project's physical size. **Christmas Tag** provides **72 variants**: 18 pages × four margins, exact **50 × 70 mm PDFs**, and **591 × 827 px PNGs at 300 DPI**. Every front and back design has direct PDFs at 0 and 2 mm and a custom PDF bundle containing **1 and 3 mm**, in that order. Use `getMarginConfig(project).bundleValues` and `bundlePageIndex(value, project)` for custom-margin extraction.
 
-The merged tag project uses `pdfPackaging: 'deduplicated'` to remove repeated image resources within each direct, custom, or combined PDF while preserving encoded pixels, page geometry, vector content, and links. It retains small per-design downloads instead of requiring a 60-page project bundle. Existing back PDFs and prebuilt 0/2 mm PNGs keep their paths under `exports/christmas-tag/`; fronts use the same canonical directory and render their PNGs from selected PDF pages. The explicit `prebuiltPngPages` list contains the nine back IDs. Combined downloads follow registry order: six fronts followed by nine backs. Individual filenames include the **Front** or **Back** name prefix. All four margins are exported, with layout checks limited to **0, 1, and 3 mm**.
+The merged tag project uses `pdfPackaging: 'deduplicated'` to remove repeated image resources within each direct, custom, or combined PDF while preserving encoded pixels, page geometry, vector content, and links. It retains small per-design downloads instead of requiring a 72-page project bundle. Existing back PDFs and prebuilt 0/2 mm PNGs keep their paths under `exports/christmas-tag/`; fronts use the same canonical directory and render their PNGs from selected PDF pages. The explicit `prebuiltPngPages` list contains the nine back IDs. Combined downloads follow registry order: nine fronts followed by nine backs. Individual filenames include the **Front** or **Back** name prefix. All four margins are exported, with layout checks limited to **0, 1, and 3 mm**.
 
 Export manifest version 3 records direct files, preview files, bundle paths, custom page indices, validated margin values, and project input/render fingerprints. Downloaded PNGs carry their DPI in a PNG `pHYs` chunk. Downloads and ZIP archives always use the print resources, never the displayed preview, a scaled iframe, or a canvas sized from the user's screen.
 

@@ -2,7 +2,7 @@
 
 The HTML/CSS source and view-only gallery for Sweet Times posters. All future Sweet Times poster projects belong here. Designs remain editable as code, and downloads are generated at fixed print dimensions independently of the viewer's screen or zoom.
 
-**Projects:** Christmas Tag · 15 front and back pages at 5 × 7 cm; Halal Poster · 6 A4 certification posters; Bazaar Dec 2026 · 13 A4 menu designs.
+**Projects:** Christmas Tag · 18 front and back pages at 5 × 7 cm; Halal Poster · 6 A4 certification posters; Bazaar Dec 2026 · 13 A4 menu designs.
 
 [Gallery address](https://budhi-halim.github.io/st-poster/) · [Authoring guide](docs/authoring.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -50,20 +50,25 @@ Margins run from **0 to 10 mm per side**, with **4 mm** as the default. All **66
 
 ## Christmas Tag
 
-The single `christmas-tag` project contains **15 pages**: six fronts followed by nine approved backs. Each page name starts with **Front —** or **Back —** in the viewer, page picker, download selection, and downloaded filenames. These labels are metadata and are not printed onto the artwork. Existing `christmas-tag-front` links open the same selected front and margin in the merged project.
+The single `christmas-tag` project contains **18 pages**: nine fronts followed by nine approved backs. Each page name starts with **Front —** or **Back —** in the viewer, page picker, download selection, and downloaded filenames. These labels are metadata and are not printed onto the artwork. Existing `christmas-tag-front` links open the same selected front and margin in the merged project.
 
 ### Front designs
 
-The front set has **six designs**. **Festive Red** refines the new reference's red-and-green Christmas direction and gives the greeting and writing fields clearer space; the reference is not treated as an approved design to reproduce exactly. The other five designs offer different themes and do not assume a matching back-side design.
+The front set has **nine designs**. The original six keep their stable IDs and order and are replaced in place with upper-left clearance for a physical punch hole. **Festive Red** refines the red-and-green Christmas reference, while the other original fronts offer independent themes. Three additional peach designs follow the owner's Candy Ribbon screenshot: **Peach Ribbon**, **Peach Celebration**, and **Peach Jubilee**. Celebration and Jubilee are the two more festive variants.
 
 | Page | Design | Stable ID | Direction |
 | --- | --- | --- | --- |
 | 1 | Front — Festive Red | `festive-red` | Refined reference direction with red paper and green ornaments |
 | 2 | Front — Evergreen | `evergreen` | Ivory paper, botanical greenery and restrained gold |
 | 3 | Front — Midnight Gold | `midnight-gold` | Deep blue, gold stars and ivory lettering |
-| 4 | Front — Candy Ribbon | `candy-ribbon` | Red-and-cream border with a small festive bow |
+| 4 | Front — Candy Ribbon | `candy-ribbon` | Red-and-cream border with the festive bow on the upper right |
 | 5 | Front — Peach Noel | `peach-noel` | Sweet Times peach and decorative cut-paper motifs |
 | 6 | Front — Snowy Village | `snowy-village` | Pale blue watercolor and a small winter village |
+| 7 | Front — Peach Ribbon | `peach-ribbon` | Soft peach version of the Candy Ribbon composition |
+| 8 | Front — Peach Celebration | `peach-celebration` | More festive peach with red ribbon, gold accents, Christmas ornaments and edge gifts |
+| 9 | Front — Peach Jubilee | `peach-jubilee` | More festive apricot peach with burgundy ribbon, gold bells and Christmas botanicals |
+
+Every front leaves a plain area at the upper left for a physical punch hole; a fine border or rule may pass through it, but no important illustration or content occupies that corner. No hole outline, crosshair, or printed guide is added. Candy Ribbon mirrors only its decorative background in CSS, moving the bow to the upper right while keeping the logo, lettering, writing fields, and contacts in their normal orientation. The three new peach designs use Candy Ribbon's typesetting and writing-field layout, with different peach artwork and festive intensity. Their header backgrounds are transparent, keeping the centered original logo and thin divider while leaving the upper-right ribbon and bell decorations fully visible. Candy Ribbon retains its cream header.
 
 Every front uses the unchanged original Sweet Times logo, the greeting **Merry Christmas & Happy New Year**, empty **To:** and **From:** writing lines, and the reference's contact details: **0852-1694-8899** and **sweettimes.tempe**. The logo, greeting, labels, and contacts are separate from the decorative background illustrations.
 
@@ -77,19 +82,20 @@ The front logo treatments use the original transparent logo without an added ova
 | Candy Ribbon | Wide cream header with a fine red bottom rule |
 | Peach Noel | Transparent placement with short brown side rules |
 | Snowy Village | Spacious ivory rectangular panel with a blue-grey border |
+| Peach Ribbon, Peach Celebration, Peach Jubilee | Centered original logo on a transparent header, with a thin lower divider |
 
 These are independent presentation choices for comparison and later mixing with any front theme. Keep the original brand artwork, its colors, proportions, and horizontal centering intact.
 
 
-PDF pages are exactly **50 × 70 mm**; PNG downloads are **591 × 827 px at 300 DPI**. The merged project exports **60 variants**: 15 pages × margins **0, 1, 2, and 3 mm**. Layout and visual checks use only **0, 1, and 3 mm**; the **2 mm** default is exported without a separate layout check. Direct PDFs are available at 0 and 2 mm; each design has a two-page custom-margin bundle for 1 and 3 mm. `pdfPackaging: 'deduplicated'` shares identical image resources within each PDF without recompressing image pixels. Front PNGs are generated from the selected full-quality PDF page; all nine backs keep their prebuilt 0 and 2 mm PNGs.
+PDF pages are exactly **50 × 70 mm**; PNG downloads are **591 × 827 px at 300 DPI**. The merged project exports **72 variants**: 18 pages × margins **0, 1, 2, and 3 mm**. The **54 layout checks** use only **0, 1, and 3 mm**; the **2 mm** default is exported without a separate layout check. Direct PDFs are available at 0 and 2 mm; each design has a two-page custom-margin bundle for 1 and 3 mm. `pdfPackaging: 'deduplicated'` shares identical image resources within each PDF without recompressing image pixels. Front PNGs are generated from the selected full-quality PDF page; all nine backs keep their prebuilt 0 and 2 mm PNGs.
 
-Editable source: `posters/christmas-tag-front/designs.mjs` and `styles/christmas-tag-front.css`. The six backgrounds are in `assets/christmas-tag-front/`; prompts and asset hashes are recorded in [christmas-front-art-a.json](docs/christmas-front-art-a.json) and [christmas-front-art-b.json](docs/christmas-front-art-b.json).
+Editable source: `posters/christmas-tag-front/designs.mjs` and `styles/christmas-tag-front.css`. The nine backgrounds are in `assets/christmas-tag-front/`. Original generation history is recorded in [christmas-front-art-a.json](docs/christmas-front-art-a.json) and [christmas-front-art-b.json](docs/christmas-front-art-b.json). The current corner edits are recorded in [christmas-front-punch-art-a.json](docs/christmas-front-punch-art-a.json) and [christmas-front-punch-art-b.json](docs/christmas-front-punch-art-b.json); the new peach variants are recorded in [christmas-front-peach-art.json](docs/christmas-front-peach-art.json). These records include prompts and asset hashes.
 
 ### Approved back designs
 
-The nine approved backs occupy **pages 7–15** of `christmas-tag`. Their names start with **Back —**; their artwork, text, styles, stable IDs, and relative order remain unchanged.
+The nine approved backs occupy **pages 10–18** of `christmas-tag`. Their names start with **Back —**; their artwork, text, styles, stable IDs, and relative order remain unchanged.
 
-The back order is **Holly Arch — Logo A, Holly Arch — Logo B, Holly Arch — Logo C, Holly Arch — Logo D, Botanical Reference, Wreath Seal, Nordic Stars, Ribbon Corner, and Midnight Star**. The selected original design 4, Holly Arch, retains its four approved centered-logo options on pages 7–10. The other five original designs are on pages 11–15. All nine pages preserve the supplied wording and punctuation, including the italic closing **Enjoy your Sweet Times** without a final period.
+The back order is **Holly Arch — Logo A, Holly Arch — Logo B, Holly Arch — Logo C, Holly Arch — Logo D, Botanical Reference, Wreath Seal, Nordic Stars, Ribbon Corner, and Midnight Star**. The selected original design 4, Holly Arch, retains its four approved centered-logo options on pages 10–13. The other five original designs are on pages 14–18. All nine pages preserve the supplied wording and punctuation, including the italic closing **Enjoy your Sweet Times** without a final period.
 
 Logo A and B use visible logo widths of **20 mm** and **24 mm**, centered at **18.5%** of the artwork height. Logo C and D use those same widths at **21.5%**. Each uses the unchanged original `assets/brand/logo.png`; its CSS wrapper excludes transparent outer padding so the visible logo is centered horizontally.
 
@@ -180,7 +186,7 @@ Use the full build before publication. The preview-only command can intentionall
 | `assets/products/` | Seven generated food PNGs; two event assets serve Album, and the original five are preserved |
 | `assets/art/` | Generated themed artwork and textures used within HTML/CSS compositions |
 | `assets/christmas-tag/` | Six preserved illustrations for the approved back-side tags; wording remains in editable code |
-| `assets/christmas-tag-front/` | Six new front-side illustrations; logo, greeting, writing fields, and contacts remain separate |
+| `assets/christmas-tag-front/` | Nine front-side illustrations with a clear upper-left punch area; logo, greeting, writing fields, and contacts remain separate |
 | `assets/halal-poster/` | Three unchanged owner-supplied QR images for the Halal Poster project |
 | `assets/photos/` | Unchanged original Sweet Times photographs retained as appearance references |
 | `assets/fonts/` | Self-hosted fonts and their licenses |

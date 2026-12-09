@@ -1,0 +1,31 @@
+{
+  "created": "2026-12-09",
+  "task": "Christmas Tag front upper-left punch clearance",
+  "method": "Built-in image_gen reference edit; original logo, lettering, fields and contacts remain separate.",
+  "clearance": "At least the upper-left 28% of width by 24% of height is plain matching background with no decorative motifs or printed hole guide.",
+  "output": {
+    "width": 1000,
+    "height": 1400,
+    "format": "JPEG",
+    "quality": 94,
+    "chromaSubsampling": "4:4:4"
+  },
+  "assets": [
+    {
+      "file": "assets/christmas-tag-front/festive-red.jpg",
+      "originalSha256": "57003edbb9301b06f469093a6273d45d5487986efa6d3f76f162aff3f7135419",
+      "sha256": "defc9ae0eb9172332cbb5f634691898ae22aeff3a253b5ea51738e1e512b4242",
+      "bytes": 196679,
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied festive-red Christmas gift-tag BACKGROUND image, an existing approved decorative illustration. Make one surgical change only: remove the whole upper-LEFT pine/berry branch, its hanging green-and-gold bauble, and its nearby small gold star; replace them with seamlessly matching plain textured red background. The upper-left 28% of width by 24% of height must contain NO ornament, branch, berry, star, mark or hole because a real punch hole will go there. Remove a complete decorative element rather than cutting a leaf. Preserve exactly the original red color, subtle paper texture, every upper-right and lower decoration, other side-edge branches, overall composition, illustrated style, and large empty center. Do not mirror. No text, logo, borders, hole marker, added object, mockup, cast shadow, crop or white frame. Flat full-bleed portrait artwork, same 5:7 aspect ratio as source. Keep the rest of the image as close to source as possible.",
+      "review": "Upper-left pine cluster, bauble and nearby star removed. Plain matching red restored; right/bottom decorations and overall illustrated style retained."
+    },
+    {
+      "file": "assets/christmas-tag-front/evergreen.jpg",
+      "originalSha256": "0c1c7ad42775420afc40e9d5b3560a122da9da6068dbc0f1de089d4d64fc8606",
+      "sha256": "13fa8c24be0022fd9a5427c17d3b8e82eeadc17eb66426abb6b6cbaf434cf14c",
+      "bytes": 353217,
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied evergreen Christmas gift-tag BACKGROUND image, an existing approved watercolor botanical illustration. Make one surgical change only: remove the ENTIRE upper-LEFT botanical cluster, including its top pine sprig, holly leaves, berries and all the trailing branches down the left edge to about 30% of image height. Reconstruct the exact same warm ivory paper texture seamlessly in that area. The upper-left 28% of width by24% of height must be entirely clean background with no motifs, because a real punch hole will go there. Preserve exactly the original ivory tone, subtle texture, upper-right cluster, both lower corner clusters, fine watercolor detailing, page composition and large empty central area. Do not mirror. Do not add any new decoration. No text, logos, printed hole or punch indicator, border, mockup, crop, shadow or white frame. Flat full-bleed portrait artwork, same 5:7 aspect ratio as source. Keep all untouched areas as identical as possible.",
+      "review": "Entire upper-left botanical cluster removed. Plain matching ivory paper restored; upper-right and both bottom botanical corners retained."
+    }
+  ]
+}

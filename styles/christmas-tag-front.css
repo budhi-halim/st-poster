@@ -191,19 +191,27 @@
 
 /* Cheerful, heavier lettering complements the narrow candy-stripe border. */
 .ctf-candy-ribbon { background: #fff7e9; --ctf-ink: #a2252b; --ctf-rule: #b44e4f; }
-.ctf-candy-ribbon .ctf-brand-wrap {
+/* Only the text-free artwork is mirrored: the bow moves to the upper right.
+   Logo, lettering, writing fields and contacts keep their original orientation. */
+.ctf-candy-ribbon .ctf-background { transform: scaleX(-1); }
+.ctf-ribbon-layout {
+  --ctf-header-paper: #fffaf0;
+  --ctf-header-rule: #bd7974;
+  --ctf-secondary-ink: #35523c;
+}
+.ctf-ribbon-layout .ctf-brand-wrap {
   top: 3%;
   width: 74%;
   padding: .55mm 0 .8mm;
-  background: #fffaf0;
-  border-bottom: .18mm solid #bd7974;
+  background: var(--ctf-header-paper);
+  border-bottom: .18mm solid var(--ctf-header-rule);
 }
-.ctf-candy-ribbon .ctf-greeting { font-family: Fraunces, Georgia, serif; font-weight: 600; top: 27.4%; }
-.ctf-candy-ribbon .ctf-merry { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15.5pt; }
-.ctf-candy-ribbon .ctf-christmas { font-size: 17.8pt; line-height: 1.17; letter-spacing: -.035em; }
-.ctf-candy-ribbon .ctf-year { font-size: 13.9pt; line-height: 1.2; }
-.ctf-candy-ribbon .ctf-happy { color: #35523c; }
-.ctf-candy-ribbon .ctf-contacts { color: #35523c; }
+.ctf-ribbon-layout .ctf-greeting { font-family: Fraunces, Georgia, serif; font-weight: 600; top: 27.4%; }
+.ctf-ribbon-layout .ctf-merry { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15.5pt; }
+.ctf-ribbon-layout .ctf-christmas { font-size: 17.8pt; line-height: 1.17; letter-spacing: -.035em; }
+.ctf-ribbon-layout .ctf-year { font-size: 13.9pt; line-height: 1.2; }
+.ctf-ribbon-layout .ctf-happy { color: var(--ctf-secondary-ink); }
+.ctf-ribbon-layout .ctf-contacts { color: var(--ctf-secondary-ink); }
 
 /* A warm Sweet Times palette with broad, contemporary serif lettering. */
 .ctf-peach-noel { background: #ffd8bd; --ctf-ink: #583727; --ctf-rule: #b78a70; --ctf-paper: #fffaf2; }
@@ -244,3 +252,33 @@
 .ctf-snowy-village .ctf-merry { font-size: 13.5pt; }
 .ctf-snowy-village .ctf-christmas { font-size: 22pt; font-weight: 600; }
 .ctf-snowy-village .ctf-new-year--single { font-family: Outfit, Arial, sans-serif; font-size: 8.5pt; font-weight: 400; line-height: 1.2; margin-top: 1mm; }
+
+/* The three peach additions share Candy Ribbon's approved type hierarchy.
+   Their illustrations keep the upper-left corner clear for a punch hole. */
+.ctf-peach-ribbon {
+  background: #ffead8;
+  --ctf-ink: #8e4439;
+  --ctf-rule: #c48e78;
+  --ctf-paper: #fffaf3;
+  --ctf-header-paper: transparent;
+  --ctf-header-rule: #c48e78;
+  --ctf-secondary-ink: #36523e;
+}
+.ctf-peach-celebration {
+  background: #ffe2cc;
+  --ctf-ink: #923b3f;
+  --ctf-rule: #b9685c;
+  --ctf-paper: #fffaf2;
+  --ctf-header-paper: transparent;
+  --ctf-header-rule: #b9685c;
+  --ctf-secondary-ink: #35513b;
+}
+.ctf-peach-jubilee {
+  background: #ffe0c4;
+  --ctf-ink: #6d3441;
+  --ctf-rule: #ae7768;
+  --ctf-paper: #fffaf1;
+  --ctf-header-paper: transparent;
+  --ctf-header-rule: #ae7768;
+  --ctf-secondary-ink: #3c503d;
+}
