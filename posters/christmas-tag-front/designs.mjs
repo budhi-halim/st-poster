@@ -1,5 +1,7 @@
 // Front-side greeting and contact details follow the owner's new reference.
 // Illustration assets are separate from the editable, vector print lettering.
+import { gildedNoelDesigns } from './gilded-noel.mjs';
+
 export const christmasFrontCopy = Object.freeze({
   greeting: 'Merry Christmas & Happy New Year',
   to: 'To:',
@@ -57,5 +59,6 @@ export const christmasFrontDesigns = [
     render: () => renderFront('peach-celebration', false, true) },
   { id: 'peach-jubilee', name: 'Peach Jubilee', hasPhoto: false,
     description: 'Persik aprikot dengan pita burgundi, lonceng emas, dan rangkaian botani Natal yang lebih meriah.',
-    render: () => renderFront('peach-jubilee', false, true) }
+    render: () => renderFront('peach-jubilee', false, true) },
+  ...gildedNoelDesigns
 ];

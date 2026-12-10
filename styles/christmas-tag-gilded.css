@@ -1,0 +1,119 @@
+@font-face {
+  font-family: 'Great Vibes';
+  src: url('../assets/fonts/great-vibes-regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+/* New reference-based fronts only. All earlier tag styles remain untouched. */
+.ctf-gilded-noel {
+  background: #fffaed;
+  color: #865b18;
+  --gn-red: #af0006;
+  --gn-green: #24420d;
+}
+.ctf-gilded-noel .ctf-brand-wrap { top: 8.8%; left: 50%; }
+.ctf-gilded-noel .ctf-brand { width: 33cqw; }
+.ctf-gilded-noel .gn-greeting {
+  display: contents;
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+.gn-greeting > span {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1;
+  font-weight: 400;
+}
+.gn-merry, .gn-christmas {
+  color: var(--gn-red);
+  -webkit-text-stroke: .09mm var(--gn-red);
+  text-shadow: .08mm .09mm 0 #fff9da, .15mm .17mm 0 #b68c28;
+}
+.gn-merry { top: 24.8%; left: 30%; width: 44%; font-size: 16cqw; }
+.gn-christmas { top: 32.1%; left: 10%; width: 84%; font-size: 26cqw; }
+.gn-ampersand {
+  top: 44.9%; left: 29%; width: 50%;
+  color: #a17212;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 10cqw;
+  font-weight: 600 !important;
+}
+.gn-ampersand::before, .gn-ampersand::after {
+  content: '';
+  position: absolute;
+  top: 52%;
+  width: 40%;
+  height: .16mm;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #a66d0c, #e6c363, #a66d0c);
+}
+.gn-ampersand::before { left: 0; }
+.gn-ampersand::after { right: 0; }
+.gn-new-year {
+  top: 51.2%; left: 13%; width: 82%;
+  color: var(--gn-green);
+  font-size: 11.5cqw;
+  -webkit-text-stroke: .05mm var(--gn-green);
+}
+.gn-flourish {
+  position: absolute;
+  top: 27.1%; left: 70.5%; width: 15%; height: 5.4%;
+  z-index: 1;
+  overflow: visible;
+}
+.ctf-gilded-noel .ctf-writing {
+  top: 61%; bottom: auto; left: 26%; right: 9%; height: 15.7%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: .65mm;
+}
+.ctf-gilded-noel .ctf-write-row {
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: .7mm;
+  padding: .2mm 1.2mm .3mm;
+  border: .2mm solid #d2a124;
+  border-radius: 1.5mm;
+  box-shadow: inset 0 0 0 .07mm #f9e6a4;
+  background: rgb(255 248 229 / 58%);
+  color: #885712;
+  font-family: 'Great Vibes', cursive;
+  font-size: 10.6pt;
+  font-weight: 400;
+  line-height: 1;
+}
+.ctf-gilded-noel .ctf-write-row > span:first-child {
+  -webkit-text-stroke: .04mm #885712;
+}
+.ctf-gilded-noel .ctf-write-line {
+  height: 2.3mm;
+  border-bottom: .14mm solid #9a6c20;
+}
+/* Two compact rows make both contacts readable at the physical 5 × 7 cm size. */
+.ctf-gilded-noel .ctf-contacts {
+  left: 31%; right: 6%; bottom: 12.6%;
+  color: #835613;
+  font-family: 'Barlow Condensed', Arial, sans-serif;
+  font-size: 7.75pt;
+  font-weight: 700;
+  line-height: 1;
+  row-gap: .12mm;
+}
+.ctf-gilded-noel .ctf-contact-line { gap: .65mm; }
+.ctf-gilded-noel .ctf-contact-line svg { width: 2.25mm; height: 2.25mm; stroke-width: 1.75; }
+
+/* The absent logo is replaced by a taller, upward-shifted greeting composition. */
+.ctf-gilded-noel--no-logo .gn-merry { top: 19%; left: 29%; width: 44%; font-size: 17.5cqw; }
+.ctf-gilded-noel--no-logo .gn-christmas { top: 28%; left: 9%; width: 86%; font-size: 27.2cqw; }
+.ctf-gilded-noel--no-logo .gn-ampersand { top: 42.1%; }
+.ctf-gilded-noel--no-logo .gn-new-year { top: 47.9%; font-size: 12cqw; }
+.ctf-gilded-noel--no-logo .gn-flourish { top: 26%; left: 70%; width: 13%; }
+.ctf-gilded-noel--no-logo .ctf-writing { top: 60.4%; height: 16.3%; }

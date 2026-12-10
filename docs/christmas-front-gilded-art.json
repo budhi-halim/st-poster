@@ -1,0 +1,34 @@
+{
+  "project": "Christmas Tag",
+  "created": "2026-12-10",
+  "generator": "Built-in image_gen imagegen tool",
+  "purpose": "High-fidelity extraction of owner-supplied AI reference artwork for two new Gilded Noel fronts. Original Sweet Times logo, greeting, writing fields and enlarged contacts are separately rendered.",
+  "reference": {
+    "file": "1000149899.jpg",
+    "sha256": "827dcefc02820d10cefea5b0aac253598f00da441e20da679efda9bb4b9e4609",
+    "role": "User-supplied AI-generated design; edit target"
+  },
+  "asset": {
+    "file": "assets/christmas-tag-front/gilded-noel.jpg",
+    "sha256": "e2e528ac328092ef3a01d05dd7b2917c0ffdb5f9c33c1bdae5d87988758b3383",
+    "bytes": 459461,
+    "width": 1000,
+    "height": 1400,
+    "format": "JPEG",
+    "quality": 94,
+    "chromaSubsampling": "4:4:4"
+  },
+  "processing": "Generated PNG resampled and encoded with Sharp only; no post-generation illustrative edits.",
+  "removed": [
+    "Upper-left gold circle",
+    "LOGO placeholder and oval frame",
+    "Greeting lettering and attached gold swash",
+    "Ampersand divider rules",
+    "To/From labels, field boxes and writing lines",
+    "Contact icons, phone number, separator and Instagram handle"
+  ],
+  "retained": "Original cream paper, pine swag and fairy lights, pinecone, berries, hanging red/gold baubles, lower-left tree, gifts and bows, bottom pinecone and holly, bottom-right holly, gold ribbon, independent gold stars and snowflakes, and thin gold outer border.",
+  "punchArea": "Upper-left x0–19%, y0–11% remains plain matching cream paper with no printed circle or hole guide.",
+  "prompt": "Use case: precise-object-edit.\nAsset type: background-only print artwork for a portrait 5:7 Christmas gift tag.\nInput image 1 is the EDIT TARGET, an AI-generated Christmas stationery design. Preserve its existing decorative artwork and composition AS IDENTICALLY AS POSSIBLE; this is a careful removal/extraction edit, not a redesign.\n\nRemove the following objects completely and reconstruct the same warm ivory/cream paper behind them:\n1. The gold ring/circle at the TOP LEFT. Do not draw a punch hole or a replacement ring. Keep x0–19% and y0–11% plain cream paper, except a thin outer border if naturally present. Keep the nearby gold snowflake and stars in their existing positions outside that corner.\n2. The word LOGO and its entire double gold oval frame.\n3. ALL greeting lettering: Merry, Christmas, &, Happy New Year. Remove the decorative gold swash that is attached to Merry, the gold shadow outlines of the lettering, and the two horizontal gold lines next to the ampersand.\n4. Both To/From rounded rectangles, their writing lines, and the words To: and From:.\n5. The WhatsApp icon, phone number, vertical separator, Instagram icon and Instagram handle.\nThere must be absolutely NO TEXT, lettering, symbols used as contact icons, writing boxes, placeholder oval, hole guide, circle or watermark left.\n\nKEEP EVERYTHING ELSE as close to pixel-identical as possible: the original warm cream paper color and lighting; the realistically detailed pine swag across the TOP and RIGHT edge with glowing warm fairy lights, pinecone, berries and hanging red/gold baubles; the green Christmas tree down the LOWER LEFT; the red and gold gift boxes, gold/red bows, pinecone and holly at the BOTTOM LEFT; the glossy holly and red berries at BOTTOM RIGHT; the flowing metallic gold ribbon across the BOTTOM; all independent gold stars and snowflakes around the edges; and the thin rounded gold outer frame. Do not shift, scale, crop, simplify, restyle or invent any retained element. Keep the original inset outer edges and natural open upper-left frame treatment after removing the ring.\nReturn the same portrait 5:7 aspect ratio, full image with no mockup, no external drop shadow, no extra margin. The center and former logo region should be naturally blank matching cream, ready for separately rendered typography and brand logo.",
+  "generatedSource": "/workspace/scratch/eff00bb761ae/generated_images/exec-8bd7dbab-04f2-42c0-bfcd-19a6588078ae.png"
+}

@@ -12,8 +12,9 @@ Exact installed JavaScript versions are pinned in `package-lock.json`. Font lice
 | Fraunces | `assets/fonts/fraunces.woff2` | SIL Open Font License 1.1 | [Google Fonts / Fraunces](https://github.com/google/fonts/tree/main/ofl/fraunces) |
 | Cormorant Garamond | `assets/fonts/cormorant-garamond.woff2`, `assets/fonts/cormorant-garamond-italic.woff2` | SIL Open Font License 1.1 | [Google Fonts / Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond) |
 | Barlow Condensed | `assets/fonts/barlow-condensed.woff2` | SIL Open Font License 1.1 | [Google Fonts / Barlow Condensed](https://github.com/google/fonts/tree/main/ofl/barlowcondensed) |
+| Great Vibes | `assets/fonts/great-vibes-regular.ttf` | SIL Open Font License 1.1 | [Google Fonts / Great Vibes](https://github.com/google/fonts/tree/main/ofl/greatvibes) |
 
-The full licenses are stored beside the fonts as `outfit-OFL.txt`, `fraunces-OFL.txt`, `cormorant-garamond-OFL.txt`, and `barlow-condensed-OFL.txt`. The font licenses apply to the font software. They do not grant permission to reuse Sweet Times' poster layouts, logos, mascots, or photographs. Preserve the font copyright statements, license text, and any reserved-font-name conditions when changing the fonts.
+The full licenses are stored beside the fonts as `outfit-OFL.txt`, `fraunces-OFL.txt`, `cormorant-garamond-OFL.txt`, `barlow-condensed-OFL.txt`, and `great-vibes-OFL.txt`. The font licenses apply to the font software. They do not grant permission to reuse Sweet Times' poster layouts, logos, mascots, or photographs. Preserve the font copyright statements, license text, and any reserved-font-name conditions when changing the fonts.
 
 ## Browser libraries
 
