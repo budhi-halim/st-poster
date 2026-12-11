@@ -35,17 +35,17 @@ export const collections = new Map([['bazaar-dec-2026', designs], ['christmas-ta
 export const projects = [{
   id: 'christmas-tag',
   title: 'Christmas Tag',
-  description: 'Tag Natal Sweet Times dengan lima belas pilihan sisi depan dan sembilan halaman sisi belakang yang sudah disetujui.',
-  summary: 'Christmas gift tags · Front & Back · 5 × 7 cm · 24 halaman',
+  description: 'Tag Natal Sweet Times dengan delapan belas pilihan sisi depan dan sembilan halaman sisi belakang yang sudah disetujui.',
+  summary: 'Christmas gift tags · Front & Back · 5 × 7 cm · 27 halaman',
   created: '2026-12-09',
   format: {name:'Gift tag', widthMm:50, heightMm:70, marginMm:2, dpi:300},
   margins: {defaultMm:2, maxMm:3, validationMm:[0,1,3]},
   prebuiltPngPages: christmasDesigns.map(design => design.id),
   pdfPackaging: 'deduplicated',
   minTypePt: 7.5,
-  stylesheets: ['styles/christmas-tag.css', 'styles/christmas-tag-front.css', 'styles/christmas-tag-gilded.css'],
-  contentNote: 'Halaman 1–15 berlabel Front; halaman 16–24 berlabel Back. Enam pilihan Gilded Noel berada di halaman 1–6: tiga ucapan Merry Christmas & Happy New Year, lalu tiga ucapan Happy New Year saja, masing-masing dengan logo lengkap, ikon TEMPE Sweet Times, atau tanpa logo. Ikon TEMPE diperkecil agar lebih lapang di bagian atas. Semua sisi depan menyisakan ruang di kiri atas untuk lubang tag; desain lain tetap utuh. Pilihan sisi depan dan belakang dapat dipadukan secara bebas.',
-  assetNote: 'Ilustrasi dekoratif dibuat dengan AI. Logo asli, tipografi, kontak, dan bidang tulis dirender terpisah agar tetap tajam saat dicetak.',
+  stylesheets: ['styles/christmas-tag.css', 'styles/christmas-tag-front.css', 'styles/christmas-tag-gilded.css', 'styles/christmas-tag-royal.css'],
+  contentNote: 'Halaman 1–18 berlabel Front; halaman 19–27 berlabel Back. Enam pilihan Gilded Noel berada di halaman 1–6: tiga ucapan Merry Christmas & Happy New Year, lalu tiga ucapan Happy New Year saja, masing-masing dengan logo lengkap, ikon TEMPE Sweet Times, atau tanpa logo. Ikon TEMPE diperkecil agar lebih lapang di bagian atas. Halaman 7–9 adalah Royal New Year: pita biru-emas, kembang api, dan bintang tanpa ornamen Natal. Semua sisi depan menyisakan ruang di kiri atas untuk lubang tag; desain lain tetap utuh. Pilihan sisi depan dan belakang dapat dipadukan secara bebas.',
+  assetNote: 'Ilustrasi dekoratif berupa gambar dan vektor. Logo asli, tipografi, kontak, dan bidang tulis dirender terpisah agar tetap tajam saat dicetak.',
   pages: tagDesigns.map(({id,name,description,hasPhoto,side})=>({id,name,description,hasPhoto,side}))
 }, {
   id: 'halal-poster',

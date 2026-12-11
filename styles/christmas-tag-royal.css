@@ -1,0 +1,22 @@
+/* Independent New Year-only theme. Original Gilded Noel and all earlier CSS are untouched. */
+.ctf-royal-new-year{color:#122e59;background:#fffbef;--rn-navy:#11386c}
+.ctf-royal-new-year .ctf-brand-wrap{top:12%;left:49%}
+.ctf-royal-new-year .ctf-brand{width:27cqw}
+.ctf-royal-new-year--tempe .gn-tempe-brand{position:absolute;z-index:2;top:13%;left:49%;width:42%;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%)}
+.ctf-royal-new-year--tempe .gn-tempe-ribbon{position:relative;display:block;width:27cqw;aspect-ratio:675/164;overflow:hidden;clip-path:polygon(0 0,100% 0,91.4% 50%,100% 100%,0 100%,8.6% 50%)}
+.ctf-royal-new-year--tempe .gn-tempe-ribbon img{position:absolute;display:block;max-width:none;width:calc(2048 / 675 * 100%);height:calc(1228 / 164 * 100%);left:calc(-686 / 675 * 100%);top:calc(-438 / 164 * 100%)}
+.ctf-royal-new-year--tempe .gn-tempe-name{display:block;margin-top:.3mm;color:#b35b33;font-family:'Playlist Script','Great Vibes',cursive;font-size:7.5cqw;font-weight:400;line-height:1;white-space:nowrap;text-align:center}
+.ctf-royal-new-year .rn-greeting{display:contents;font-family:'Great Vibes',cursive;font-weight:400;font-style:normal}
+.rn-greeting>span{position:absolute;z-index:1;display:block;line-height:1;font-weight:400;text-align:center;white-space:nowrap}
+.rn-happy{top:28%;left:20%;width:60%;font-size:18.8cqw;color:var(--rn-navy);-webkit-text-stroke:.1mm #11386c;text-shadow:.1mm .13mm 0 #c5ced9}
+.rn-year{top:42.5%;left:9%;width:82%;font-size:18.3cqw;color:#ba7a11;-webkit-text-stroke:.1mm #ba7a11;text-shadow:.1mm .12mm 0 #f4d37a}
+.ctf-royal-new-year--no-logo .rn-happy{top:24.5%;font-size:20cqw}
+.ctf-royal-new-year--no-logo .rn-year{top:40.5%;font-size:19cqw}
+.rn-swash{position:absolute;z-index:1;top:56.7%;left:24%;width:55%;height:1.6%;pointer-events:none}
+.ctf-royal-new-year .ctf-writing{top:59.3%;bottom:auto;left:13%;right:13%;height:15.4%;padding:0;border:0;border-radius:0;background:transparent;grid-template-rows:repeat(2,minmax(0,1fr));gap:.65mm}
+.ctf-royal-new-year .ctf-write-row{grid-template-columns:max-content minmax(0,1fr);column-gap:.7mm;padding:.2mm 1.5mm .3mm;border:.23mm solid #c58b26;border-radius:2.5mm;background:#fffcf2;box-shadow:inset 0 0 0 .07mm #f7df9a;color:var(--rn-navy);font-family:'Great Vibes',cursive;font-size:10pt;font-weight:400;line-height:1}
+.ctf-royal-new-year .ctf-write-row>span:first-child{position:relative;top:.35mm;-webkit-text-stroke:.04mm #11386c}
+.ctf-royal-new-year .ctf-write-line{height:2.3mm;border-bottom:.13mm solid #b08b43}
+.ctf-royal-new-year .ctf-contacts{left:15%;right:15%;bottom:16.8%;color:var(--rn-navy);font-family:'Barlow Condensed',Arial,sans-serif;font-size:7.75pt;font-weight:700;line-height:1;row-gap:.12mm}
+.ctf-royal-new-year .ctf-contact-line{gap:.65mm}
+.ctf-royal-new-year .ctf-contact-line svg{width:2.25mm;height:2.25mm;stroke-width:1.75}
