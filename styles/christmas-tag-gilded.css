@@ -6,6 +6,14 @@
   font-display: block;
 }
 
+@font-face {
+  font-family: 'Playlist Script';
+  src: url('../assets/fonts/playlist-script-brand.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
 /* New reference-based fronts only. All earlier tag styles remain untouched. */
 .ctf-gilded-noel {
   background: #fffaed;
@@ -122,3 +130,48 @@
 .ctf-gilded-noel--no-logo .gn-new-year { top: 52.6%; font-size: 11cqw; }
 .ctf-gilded-noel--no-logo .gn-flourish { top: 22.2%; left: 67%; width: 13%; }
 .ctf-gilded-noel--no-logo .ctf-writing { top: 63%; height: 14.5%; }
+
+/* New, compact TEMPE branding only: an exact cropped region of the full
+   2048 × 1228 original PNG. The V-notched polygon excludes the oval behind
+   the ribbon; its color and original TEMPE lettering are never re-created. */
+.ctf-gilded-noel--tempe .gn-tempe-brand {
+  position: absolute;
+  z-index: 2;
+  top: 8%;
+  left: 50%;
+  width: 48%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.ctf-gilded-noel--tempe .gn-tempe-ribbon {
+  position: relative;
+  display: block;
+  width: 38cqw;
+  aspect-ratio: 675 / 164;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 91.4% 50%, 100% 100%, 0 100%, 8.6% 50%);
+}
+.ctf-gilded-noel--tempe .gn-tempe-ribbon img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  width: calc(2048 / 675 * 100%);
+  height: calc(1228 / 164 * 100%);
+  left: calc(-686 / 675 * 100%);
+  top: calc(-438 / 164 * 100%);
+}
+.ctf-gilded-noel--tempe .gn-tempe-name {
+  display: block;
+  margin-top: .3mm;
+  color: #b35b33;
+  font-family: 'Playlist Script', 'Great Vibes', cursive;
+  font-size: 13pt;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  text-shadow: .04mm .05mm 0 #e7b99e;
+}

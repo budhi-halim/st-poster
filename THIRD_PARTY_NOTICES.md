@@ -13,8 +13,9 @@ Exact installed JavaScript versions are pinned in `package-lock.json`. Font lice
 | Cormorant Garamond | `assets/fonts/cormorant-garamond.woff2`, `assets/fonts/cormorant-garamond-italic.woff2` | SIL Open Font License 1.1 | [Google Fonts / Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond) |
 | Barlow Condensed | `assets/fonts/barlow-condensed.woff2` | SIL Open Font License 1.1 | [Google Fonts / Barlow Condensed](https://github.com/google/fonts/tree/main/ofl/barlowcondensed) |
 | Great Vibes | `assets/fonts/great-vibes-regular.ttf` | SIL Open Font License 1.1 | [Google Fonts / Great Vibes](https://github.com/google/fonts/tree/main/ofl/greatvibes) |
+| Playlist Script | `assets/fonts/playlist-script-brand.otf` | Original font-owner terms (not OFL) | [Existing Sweet Times links font](https://github.com/stsweettimes/links/blob/main/assets/fonts/Playlist%20Script.otf) |
 
-The full licenses are stored beside the fonts as `outfit-OFL.txt`, `fraunces-OFL.txt`, `cormorant-garamond-OFL.txt`, `barlow-condensed-OFL.txt`, and `great-vibes-OFL.txt`. The font licenses apply to the font software. They do not grant permission to reuse Sweet Times' poster layouts, logos, mascots, or photographs. Preserve the font copyright statements, license text, and any reserved-font-name conditions when changing the fonts.
+The OFL licenses are stored beside the OFL fonts as `outfit-OFL.txt`, `fraunces-OFL.txt`, `cormorant-garamond-OFL.txt`, `barlow-condensed-OFL.txt`, and `great-vibes-OFL.txt`. Playlist Script was already hosted on Sweet Times' official links site, and is reused here only for the compact brand name. It is not claimed to be OFL or generally redistributable; original font-owner restrictions remain applicable. The font licenses apply to the font software. They do not grant permission to reuse Sweet Times' poster layouts, logos, mascots, or photographs. Preserve the font copyright statements, license text, and any reserved-font-name conditions when changing the fonts.
 
 ## Browser libraries
 

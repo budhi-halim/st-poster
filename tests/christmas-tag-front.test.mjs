@@ -11,9 +11,9 @@ test('front and approved back tags share one project with explicit side labels a
   validateProjects(projects);
   assert.equal(projects.filter(candidate => candidate.id.startsWith('christmas-tag')).length, 1);
   assert.equal(project.title, 'Christmas Tag');
-  assert.equal(project.pages.length, 20);
+  assert.equal(project.pages.length, 21);
   assert.equal(getProject('christmas-tag-front'), project, 'old front links resolve to the merged project');
-  assert.deepEqual(project.pages.slice(0, 11).map(page => [page.id, page.name, page.side]), [
+  assert.deepEqual(project.pages.slice(0, 12).map(page => [page.id, page.name, page.side]), [
     ['festive-red', 'Front — Festive Red', 'front'],
     ['evergreen', 'Front — Evergreen', 'front'],
     ['midnight-gold', 'Front — Midnight Gold', 'front'],
@@ -24,10 +24,11 @@ test('front and approved back tags share one project with explicit side labels a
     ['peach-celebration', 'Front — Peach Celebration', 'front'],
     ['peach-jubilee', 'Front — Peach Jubilee', 'front'],
     ['gilded-noel', 'Front — Gilded Noel — With Logo', 'front'],
+    ['gilded-noel-tempe', 'Front — Gilded Noel — TEMPE Sweet Times', 'front'],
     ['gilded-noel-no-logo', 'Front — Gilded Noel — Without Logo', 'front']
   ]);
   assert.equal(project.pages.filter(page => page.side === 'back').length, 9);
-  assert(project.pages.slice(11).every(page => page.name.startsWith('Back — ')));
+  assert(project.pages.slice(12).every(page => page.name.startsWith('Back — ')));
   assert.deepEqual(getMarginConfig(project).validationMm, [0,1,3]);
   const size = dimensions(project.format);
   assert.deepEqual([size.width, size.height], [591,827]);
@@ -38,7 +39,7 @@ test('mixed front and back downloads retain page identity, side labels, and dire
   const selected = orderedSelection(project, new Set(['holly-arch', 'festive-red']));
   assert.deepEqual(selected.map(page => page.id), ['festive-red', 'holly-arch']);
   assert.equal(pageFilename(project, selected[0], 1, 'pdf'), 'Christmas-Tag_01_Front-Festive-Red_1mm-margin.pdf');
-  assert.equal(pageFilename(project, selected[1], 1, 'pdf'), 'Christmas-Tag_12_Back-Holly-Arch-Logo-A_1mm-margin.pdf');
+  assert.equal(pageFilename(project, selected[1], 1, 'pdf'), 'Christmas-Tag_13_Back-Holly-Arch-Logo-A_1mm-margin.pdf');
   assert.equal(project.pdfPackaging, 'deduplicated');
   for (const page of project.pages) {
     assert.equal(hasPrebuiltPng(page.id, project), page.side === 'back');
@@ -61,6 +62,11 @@ test('every front retains exact copy and fields, with the requested no-logo exce
     assert.equal(document.querySelectorAll('.ctf-write-line').length, 2, page.id);
     if (page.id === 'gilded-noel-no-logo') {
       assert.equal(document.querySelector('.ctf-brand'), null, 'The requested no-logo front must omit the brand artwork');
+    } else if (page.id === 'gilded-noel-tempe') {
+      assert.equal(document.querySelector('.ctf-brand'), null, 'TEMPE variation must not display the full leafy logo');
+      assert.equal(document.querySelector('.gn-tempe-ribbon img').getAttribute('src'), 'assets/brand/logo.png');
+      assert.equal(document.querySelector('.gn-tempe-name').textContent, 'Sweet Times');
+      assert.equal(document.querySelector('.gn-tempe-brand').getAttribute('aria-label'), 'TEMPE Sweet Times');
     } else {
       assert.equal(document.querySelector('.ctf-brand img').getAttribute('src'), 'assets/brand/logo.png', page.id);
     }
@@ -71,6 +77,6 @@ test('every front retains exact copy and fields, with the requested no-logo exce
     artwork.add(document.querySelector('.ctf-background').getAttribute('src'));
     assert(!document.querySelector('.ct-care'), 'Back-side instructions must not be added to the fronts');
   }
-  assert.equal(artwork.size, 10, 'Both Gilded Noel layouts share the same reference artwork');
+  assert.equal(artwork.size, 10, 'All three Gilded Noel layouts share the same reference artwork');
   window.happyDOM.abort();
 });

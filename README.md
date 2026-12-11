@@ -2,7 +2,7 @@
 
 The HTML/CSS source and view-only gallery for Sweet Times posters. All future Sweet Times poster projects belong here. Designs remain editable as code, and downloads are generated at fixed print dimensions independently of the viewer's screen or zoom.
 
-**Projects:** Christmas Tag · 20 front and back pages at 5 × 7 cm; Halal Poster · 6 A4 certification posters; Bazaar Dec 2026 · 13 A4 menu designs.
+**Projects:** Christmas Tag · 21 front and back pages at 5 × 7 cm; Halal Poster · 6 A4 certification posters; Bazaar Dec 2026 · 13 A4 menu designs.
 
 [Gallery address](https://budhi-halim.github.io/st-poster/) · [Authoring guide](docs/authoring.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -50,11 +50,11 @@ Margins run from **0 to 10 mm per side**, with **4 mm** as the default. All **66
 
 ## Christmas Tag
 
-The single `christmas-tag` project contains **20 pages**: eleven fronts followed by nine approved backs. Each page name starts with **Front —** or **Back —** in the viewer, page picker, download selection, and downloaded filenames. These labels are metadata and are not printed onto the artwork. Existing `christmas-tag-front` links open the same selected front and margin in the merged project.
+The single `christmas-tag` project contains **21 pages**: twelve fronts followed by nine approved backs. Each page name starts with **Front —** or **Back —** in the viewer, page picker, download selection, and downloaded filenames. These labels are metadata and are not printed onto the artwork. Existing `christmas-tag-front` links open the same selected front and margin in the merged project.
 
 ### Front designs
 
-The front set has **eleven designs**. The nine established fronts keep their artwork, layout, stable IDs, and relative order. **Festive Red** refines the red-and-green Christmas reference, while the other original fronts offer independent themes. The three peach designs follow the owner's Candy Ribbon screenshot: **Peach Ribbon**, **Peach Celebration**, and **Peach Jubilee**. Celebration and Jubilee are the two more festive variants. The two new **Gilded Noel** layouts closely follow the owner's cream-and-gold illustrated reference, with and without the Sweet Times logo.
+The front set has **twelve designs**. The nine established fronts keep their artwork, layout, stable IDs, and relative order. **Festive Red** refines the red-and-green Christmas reference, while the other original fronts offer independent themes. The three peach designs follow the owner's Candy Ribbon screenshot: **Peach Ribbon**, **Peach Celebration**, and **Peach Jubilee**. Celebration and Jubilee are the two more festive variants. The three **Gilded Noel** layouts closely follow the owner's cream-and-gold illustrated reference, with the full logo, the compact TEMPE ribbon, or no logo.
 
 | Page | Design | Stable ID | Direction |
 | --- | --- | --- | --- |
@@ -68,13 +68,14 @@ The front set has **eleven designs**. The nine established fronts keep their art
 | 8 | Front — Peach Celebration | `peach-celebration` | More festive peach with red ribbon, gold accents, Christmas ornaments and edge gifts |
 | 9 | Front — Peach Jubilee | `peach-jubilee` | More festive apricot peach with burgundy ribbon, gold bells and Christmas botanicals |
 | 10 | Front — Gilded Noel — With Logo | `gilded-noel` | Close cream-and-gold reference recreation with the original Sweet Times logo |
-| 11 | Front — Gilded Noel — Without Logo | `gilded-noel-no-logo` | The same reference artwork with the greeting rebalanced into the former logo space |
+| 11 | Front — Gilded Noel — TEMPE Sweet Times | `gilded-noel-tempe` | Genuine brown TEMPE banner with separately typeset Sweet Times |
+| 12 | Front — Gilded Noel — Without Logo | `gilded-noel-no-logo` | The same reference artwork with the greeting rebalanced into the former logo space |
 
 Every front leaves a plain area at the upper left for a physical punch hole; a fine border or rule may pass through it, but no important illustration or content occupies that corner. No hole outline, crosshair, or printed guide is added. Candy Ribbon mirrors only its decorative background in CSS, moving the bow to the upper right while keeping the logo, lettering, writing fields, and contacts in their normal orientation. The three new peach designs use Candy Ribbon's typesetting and writing-field layout, with different peach artwork and festive intensity. Their header backgrounds are transparent, keeping the centered original logo and thin divider while leaving the upper-right ribbon and bell decorations fully visible. Candy Ribbon retains its cream header.
 
-Every front uses the greeting **Merry Christmas & Happy New Year**, empty **To:** and **From:** writing lines, and the reference's contact details: **0852-1694-8899** and **sweettimes.tempe**. All branded fronts use the unchanged original Sweet Times logo; **Gilded Noel — Without Logo** intentionally omits it. The logo, greeting, labels, and contacts are separate from the decorative background illustrations.
+Every front uses the greeting **Merry Christmas & Happy New Year**, empty **To:** and **From:** writing lines, and the reference's contact details: **0852-1694-8899** and **sweettimes.tempe**. Branded fronts use either the unchanged original Sweet Times logo or the genuine cropped TEMPE banner with Playlist Script lettering; **Gilded Noel — Without Logo** intentionally omits it. The logo, greeting, labels, and contacts are separate from the decorative background illustrations.
 
-The Gilded Noel pair preserves the new reference's cream paper, photographic evergreen branches, warm lights, red-and-gold ornaments, gifts, gold frame, and lower ribbon. Its upper-left circle and placeholder logo are removed. Both versions retain the 5:7 aspect ratio and enlarge the contact text to **7.75 pt Barlow Condensed**, in two compact centered rows so it remains legible within the tag's width. The version without a logo places the greeting higher and makes it larger to occupy the freed space. Both layouts share one text-free background. Their spacing follows the actual Great Vibes letter shapes: Merry Christmas, the ampersand, and Happy New Year remain clear of one another, and the To/From labels are inset within their fields. These refinements are limited to the two Gilded Noel fronts; the other eighteen tag designs remain unchanged.
+The Gilded Noel trio preserves the new reference's cream paper, photographic evergreen branches, warm lights, red-and-gold ornaments, gifts, gold frame, and lower ribbon. Its upper-left circle and placeholder logo are removed. All three versions retain the 5:7 aspect ratio and enlarge the contact text to **7.75 pt Barlow Condensed**, in two compact centered rows so it remains legible within the tag's width. The compact variation uses the original ribbon and the same Playlist Script typeface featured on the official Sweet Times links site; the version without a logo retains its larger, higher greeting. All three layouts share one text-free background. Their spacing follows the actual Great Vibes letter shapes: Merry Christmas, the ampersand, and Happy New Year remain clear of one another, and the To/From labels are inset within their fields. The earlier Gilded Noel spacing corrections are preserved verbatim; the new ribbon variation reuses the corrected letter positions.
 
 The front logo treatments use the original transparent logo without an added oval backing:
 
@@ -88,20 +89,21 @@ The front logo treatments use the original transparent logo without an added ova
 | Snowy Village | Spacious ivory rectangular panel with a blue-grey border |
 | Peach Ribbon, Peach Celebration, Peach Jubilee | Centered original logo on a transparent header, with a thin lower divider |
 | Gilded Noel — With Logo | Centered original Sweet Times logo directly on the cream artwork, without a filled oval |
+| Gilded Noel — TEMPE Sweet Times | Exact TEMPE ribbon isolated from the complete logo with live Playlist Script text beneath |
 | Gilded Noel — Without Logo | No logo; a larger, higher greeting fills the former branding area |
 
 These are independent presentation choices for comparison and later mixing with any front theme. Keep the original brand artwork, its colors, proportions, and horizontal centering intact.
 
 
-PDF pages are exactly **50 × 70 mm**; PNG downloads are **591 × 827 px at 300 DPI**. The merged project exports **80 variants**: 20 pages × margins **0, 1, 2, and 3 mm**. The **60 layout checks** use only **0, 1, and 3 mm**; the **2 mm** default is exported without a separate layout check. Direct PDFs are available at 0 and 2 mm; each design has a two-page custom-margin bundle for 1 and 3 mm. `pdfPackaging: 'deduplicated'` shares identical image resources within each PDF without recompressing image pixels. Front PNGs are generated from the selected full-quality PDF page; all nine backs keep their prebuilt 0 and 2 mm PNGs.
+PDF pages are exactly **50 × 70 mm**; PNG downloads are **591 × 827 px at 300 DPI**. The merged project exports **84 variants**: 21 pages × margins **0, 1, 2, and 3 mm**. The **63 layout checks** use only **0, 1, and 3 mm**; the **2 mm** default is exported without a separate layout check. Direct PDFs are available at 0 and 2 mm; each design has a two-page custom-margin bundle for 1 and 3 mm. `pdfPackaging: 'deduplicated'` shares identical image resources within each PDF without recompressing image pixels. Front PNGs are generated from the selected full-quality PDF page; all nine backs keep their prebuilt 0 and 2 mm PNGs.
 
-Editable source: `posters/christmas-tag-front/designs.mjs`, `posters/christmas-tag-front/gilded-noel.mjs`, `styles/christmas-tag-front.css`, and `styles/christmas-tag-gilded.css`. Ten backgrounds serve the eleven fronts in `assets/christmas-tag-front/`. Original generation history is recorded in [christmas-front-art-a.json](docs/christmas-front-art-a.json) and [christmas-front-art-b.json](docs/christmas-front-art-b.json). The current corner edits are recorded in [christmas-front-punch-art-a.json](docs/christmas-front-punch-art-a.json) and [christmas-front-punch-art-b.json](docs/christmas-front-punch-art-b.json); the peach variants are recorded in [christmas-front-peach-art.json](docs/christmas-front-peach-art.json). The shared Gilded Noel background is documented in [christmas-front-gilded-art.json](docs/christmas-front-gilded-art.json). These records include prompts and asset hashes.
+Editable source: `posters/christmas-tag-front/designs.mjs`, `posters/christmas-tag-front/gilded-noel.mjs`, `styles/christmas-tag-front.css`, and `styles/christmas-tag-gilded.css`. Ten backgrounds serve the twelve fronts in `assets/christmas-tag-front/`. Original generation history is recorded in [christmas-front-art-a.json](docs/christmas-front-art-a.json) and [christmas-front-art-b.json](docs/christmas-front-art-b.json). The current corner edits are recorded in [christmas-front-punch-art-a.json](docs/christmas-front-punch-art-a.json) and [christmas-front-punch-art-b.json](docs/christmas-front-punch-art-b.json); the peach variants are recorded in [christmas-front-peach-art.json](docs/christmas-front-peach-art.json). The shared Gilded Noel background is documented in [christmas-front-gilded-art.json](docs/christmas-front-gilded-art.json). These records include prompts and asset hashes.
 
 ### Approved back designs
 
-The nine approved backs occupy **pages 12–20** of `christmas-tag`. Their names start with **Back —**; their artwork, text, styles, stable IDs, and relative order remain unchanged.
+The nine approved backs occupy **pages 13–21** of `christmas-tag`. Their names start with **Back —**; their artwork, text, styles, stable IDs, and relative order remain unchanged.
 
-The back order is **Holly Arch — Logo A, Holly Arch — Logo B, Holly Arch — Logo C, Holly Arch — Logo D, Botanical Reference, Wreath Seal, Nordic Stars, Ribbon Corner, and Midnight Star**. The selected original design 4, Holly Arch, retains its four approved centered-logo options on pages 12–15. The other five original designs are on pages 16–20. All nine pages preserve the supplied wording and punctuation, including the italic closing **Enjoy your Sweet Times** without a final period.
+The back order is **Holly Arch — Logo A, Holly Arch — Logo B, Holly Arch — Logo C, Holly Arch — Logo D, Botanical Reference, Wreath Seal, Nordic Stars, Ribbon Corner, and Midnight Star**. The selected original design 4, Holly Arch, retains its four approved centered-logo options on pages 13–16. The other five original designs are on pages 17–21. All nine pages preserve the supplied wording and punctuation, including the italic closing **Enjoy your Sweet Times** without a final period.
 
 Logo A and B use visible logo widths of **20 mm** and **24 mm**, centered at **18.5%** of the artwork height. Logo C and D use those same widths at **21.5%**. Each uses the unchanged original `assets/brand/logo.png`; its CSS wrapper excludes transparent outer padding so the visible logo is centered horizontally.
 
@@ -192,7 +194,7 @@ Use the full build before publication. The preview-only command can intentionall
 | `assets/products/` | Seven generated food PNGs; two event assets serve Album, and the original five are preserved |
 | `assets/art/` | Generated themed artwork and textures used within HTML/CSS compositions |
 | `assets/christmas-tag/` | Six preserved illustrations for the approved back-side tags; wording remains in editable code |
-| `assets/christmas-tag-front/` | Ten illustrations serving eleven fronts with a clear upper-left punch area; logo, greeting, writing fields, and contacts remain separate |
+| `assets/christmas-tag-front/` | Ten illustrations serving twelve fronts with a clear upper-left punch area; logo, greeting, writing fields, and contacts remain separate |
 | `assets/halal-poster/` | Three unchanged owner-supplied QR images for the Halal Poster project |
 | `assets/photos/` | Unchanged original Sweet Times photographs retained as appearance references |
 | `assets/fonts/` | Self-hosted fonts and their licenses |

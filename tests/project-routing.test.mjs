@@ -85,9 +85,9 @@ test('legacy front routes become canonical while the viewer and download dialog 
   document.querySelector('.toolbar-download').click();
   assert.equal(document.querySelector('#download-title').textContent, 'Christmas Tag');
   const choices = [...document.querySelectorAll('.selection-item')];
-  assert.equal(choices.length, 20);
-  assert(choices.slice(0, 11).every(label => label.textContent.includes('Front — ')));
-  assert(choices.slice(11).every(label => label.textContent.includes('Back — ')));
+  assert.equal(choices.length, 21);
+  assert(choices.slice(0, 12).every(label => label.textContent.includes('Front — ')));
+  assert(choices.slice(12).every(label => label.textContent.includes('Back — ')));
   document.querySelector('#cancel-download').click();
 
   // A legacy route must normalize even when the merged viewer already exists.
