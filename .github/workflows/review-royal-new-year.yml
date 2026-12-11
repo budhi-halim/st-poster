@@ -1,0 +1,25 @@
+name: Royal New Year visual review
+on:
+  push:
+    branches: ['review/royal-new-year']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps --no-shell chromium
+      - run: npm test
+      - run: node scripts/review-royal-new-year.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: royal-new-year-review
+          path: output/royal-review/
