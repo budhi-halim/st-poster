@@ -14,7 +14,7 @@
   --gn-green: #24420d;
 }
 .ctf-gilded-noel .ctf-brand-wrap { top: 8.8%; left: 50%; }
-.ctf-gilded-noel .ctf-brand { width: 33cqw; }
+.ctf-gilded-noel .ctf-brand { width: 30cqw; }
 .ctf-gilded-noel .gn-greeting {
   display: contents;
   font-family: 'Great Vibes', cursive;
@@ -35,13 +35,15 @@
   -webkit-text-stroke: .09mm var(--gn-red);
   text-shadow: .08mm .09mm 0 #fff9da, .15mm .17mm 0 #b68c28;
 }
-.gn-merry { top: 24.8%; left: 30%; width: 44%; font-size: 16cqw; }
-.gn-christmas { top: 32.1%; left: 10%; width: 84%; font-size: 26cqw; }
+/* Great Vibes has ink outside its line box, especially the capital C and the
+   descenders in Merry / Happy. Keep separate clear bands for the actual glyphs. */
+.gn-merry { top: 23.7%; left: 30%; width: 44%; font-size: 13.2cqw; }
+.gn-christmas { top: 35.5%; left: 9%; width: 82%; font-size: 22.4cqw; }
 .gn-ampersand {
-  top: 44.9%; left: 29%; width: 50%;
+  top: 48.8%; left: 29%; width: 50%;
   color: #a17212;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 10cqw;
+  font-size: 6.8cqw;
   font-weight: 600 !important;
 }
 .gn-ampersand::before, .gn-ampersand::after {
@@ -49,26 +51,26 @@
   position: absolute;
   top: 52%;
   width: 40%;
-  height: .16mm;
+  height: .2mm;
   border-radius: 50%;
   background: linear-gradient(90deg, #a66d0c, #e6c363, #a66d0c);
 }
 .gn-ampersand::before { left: 0; }
 .gn-ampersand::after { right: 0; }
 .gn-new-year {
-  top: 51.2%; left: 13%; width: 82%;
+  top: 54.3%; left: 16%; width: 77%;
   color: var(--gn-green);
-  font-size: 11.5cqw;
+  font-size: 10.6cqw;
   -webkit-text-stroke: .05mm var(--gn-green);
 }
 .gn-flourish {
   position: absolute;
-  top: 27.1%; left: 70.5%; width: 15%; height: 5.4%;
+  top: 27.2%; left: 69%; width: 14%; height: 4.4%;
   z-index: 1;
   overflow: visible;
 }
 .ctf-gilded-noel .ctf-writing {
-  top: 61%; bottom: auto; left: 26%; right: 9%; height: 15.7%;
+  top: 63.5%; bottom: auto; left: 26%; right: 9%; height: 14%;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -86,11 +88,13 @@
   background: rgb(255 248 229 / 58%);
   color: #885712;
   font-family: 'Great Vibes', cursive;
-  font-size: 10.6pt;
+  font-size: 9.5pt;
   font-weight: 400;
   line-height: 1;
 }
 .ctf-gilded-noel .ctf-write-row > span:first-child {
+  position: relative;
+  top: .35mm;
   -webkit-text-stroke: .04mm #885712;
 }
 .ctf-gilded-noel .ctf-write-line {
@@ -110,10 +114,11 @@
 .ctf-gilded-noel .ctf-contact-line { gap: .65mm; }
 .ctf-gilded-noel .ctf-contact-line svg { width: 2.25mm; height: 2.25mm; stroke-width: 1.75; }
 
-/* The absent logo is replaced by a taller, upward-shifted greeting composition. */
-.ctf-gilded-noel--no-logo .gn-merry { top: 19%; left: 29%; width: 44%; font-size: 17.5cqw; }
-.ctf-gilded-noel--no-logo .gn-christmas { top: 28%; left: 9%; width: 86%; font-size: 27.2cqw; }
-.ctf-gilded-noel--no-logo .gn-ampersand { top: 42.1%; }
-.ctf-gilded-noel--no-logo .gn-new-year { top: 47.9%; font-size: 12cqw; }
-.ctf-gilded-noel--no-logo .gn-flourish { top: 26%; left: 70%; width: 13%; }
-.ctf-gilded-noel--no-logo .ctf-writing { top: 60.4%; height: 16.3%; }
+/* The absent logo is replaced by a larger, upward-shifted greeting, with the
+   same clear separation around the ampersand and both New Year capitals. */
+.ctf-gilded-noel--no-logo .gn-merry { top: 18%; left: 28%; width: 44%; font-size: 15cqw; }
+.ctf-gilded-noel--no-logo .gn-christmas { top: 32%; left: 9%; width: 82%; font-size: 23.2cqw; }
+.ctf-gilded-noel--no-logo .gn-ampersand { top: 46.5%; }
+.ctf-gilded-noel--no-logo .gn-new-year { top: 52.6%; font-size: 11cqw; }
+.ctf-gilded-noel--no-logo .gn-flourish { top: 22.2%; left: 67%; width: 13%; }
+.ctf-gilded-noel--no-logo .ctf-writing { top: 63%; height: 14.5%; }
