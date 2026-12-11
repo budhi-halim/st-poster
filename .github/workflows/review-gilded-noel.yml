@@ -1,0 +1,24 @@
+name: Temporary Gilded Noel visual review
+on:
+  push:
+    branches: ['review/gilded-noel-layout']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps --no-shell chromium
+      - run: node scripts/review-gilded-noel.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: gilded-noel-visual-review
+          path: gilded-review/
