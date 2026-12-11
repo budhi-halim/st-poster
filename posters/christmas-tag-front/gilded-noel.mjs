@@ -4,12 +4,33 @@ const icon = kind => kind === 'phone'
   ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 11.5a8.3 8.3 0 0 1-12.5 7.2L3 20l1.3-4.6a8.3 8.3 0 1 1 15.9-3.9Z"/><path d="m8.6 7.1 1.2 2.7-1.1 1c.8 1.7 2 2.9 3.8 3.8l1-1.2 2.8 1.2c-.2 1.6-1.1 2.2-2.3 2.1-3.9-.6-7-3.7-7.6-7.4-.1-1.2.7-2 2.2-2.2Z"/></svg>'
   : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg>';
 
+// Extend the already-painted lower edge ornaments, not the whole poster.
+// Coordinates refer to the existing 1000 × 1400 JPEG. Neighboring crops
+// meet at the same source coordinate. No replacement artwork is needed.
+const gildedArt = 'assets/christmas-tag-front/gilded-noel.jpg';
+function edgePatch(name, [x,y,w,h], [sx,sy,sw,sh]) {
+  const pct = (n,d) => (n/d*100).toFixed(6)+'%';
+  return `<div class="gn-edge-patch gn-edge-patch--${name}" style="left:${pct(x,1000)};top:${pct(y,1400)};width:${pct(w,1000)};height:${pct(h,1400)}"><img src="${gildedArt}" alt="" decoding="sync" style="left:${pct(-sx,sw)};top:${pct(-sy,sh)};width:${pct(1000,sw)};height:${pct(1400,sh)}"></div>`;
+}
+function renderEdgeBleed() {
+  return `<div class="gn-edge-bleed" aria-hidden="true">
+    ${edgePatch('left-side', [0,690,180,490], [38,690,142,490])}
+    ${edgePatch('lower-left', [0,1180,180,220], [38,1180,142,175])}
+    ${edgePatch('lower-ribbon', [180,1180,330,220], [180,1180,330,175])}
+    <div class="gn-edge-right">
+      ${edgePatch('lower-right-inner', [710,1180,110,220], [710,1180,110,175])}
+      ${edgePatch('lower-right', [820,1180,180,220], [820,1180,140,175])}
+    </div>
+  </div>`;
+}
+
 function renderGildedNoel(branding, newYearOnly = false) {
   const withLogo = branding === 'full';
   const withTempe = branding === 'tempe';
   const suffix = (withLogo ? 'logo' : withTempe ? 'tempe' : 'greeting') + (newYearOnly ? '-new-year' : '');
   return `<article class="ctf-tag ctf-gilded-noel${withTempe ? ' ctf-gilded-noel--tempe' : withLogo ? '' : ' ctf-gilded-noel--no-logo'}${newYearOnly ? ' ctf-gilded-noel--new-year' : ''}">
     <img class="ctf-background" src="assets/christmas-tag-front/gilded-noel.jpg" alt="" aria-hidden="true" decoding="sync">
+    ${renderEdgeBleed()}
     ${withLogo ? "<div class=\"ctf-brand-wrap\"><span class=\"ctf-brand\"><img src=\"assets/brand/logo.png\" width=\"2048\" height=\"1228\" alt=\"Sweet Times\" decoding=\"sync\"></span></div>" : withTempe ? "<div class=\"gn-tempe-brand\" role=\"img\" aria-label=\"TEMPE Sweet Times\"><span class=\"gn-tempe-ribbon\" aria-hidden=\"true\"><img src=\"assets/brand/logo.png\" width=\"2048\" height=\"1228\" alt=\"\" decoding=\"sync\"></span><span class=\"gn-tempe-name\" aria-hidden=\"true\">Sweet Times</span></div>" : ''}
     <h1 class="gn-greeting" data-copy="greeting">${newYearOnly ? '<span class="gn-happy">Happy</span> <span class="gn-year">New Year</span>' : '<span class="gn-merry">Merry</span> <span class="gn-christmas">Christmas</span> <span class="gn-ampersand">&amp;</span> <span class="gn-new-year">Happy New Year</span>'}</h1>
     <svg class="gn-flourish" viewBox="0 0 180 70" aria-hidden="true" focusable="false"><defs><linearGradient id="gn-gold-${suffix}" x1="0" x2="1" y1="0" y2=".2"><stop stop-color="#9e6b08"/><stop offset=".32" stop-color="#ecc864"/><stop offset=".57" stop-color="#b77e0c"/><stop offset=".8" stop-color="#f7d979"/><stop offset="1" stop-color="#c69218"/></linearGradient></defs><path fill="url(#gn-gold-${suffix})" d="M1 40C42 19 94-5 135 8c27 9 40 27 35 44-5 16-25 21-37 11-8-7-7-18 1-22 9-5 18 3 14 10-2 3-6 4-9 2 1 6 10 8 16 2 9-11-1-25-18-30C100 12 49 23 1 40Z"/></svg>

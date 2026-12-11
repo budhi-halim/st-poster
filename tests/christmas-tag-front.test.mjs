@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { Window } from 'happy-dom';
 import { projects, getProject, renderPage } from '../posters/registry.mjs';
 import { getMarginConfig, hasPrebuiltPng } from '../posters/margins.mjs';
@@ -93,5 +94,34 @@ test('every front retains exact greeting, fields, and selected branding', () => 
     assert(!document.querySelector('.ct-care'), 'Back-side instructions must not be added to the fronts');
   }
   assert.equal(artwork.size, 11, 'Gilded Noel and Royal New Year each share their own artwork');
+  window.happyDOM.abort();
+});
+
+test('the first nine designs use the existing artwork with edge ornament overflow', () => {
+  const project = getProject('christmas-tag');
+  const window = new Window();
+  for (const [i,page] of project.pages.slice(0,9).entries()) {
+    window.document.body.innerHTML = renderPage(project.id,page.id);
+    const doc = window.document;
+    if (i < 6) {
+      const bleed = doc.querySelector('.gn-edge-bleed');
+      assert(bleed, page.id);
+      assert.equal(bleed.getAttribute('aria-hidden'),'true');
+      assert.equal(bleed.querySelectorAll('.gn-edge-patch').length,5);
+      for (const img of bleed.querySelectorAll('img')) {
+        assert.equal(img.getAttribute('src'),'assets/christmas-tag-front/gilded-noel.jpg');
+        assert.equal(img.getAttribute('alt'),'');
+      }
+      assert.equal(doc.querySelector('.ctf-background').getAttribute('src'),'assets/christmas-tag-front/gilded-noel.jpg');
+    } else {
+      assert.equal(doc.querySelector('.ctf-background').getAttribute('src'),'assets/christmas-tag-front/royal-new-year.svg');
+      assert.equal(doc.querySelector('.gn-edge-bleed'),null);
+    }
+  }
+  const royal = readFileSync(new URL('../assets/christmas-tag-front/royal-new-year.svg',import.meta.url),'utf8');
+  assert(!royal.includes('clip-path="url(#inside)"'));
+  assert(royal.indexOf('stroke="#87520c"') < royal.indexOf('id="rn-edge-ornaments"'));
+  assert(royal.includes('translate(65 363)'));
+  assert(royal.includes('M-25 1238'));
   window.happyDOM.abort();
 });

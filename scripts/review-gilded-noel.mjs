@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
+import { assertTagEdgeBleed } from './review-tag-bleed.mjs';
 import { getProject } from '../posters/registry.mjs';
 import { getMarginConfig } from '../posters/margins.mjs';
 const project = getProject('christmas-tag');
@@ -29,6 +30,7 @@ try {
       assert.equal(await page.evaluate(()=>window.__POSTER_ERROR__),null);
       assert.equal(await page.locator('.sheet').getAttribute('data-margin-mm'),String(mm));
       const image = await page.locator('.sheet').screenshot({type:'png',scale:'device',animations:'disabled'});
+      await assertTagEdgeBleed(image, mm, 'gilded', id);
       const tile = await sharp(image).resize(340,476,{fit:'fill'}).jpeg({quality:85}).toBuffer();
       await writeFile(`output/gilded-review/${mm}mm-${i+1}-${id}.jpg`,tile);
       tiles.push({input:tile,left:i%3*352+6,top:Math.floor(i/3)*488+6});

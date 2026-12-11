@@ -195,3 +195,38 @@
 .ctf-gilded-noel--new-year.ctf-gilded-noel--no-logo .gn-year {
   top: 42.5%; left: 18%; width: 70%; font-size: 16.3cqw;
 }
+
+/* Only the ornaments cross the inner decorative border. The .ctf-tag and
+   .artwork still clip everything to the printable canvas. The central field,
+   top-right swag and upper-left punch clearance remain unchanged. */
+.ctf-gilded-noel .gn-edge-bleed,
+.ctf-gilded-noel .gn-edge-right {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ctf-gilded-noel .gn-edge-patch {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ctf-gilded-noel .gn-edge-patch img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+}
+.ctf-gilded-noel .gn-edge-patch--left-side {
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%);
+}
+.ctf-gilded-noel .gn-edge-patch--lower-ribbon {
+  mask-image: linear-gradient(to right, #000 0%, #000 70%, transparent 100%);
+}
+.ctf-gilded-noel .gn-edge-right {
+  mask-image: linear-gradient(to bottom, transparent 84.285714%, #000 88.571429%);
+}
+.ctf-gilded-noel .gn-edge-patch--lower-right-inner {
+  mask-image: linear-gradient(to right, transparent 0%, #000 100%);
+}
