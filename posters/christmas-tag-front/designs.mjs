@@ -33,6 +33,7 @@ function renderFront(id, compact = false, ribbonLayout = false) {
 }
 
 export const christmasFrontDesigns = [
+  ...gildedNoelDesigns,
   { id: 'festive-red', name: 'Festive Red', hasPhoto: false,
     description: 'Arah referensi yang disempurnakan: merah Natal, ornamen hijau, dan bidang tulis yang lebih lapang.',
     render: () => renderFront('festive-red') },
@@ -59,6 +60,5 @@ export const christmasFrontDesigns = [
     render: () => renderFront('peach-celebration', false, true) },
   { id: 'peach-jubilee', name: 'Peach Jubilee', hasPhoto: false,
     description: 'Persik aprikot dengan pita burgundi, lonceng emas, dan rangkaian botani Natal yang lebih meriah.',
-    render: () => renderFront('peach-jubilee', false, true) },
-  ...gildedNoelDesigns
+    render: () => renderFront('peach-jubilee', false, true) }
 ];

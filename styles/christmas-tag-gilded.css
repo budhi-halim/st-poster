@@ -38,7 +38,7 @@
   line-height: 1;
   font-weight: 400;
 }
-.gn-merry, .gn-christmas {
+.gn-merry, .gn-christmas, .gn-happy {
   color: var(--gn-red);
   -webkit-text-stroke: .09mm var(--gn-red);
   text-shadow: .08mm .09mm 0 #fff9da, .15mm .17mm 0 #b68c28;
@@ -137,7 +137,7 @@
 .ctf-gilded-noel--tempe .gn-tempe-brand {
   position: absolute;
   z-index: 2;
-  top: 8%;
+  top: 9.5%;
   left: 50%;
   width: 48%;
   display: flex;
@@ -149,7 +149,7 @@
 .ctf-gilded-noel--tempe .gn-tempe-ribbon {
   position: relative;
   display: block;
-  width: 38cqw;
+  width: 33.5cqw;
   aspect-ratio: 675 / 164;
   overflow: hidden;
   clip-path: polygon(0 0, 100% 0, 91.4% 50%, 100% 100%, 0 100%, 8.6% 50%);
@@ -168,10 +168,34 @@
   margin-top: .3mm;
   color: #b35b33;
   font-family: 'Playlist Script', 'Great Vibes', cursive;
-  font-size: 13pt;
+  font-size: 11.5pt;
   font-weight: 400;
   line-height: 1;
   white-space: nowrap;
   text-align: center;
   text-shadow: .04mm .05mm 0 #e7b99e;
+}
+
+/* New Year-only companions. Keep the original art, contacts and writing fields;
+   redistribute the shorter greeting instead of leaving an empty Christmas band. */
+.ctf-gilded-noel--new-year .gn-happy {
+  top: 27.5%; left: 28%; width: 46%; font-size: 17.5cqw;
+}
+.ctf-gilded-noel--new-year .gn-year {
+  top: 43.5%; left: 11%; width: 82%;
+  color: var(--gn-green);
+  font-size: 21.5cqw;
+  -webkit-text-stroke: .07mm var(--gn-green);
+}
+.ctf-gilded-noel--new-year .gn-flourish {
+  top: 32%; left: 75%; width: 10%; height: 3.8%;
+}
+.ctf-gilded-noel--new-year.ctf-gilded-noel--no-logo .gn-happy {
+  top: 21.5%; left: 26%; width: 48%; font-size: 20cqw;
+}
+.ctf-gilded-noel--new-year.ctf-gilded-noel--no-logo .gn-year {
+  top: 39%; left: 10%; width: 82%; font-size: 23.2cqw;
+}
+.ctf-gilded-noel--new-year.ctf-gilded-noel--no-logo .gn-flourish {
+  top: 27%; left: 76%; width: 10%; height: 3.8%;
 }
