@@ -201,7 +201,7 @@ Every branded front uses the original `assets/brand/logo.png` (including the cro
 - Phone: **0852-1694-8899**.
 - Instagram: **sweettimes.tempe**.
 
-The phone and Instagram values come from the owner's new front reference. Keep those values intact; do not add a year, extra slogan, or unprovided contact details. Writing fields should remain clear and usable at the full 0–3 mm margin range. The greeting's line breaks may differ by theme without changing its wording. Do not copy the back-side storage instructions onto a front.
+The phone and Instagram values come from the owner's new front reference. Preserve them on branded fronts only. Pages 3, 6 and 9 (the three no-logo/no-icon fronts) omit the complete contact footer, including its icons and links; leave all other layout positions unchanged. Do not add a year, extra slogan, or unprovided contact details. Writing fields should remain clear and usable at the full 0–3 mm margin range. The greeting's line breaks may differ by theme without changing its wording. Do not copy the back-side storage instructions onto a front.
 
 Festive Red takes the original reference's Christmas palette and ornament direction while simplifying its composition and improving text and writing-field spacing. It is not an imitation target. The other established front themes are alternatives for selection and need not be paired with any specific back-side design.
 

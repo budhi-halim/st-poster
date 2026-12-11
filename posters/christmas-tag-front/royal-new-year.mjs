@@ -14,10 +14,10 @@ function renderRoyal(branding) {
       <p class="ctf-write-row"><span>To:</span><span class="ctf-write-line" aria-hidden="true"></span></p>
       <p class="ctf-write-row"><span>From:</span><span class="ctf-write-line" aria-hidden="true"></span></p>
     </div>
-    <footer class="ctf-contacts">
+    ${withLogo || withTempe ? `<footer class="ctf-contacts">
       <a class="ctf-contact-line" href="https://wa.me/6285216948899">${icon('phone')}<span>0852-1694-8899</span></a>
       <a class="ctf-contact-line" href="https://www.instagram.com/sweettimes.tempe/">${icon('instagram')}<span>sweettimes.tempe</span></a>
-    </footer>
+    </footer>` : ''}
   </article>`;
 }
 export const royalNewYearDesigns = [

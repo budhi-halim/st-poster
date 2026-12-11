@@ -76,8 +76,11 @@ test('every front retains exact greeting, fields, and selected branding', () => 
     }
     assert.deepEqual([...document.querySelectorAll('.ctf-write-row > span:first-child')].map(label => label.textContent), ['To:', 'From:'], page.id);
     assert.equal(document.querySelectorAll('.ctf-write-line').length, 2, page.id);
-    if (['gilded-noel-no-logo', 'gilded-noel-no-logo-new-year', 'royal-new-year-no-logo'].includes(page.id)) {
-      assert.equal(document.querySelector('.ctf-brand'), null, 'The requested no-logo front must omit the brand artwork');
+    const noBrand = ['gilded-noel-no-logo', 'gilded-noel-no-logo-new-year', 'royal-new-year-no-logo'].includes(page.id);
+    if (noBrand) {
+      assert.equal(document.querySelector('.ctf-brand, .gn-tempe-brand'), null, 'The requested no-logo front must omit the brand artwork');
+      assert.equal(document.querySelector('.ctf-contacts'), null, 'Unbranded tags omit the entire contact footer');
+      assert(!/0852-1694-8899|sweettimes\.tempe|wa\.me/.test(document.body.innerHTML), page.id);
     } else if (['gilded-noel-tempe', 'gilded-noel-tempe-new-year', 'royal-new-year-tempe'].includes(page.id)) {
       assert.equal(document.querySelector('.ctf-brand'), null, 'TEMPE variation must not display the full leafy logo');
       assert.equal(document.querySelector('.gn-tempe-ribbon img').getAttribute('src'), 'assets/brand/logo.png');
@@ -89,7 +92,7 @@ test('every front retains exact greeting, fields, and selected branding', () => 
     assert.deepEqual([...document.querySelectorAll('.ctf-contact-line')].map(link => [link.getAttribute('href'), link.textContent]), [
       ['https://wa.me/6285216948899', '0852-1694-8899'],
       ['https://www.instagram.com/sweettimes.tempe/', 'sweettimes.tempe']
-    ], page.id);
+    ].filter(() => !noBrand), page.id);
     artwork.add(document.querySelector('.ctf-background').getAttribute('src'));
     assert(!document.querySelector('.ct-care'), 'Back-side instructions must not be added to the fronts');
   }
