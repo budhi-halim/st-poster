@@ -46,6 +46,8 @@ jobs:
         run: npx playwright install --with-deps --no-shell chromium
       - name: Check viewer and export contracts
         run: npm test
+      - name: Render and verify Gilded Noel decorative clearances at 0, 1 and 3 mm
+        run: node scripts/review-gilded-noel.mjs
       - name: Reuse unchanged posters and build new print files
         if: ${{ !inputs.full_rebuild }}
         run: npm run build -- --reuse-url=https://budhi-halim.github.io/st-poster/ --reuse-baseline=357693eff55a6177891d269520c6f665b84044c8
@@ -70,6 +72,7 @@ jobs:
             dist/previews/christmas-tag/none/*.webp
             dist/previews/christmas-tag/m1/*.webp
             dist/previews/christmas-tag/m3/*.webp
+            output/gilded-review/margin-*-contact.jpg
           if-no-files-found: error
           retention-days: 30
       - name: Keep the complete site and print downloads

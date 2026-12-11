@@ -128,7 +128,7 @@
 .ctf-gilded-noel--no-logo .gn-christmas { top: 32%; left: 9%; width: 82%; font-size: 23.2cqw; }
 .ctf-gilded-noel--no-logo .gn-ampersand { top: 46.5%; }
 .ctf-gilded-noel--no-logo .gn-new-year { top: 52.6%; font-size: 11cqw; }
-.ctf-gilded-noel--no-logo .gn-flourish { top: 22.2%; left: 67%; width: 13%; }
+.ctf-gilded-noel--no-logo .gn-flourish { top: 25.3%; left: 68%; width: 11.5%; }
 .ctf-gilded-noel--no-logo .ctf-writing { top: 63%; height: 14.5%; }
 
 /* New, compact TEMPE branding only: an exact cropped region of the full
@@ -176,26 +176,22 @@
   text-shadow: .04mm .05mm 0 #e7b99e;
 }
 
-/* New Year-only companions. Keep the original art, contacts and writing fields;
-   redistribute the shorter greeting instead of leaving an empty Christmas band. */
+/* New Year-only: keep all painted glyphs within the clear cream field,
+   clear of the tree, baubles, stars, gold border and writing boxes. */
 .ctf-gilded-noel--new-year .gn-happy {
-  top: 27.5%; left: 28%; width: 46%; font-size: 17.5cqw;
+  top: 30%; left: 22%; width: 54%; font-size: 15.5cqw;
 }
 .ctf-gilded-noel--new-year .gn-year {
-  top: 43.5%; left: 11%; width: 82%;
+  top: 44%; left: 19%; width: 70%;
   color: var(--gn-green);
-  font-size: 21.5cqw;
+  font-size: 16cqw;
   -webkit-text-stroke: .07mm var(--gn-green);
 }
-.ctf-gilded-noel--new-year .gn-flourish {
-  top: 32%; left: 75%; width: 10%; height: 3.8%;
-}
+/* The original flourish belongs to Merry, not the wider Happy lettering. */
+.ctf-gilded-noel--new-year .gn-flourish { display: none; }
 .ctf-gilded-noel--new-year.ctf-gilded-noel--no-logo .gn-happy {
-  top: 21.5%; left: 26%; width: 48%; font-size: 20cqw;
+  top: 26.5%; left: 22%; width: 54%; font-size: 16.5cqw;
 }
 .ctf-gilded-noel--new-year.ctf-gilded-noel--no-logo .gn-year {
-  top: 39%; left: 10%; width: 82%; font-size: 23.2cqw;
-}
-.ctf-gilded-noel--new-year.ctf-gilded-noel--no-logo .gn-flourish {
-  top: 27%; left: 76%; width: 10%; height: 3.8%;
+  top: 42.5%; left: 18%; width: 70%; font-size: 16.3cqw;
 }
